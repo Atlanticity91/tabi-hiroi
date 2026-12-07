@@ -1,0 +1,156 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.title {
+  font-size: var(--fs-2xl);
+  font-weight: 700;
+  color: var(--text);
+}
+
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.detailSheet {
+  position: relative;
+  margin-top: -20px;
+  padding: 24px var(--screen-pad);
+  border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
+  background: var(--bg);
+}
+
+.locationRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.locationText {
+  color: var(--muted);
+  font-size: var(--fs-xs);
+}
+
+.itemTitle {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text);
+  margin: 8px 0 12px;
+  letter-spacing: -0.5px;
+}
+
+.statusPill {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--pink-soft);
+  color: var(--pink);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.colorBar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 24px;
+}
+
+.colorSegment {
+  width: 24px;
+  height: 8px;
+  border-radius: 4px;
+  flex: none;
+}
+
+.colorCount {
+  margin-left: 8px;
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+}
+
+.colorRows {
+  display: flex;
+  flex-direction: column;
+}
+
+.colorRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+}
+
+.colorRow + .colorRow {
+  border-top: 1px solid var(--line);
+}
+
+.colorDot {
+  width: 12px;
+  height: 12px;
+  flex: none;
+  border-radius: 50%;
+}
+
+.colorThumb {
+  width: 42px;
+  height: 56px;
+  flex: none;
+  border-radius: 6px;
+  background: #EDE7EA;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.colorThumbImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.emptyTile {
+  width: 100%;
+  height: 100%;
+  background: #EDE7EA;
+}
+
+.colorBody {
+  flex: 1;
+  min-width: 0;
+}
+
+.colorName {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 2px;
+}
+
+.colorStatus {
+  font-size: var(--fs-xs);
+  color: var(--muted);
+}
+
+.scanChip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--pink-soft);
+  color: var(--pink);
+  font: 600 var(--fs-xs) var(--font);
+  cursor: pointer;
+}

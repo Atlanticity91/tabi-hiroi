@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" aria-label="TabiHiroi">
+  <!-- Pink rounded square mark -->
+  <rect width="36" height="36" rx="11" fill="#C9306A"/>
+  <!-- White ring (r 8) with white centre dot -->
+  <circle cx="18" cy="18" r="8" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+  <circle cx="18" cy="18" r="2" fill="#FFFFFF"/>
+</svg>

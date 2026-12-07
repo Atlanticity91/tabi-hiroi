@@ -1,0 +1,196 @@
+.screen {
+  background: linear-gradient(180deg, #4A484C, #222024);
+  color: #fff;
+  min-height: 100dvh;
+  padding: calc(var(--safe-top) + 56px) var(--screen-pad) calc(var(--tab-h) + var(--safe-bottom) + 16px);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.title {
+  font-size: var(--fs-2xl);
+  font-weight: 700;
+  color: #fff;
+}
+
+.viewfinderWrap {
+  position: relative;
+  width: 100%;
+  max-width: 340px;
+  margin: 0 auto 24px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #000;
+}
+
+.video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.frame {
+  position: absolute;
+  inset: 0;
+}
+
+.corner {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  border: 4px solid #fff;
+}
+
+.cornerTL {
+  top: 0;
+  left: 0;
+  border-right: 0;
+  border-bottom: 0;
+  border-radius: 14px 0 0 0;
+}
+
+.cornerTR {
+  top: 0;
+  right: 0;
+  border-left: 0;
+  border-bottom: 0;
+  border-radius: 0 14px 0 0;
+}
+
+.cornerBL {
+  bottom: 0;
+  left: 0;
+  border-right: 0;
+  border-top: 0;
+  border-radius: 0 0 0 14px;
+}
+
+.cornerBR {
+  bottom: 0;
+  right: 0;
+  border-left: 0;
+  border-top: 0;
+  border-radius: 0 0 14px 0;
+}
+
+.positionText {
+  text-align: center;
+  color: #fff;
+  font-size: var(--fs-sm);
+  margin-bottom: 20px;
+}
+
+.tipsCard {
+  margin-top: 20px;
+  padding: 16px;
+  border-radius: 18px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.tipsTitle {
+  margin: 0 0 12px 0;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--pink);
+}
+
+.tipList {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 8px;
+  margin-top: 12px;
+  font-size: var(--fs-xs);
+}
+
+.tipItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text);
+}
+
+.switchRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.switchLabel {
+  font-size: var(--fs-xs);
+  color: var(--text);
+}
+
+.switchSwitch {
+  position: relative;
+  width: 46px;
+  height: 28px;
+  border-radius: 14px;
+  background: #D8CDD2;
+}
+
+.switchOff {
+  background: #D8CDD2;
+}
+
+.controls {
+  position: absolute;
+  left: 30px;
+  right: 30px;
+  bottom: calc(var(--safe-bottom) + 34px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: var(--fs-xs);
+}
+
+.shutter {
+  width: 72px;
+  height: 72px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 4px solid #fff;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.shutter::after {
+  content: '';
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.unavailable {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 40vh;
+  color: #fff;
+  text-align: center;
+}
+
+.errorText {
+  margin-bottom: 16px;
+  font-size: var(--fs-md);
+}

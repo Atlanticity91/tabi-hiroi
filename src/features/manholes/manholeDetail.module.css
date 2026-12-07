@@ -1,0 +1,125 @@
+.hero {
+  position: relative;
+  height: 400px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 24px;
+  background: #F4D3DC;
+}
+
+.heroBar {
+  position: absolute;
+  z-index: 1;
+  left: var(--screen-pad);
+  right: var(--screen-pad);
+  top: calc(var(--safe-top) + 56px);
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.heroPhoto {
+  width: 220px;
+  border-radius: 12px;
+  filter: drop-shadow(0 8px 18px rgba(80, 40, 60, 0.25));
+}
+
+.silhouetteHero {
+  width: 220px;
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: var(--art-bg);
+  color: #D9CFD4;
+  font-size: 48px;
+}
+
+.detailSheet {
+  position: relative;
+  margin-top: -20px;
+  padding: 24px var(--screen-pad);
+  border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
+  background: var(--bg);
+}
+
+.locationRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.locationText {
+  color: var(--muted);
+  font-size: var(--fs-xs);
+}
+
+.itemTitle {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text);
+  margin: 8px 0 16px;
+  letter-spacing: -0.5px;
+}
+
+.collectedPill {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--pink-soft);
+  color: var(--pink);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  margin-left: 8px;
+}
+
+.description {
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  margin-bottom: 16px;
+}
+
+.anecdoteCard {
+  margin-top: 16px;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--pink-soft);
+}
+
+.anecdoteTitle {
+  font-size: var(--fs-md);
+  font-weight: 600;
+  color: var(--pink);
+}
+
+.anecdoteText {
+  margin-top: 8px;
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.collectedOn {
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  margin-bottom: 24px;
+}
+
+.detailActions {
+  position: absolute;
+  left: var(--screen-pad);
+  right: var(--screen-pad);
+  bottom: calc(var(--safe-bottom) + 34px);
+  display: flex;
+  gap: 12px;
+}
+
+.detailActions .btn-secondary {
+  flex: 1;
+  width: auto;
+  gap: 8px;
+}

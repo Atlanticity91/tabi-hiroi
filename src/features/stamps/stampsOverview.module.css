@@ -1,0 +1,102 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  position: relative;
+}
+
+.headerSpacer {
+  width: 44px;
+  height: 44px;
+  flex: none;
+}
+
+.title {
+  font-size: var(--fs-2xl);
+  font-weight: 700;
+  color: var(--text);
+}
+
+.tagline {
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+
+.searchRow {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.countContainer {
+  display: flex;
+  justify-content: space-between;
+  margin: 16px 0 8px;
+}
+
+.countLabel {
+  color: var(--muted);
+  font-size: var(--fs-xs);
+}
+
+.progressContainer {
+  margin-bottom: 24px;
+}
+
+.categoryCards {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.categoryCard {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+}
+
+.artPanel {
+  width: 78px;
+  height: 78px;
+  border-radius: 12px;
+  background: var(--art-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+.categoryBody {
+  flex: 1;
+  min-width: 0;
+}
+
+.categoryName {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 2px;
+}
+
+.explore {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--pink);
+}
+
+.countBadge {
+  margin-left: 8px;
+}
+
+.countValue {
+  font-weight: 700;
+  color: var(--text);
+}

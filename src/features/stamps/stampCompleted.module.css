@@ -1,0 +1,90 @@
+.confetti {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.completion {
+  position: absolute;
+  left: 30px;
+  right: 30px;
+  top: 140px;
+  padding: 52px 24px 24px;
+  border-radius: 26px;
+  background: var(--surface);
+  text-align: center;
+  color: var(--text);
+}
+
+.badge {
+  position: absolute;
+  top: -36px;
+  left: 50%;
+  width: 72px;
+  height: 72px;
+  margin-left: -36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: linear-gradient(180deg, var(--pink-btn-top), var(--pink));
+  color: #fff;
+  box-shadow: 0 0 0 8px var(--surface);
+}
+
+.title {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text);
+  margin: 20px 0 8px;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  margin-bottom: 24px;
+}
+
+.artPanel {
+  height: 190px;
+  border-radius: 18px;
+  background: var(--art-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 20px 0 14px;
+}
+
+.name {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.location {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  margin-bottom: 24px;
+}
+
+.countRow {
+  display: flex;
+  justify-content: center;
+  margin: 16px 0 8px;
+  color: var(--muted);
+  font-size: var(--fs-xs);
+}
+
+.progressContainer {
+  margin-bottom: 24px;
+  width: 100%;
+  max-width: 200px;
+  margin-left: auto;
+  margin-right: auto;
+}

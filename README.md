@@ -1,75 +1,44 @@
-# React + TypeScript + Vite
+# TabiHiroi
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**TabiHiroi** ("travel pickings") is an offline-first, mobile-first PWA for collecting Japanese **manhole covers** and **stamps** during a trip. The user photographs each item with an in-app camera; photos, progress and the catalogue all live in the phone's **IndexedDB**.
 
-Currently, two official plugins are available:
+- **Repository:** `tabi-hiroi`
+- **Licence:** MIT
+- **Languages:** English and French (Japanese names for items)
+- **Sources:** `dev` branch; GitHub Actions deploys the build to the root of `main` (GitHub Pages)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Stack
 
-## React Compiler
+- Vite + React 18 + TypeScript (`.tsx`), strict mode
+- `createHashRouter` (GitHub Pages has no server rewrites)
+- `vite-plugin-pwa` (Workbox `generateSW`, `registerType: 'autoUpdate'`)
+- Vitest + `@testing-library/react` + `@testing-library/user-event` + `jsdom` + `fake-indexeddb`
+- ESLint 9 flat config
+- `dexie` + `dexie-react-hooks` (IndexedDB)
+- `zod` (catalogue/backup validation), `fflate` (ZIP backups)
+- `i18next` + `react-i18next` (English, French)
+- `maplibre-gl` + `pmtiles` + `@protomaps/basemaps` (map)
+- `lucide-react` (icons)
+- `@fontsource-variable/plus-jakarta-sans` (bundled font, works offline)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Scripts
 
-## Expanding the ESLint configuration
+| Script | Purpose |
+|---|---|
+| `npm run dev` | Start dev server at `http://localhost:5173/tabi-hiroi/` |
+| `npm run build` | Typecheck + production build (`VITE_BASE=/tabi-hiroi/`) |
+| `npm run preview` | Preview production build at same base |
+| `npm run lint` | ESLint |
+| `npm run typecheck` | `tsc -b --noEmit` |
+| `npm run test` / `npm run test:run` | Vitest |
+| `npm run icons` | Regenerate PWA icons (`scripts/generate-icon3.mjs`) |
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Definition of done
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+`npm run lint && npm run typecheck && npm run test:run && npm run build` must all pass. No `any` without a comment, no `eslint-disable` without a reason, no failing or skipped tests. All user-visible strings go through i18n.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Deployment
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Sources live on `dev`. A GitHub Action (`.github/workflows/deploy.yml`) builds and publishes `dist/` to the root of `main` (GitHub Pages). Never commit build output to `dev`; never edit `main` by hand. Site URL: `https://<user>.github.io/tabi-hiroi/`.
 
-```
-
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
+`LICENSE`: MIT.

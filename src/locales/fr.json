@@ -1,0 +1,165 @@
+{
+  "appName": "TabiHiroi",
+  "tagline": "Collectez les égouts et timbres japonais",
+  "home": {
+    "title": "TabiHiroi",
+    "overallProgress": "Progression globale",
+    "manholeCovers": "Regards d'égout",
+    "stamps": "Tampons",
+    "recentlyCollected": "Récemment collectés",
+    "viewAll": "Voir tout",
+    "explore": "Explorer",
+    "collected": "Collecté"
+  },
+  "tabBar": {
+    "home": "Accueil",
+    "map": "Carte",
+    "scan": "Scan",
+    "collection": "Collection",
+    "profile": "Profil"
+  },
+  "common": {
+    "back": "Retour",
+    "scan": "Scanner",
+    "share": "Partager",
+    "more": "Plus",
+    "close": "Fermer",
+    "validate": "Valider",
+    "retake": "Refaire",
+    "continueCollecting": "Continuer la collecte",
+    "album": "Album",
+    "flash": "Flash"
+  },
+  "collection": {
+    "title": "Collection",
+    "manholeCovers": "Regards d'égout",
+    "stamps": "Tampons",
+    "explore": "Explorer",
+    "backToHome": "Retour à l'accueil",
+    "filter": "Filtrer"
+  },
+  "manholes": {
+    "title": "Regards d'égout",
+    "searchPlaceholder": "Rechercher des regards d'égout...",
+    "filter": "Filtrer",
+    "collectedCount": "{{collected}} / {{total}} Collectés",
+    "city": "Ville",
+    "viewAll": "Voir tout"
+  },
+  "manholeDetail": {
+    "collected": "Collecté",
+    "collectedOn": "Collecté le {{date}}",
+    "anecdote": "Anecdote",
+    "exportPhoto": "Exporter la photo",
+    "viewOnMap": "Voir sur la carte",
+    "scan": "Scanner",
+    "noAnecdote": "Aucune anecdote disponible."
+  },
+  "manholeCollected": {
+    "title": "Regard Collecté",
+    "subtitle": "Vous avez ajouté ce regard d'égout à votre collection",
+    "viewManhole": "Voir le Regard",
+    "continueCollecting": "Continuer la Collecte"
+  },
+  "filter": {
+    "title": "Filtrer",
+    "reset": "Réinitialiser",
+    "status": "Statut",
+    "all": "Tous",
+    "in_progress": "En cours",
+    "completed": "Terminé",
+    "not_started": "Non commencé",
+    "prefecture": "Préfecture",
+    "allPrefectures": "Toutes Préfectures",
+    "showResults": "Afficher {{count}} Résultats"
+  },
+  "stamps": {
+    "title": "Tampons",
+    "searchPlaceholder": "Rechercher des tampons...",
+    "filter": "Filtrer",
+    "collectedCount": "{{collected}} / {{total}} Collectés",
+    "multi": "Tampons à plusieurs passages d'encre",
+    "single": "Tampons en une seule couleur",
+    "viewAll": "Voir tout"
+  },
+  "stampOverview": {
+    "multi": "Multicolore",
+    "single": "Monocolore",
+    "multiDesc": "Tampons à plusieurs passages d'encre",
+    "singleDesc": "Tampons en une seule couleur",
+    "chevron": "Explorer",
+    "multiCount": "{{collected}} / {{total}}",
+    "singleCount": "{{collected}} / {{total}}"
+  },
+  "stampList": {
+    "multi": "Tampons Multicolores",
+    "single": "Tampons Monocolores",
+    "prefecture": "Préfecture",
+    "ink": "Encre",
+    "notStarted": "Non capturé encore",
+    "completedOn": "Complété le {{date}}",
+    "scan": "Scanner",
+    "viewFullStamp": "Voir le tampon Complet"
+  },
+  "stampProgress": {
+    "inProgress": "En cours",
+    "completed": "Terminé",
+    "notCaptured": "Non capturé encore",
+    "completedOn": "Complété le {{date}}",
+    "scanColor": "Scanner",
+    "viewFullStamp": "Voir le tampon Complet"
+  },
+  "singleStampDetail": {
+    "collected": "Collecté",
+    "collectedOn": "Collecté le {{date}}",
+    "funFact": "Anecdote",
+    "aboutThisStamp": "À propos de ce tampon",
+    "exportPhoto": "Exporter la photo",
+    "viewOnMap": "Voir sur la carte",
+    "scan": "Scanner"
+  },
+  "stampCompleted": {
+    "title": "Tampon Complété",
+    "subtitle": "Vous avez collecté chaque couleur de ce tampon",
+    "viewStamp": "Voir le tampon",
+    "continueCollecting": "Continuer la Collecte"
+  },
+  "scan": {
+    "title": "Que scannez-vous ?",
+    "nearby": "Le plus proche de vous, dans un rayon de 2 km",
+    "noneNearby": "Rien trouvé à proximité",
+    "noneNearbyText": "Nous n'avons trouvé aucun regard d'égout ni tampon dans un rayon de 2 km, ou la localisation est désactivée. Vérifiez vos paramètres de localisation et réessayez.",
+    "tryAgain": "Réessayer",
+    "backToHome": "Retour à l'accueil",
+    "noneOfThese": "Aucun, retour à l'accueil",
+    "finding": "Recherche de votre position",
+    "position": "Positionnez le tampon dans le cadre",
+    "tips": "Conseils de scan",
+    "autoDetect": "Détection automatique",
+    "comingSoon": "Bientôt disponible",
+    "retake": "Refaire",
+    "validate": "Valider",
+    "colorChooser": "Quelle couleur estampillez-vous ?",
+    "colorChooserSub": "Les couleurs restantes d'abord.",
+    "openCamera": "Ouvrir l'appareil photo"
+  },
+  "review": {
+    "title": "Vérifier la photo",
+    "caption": "Le nom, l'emplacement et le cadre sont ajoutés automatiquement."
+  },
+  "tips": {
+    "skip": "Passer",
+    "nextTip": "Conseil suivant",
+    "startCollecting": "Commencer la collecte",
+    "tip": "Conseil {{n}} sur 3",
+    "title1": "Comment scanner un regard d'égout",
+    "step1Title": "Trouvez un regard",
+    "step1Text": "Appuyez sur Scan, choisissez un regard proche et encadrez-le.",
+    "title2": "Comment scanner un tampon",
+    "step2Title": "Choisissez la couleur",
+    "step2Text": "Les tampons multicolores nécessitent une photo par couleur d'encre.",
+    "title3": "Révision et validation",
+    "step3Title": "Vérifiez votre photo",
+    "step3Text": "Reprenez-la si nécessaire, puis validez pour l'enregistrer."
+  }
+}

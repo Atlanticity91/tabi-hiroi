@@ -1,12 +1,18 @@
+import path from 'node:path'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vitest/config'
 import { VitePWA } from 'vite-plugin-pwa'
 
-const _base = process.env.VITE_BASE ?? '/'
+const base = process.env.VITE_BASE ?? '/tabi-hiroi/'
 
 // https://vite.dev/config/
 export default defineConfig({
-  base: _base,
+  base,
+  resolve: {
+    alias: {
+      '@': path.resolve(import.meta.dirname, 'src'),
+    },
+  },
   plugins: [
     react(),
     VitePWA({
@@ -15,14 +21,15 @@ export default defineConfig({
       manifest: {
         name: 'TabiHiroi',
         short_name: 'TabiHiroi',
-        description: 'Eat your way through Paris, one table at a time.',
+        description:
+          'Offline-first PWA for collecting Japanese manhole covers and stamps.',
         lang: 'en',
-        start_url: _base,
-        scope: _base,
+        start_url: base,
+        scope: base,
         display: 'standalone',
         orientation: 'portrait',
-        background_color: '#FFF8F6',
-        theme_color: '#FFF8F6',
+        background_color: '#FDF8F8',
+        theme_color: '#C9306A',
         icons: [
           {
             src: 'icons/icon-192.png',
@@ -44,26 +51,16 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,woff2,png,svg,ico}'],
-        navigateFallback: `${_base}index.html`,
-        navigateFallbackDenylist : [ /\/map\//, /\.pmtiles$/ ],
-        // CacheFirst route for the Paris PMTiles extract. The
-        // workbox-range-requests plugin is intentionally not imported here
-        // because workbox-core references `self` which breaks vitest config
-        // loading. Range request support can be added to the generated SW
-        // separately if needed.
-        runtimeCaching: [
-          {
-            urlPattern: /^https?:\/\/.*\/map\/japan\.pmtiles/,
-            handler: 'CacheFirst',
-          },
-        ],
+        globIgnores: ['**/map/**'],
+        navigateFallback: `${base}index.html`,
+        navigateFallbackDenylist: [/\/map\//, /\.pmtiles$/],
       },
     }),
   ],
   test: {
     environment: 'jsdom',
     globals: true,
-    setupFiles: ['./tests/setup.ts'],
+    setupFiles: ['./src/test/setup.ts'],
     restoreMocks: true,
   },
 })

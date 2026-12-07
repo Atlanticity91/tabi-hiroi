@@ -1,0 +1,165 @@
+{
+  "appName": "TabiHiroi",
+  "tagline": "Collect Japanese manhole covers and stamps",
+  "home": {
+    "title": "TabiHiroi",
+    "overallProgress": "Overall Progress",
+    "manholeCovers": "Manhole Covers",
+    "stamps": "Stamps",
+    "recentlyCollected": "Recently Collected",
+    "viewAll": "View all",
+    "explore": "Explore",
+    "collected": "Collected"
+  },
+  "tabBar": {
+    "home": "Home",
+    "map": "Map",
+    "scan": "Scan",
+    "collection": "Collection",
+    "profile": "Profile"
+  },
+  "common": {
+    "back": "Back",
+    "scan": "Scan",
+    "share": "Share",
+    "more": "More",
+    "close": "Close",
+    "validate": "Validate",
+    "retake": "Retake",
+    "continueCollecting": "Continue Collecting",
+    "album": "Album",
+    "flash": "Flash"
+  },
+  "collection": {
+    "title": "Collection",
+    "manholeCovers": "Manhole Covers",
+    "stamps": "Stamps",
+    "explore": "Explore",
+    "backToHome": "Back to Home",
+    "filter": "Filter"
+  },
+  "manholes": {
+    "title": "Manhole Covers",
+    "searchPlaceholder": "Search manhole covers...",
+    "filter": "Filter",
+    "collectedCount": "{{collected}} / {{total}} Collected",
+    "city": "City",
+    "viewAll": "View all"
+  },
+  "manholeDetail": {
+    "collected": "Collected",
+    "collectedOn": "Collected on {{date}}",
+    "anecdote": "Anecdote",
+    "exportPhoto": "Export photo",
+    "viewOnMap": "View on Map",
+    "scan": "Scan",
+    "noAnecdote": "No anecdote available."
+  },
+  "manholeCollected": {
+    "title": "Manhole Collected",
+    "subtitle": "You've added this manhole cover to your collection",
+    "viewManhole": "View Manhole",
+    "continueCollecting": "Continue Collecting"
+  },
+  "filter": {
+    "title": "Filter",
+    "reset": "Reset",
+    "status": "Status",
+    "all": "All",
+    "in_progress": "In Progress",
+    "completed": "Completed",
+    "not_started": "Not Started",
+    "prefecture": "Prefecture",
+    "allPrefectures": "All Prefectures",
+    "showResults": "Show {{count}} Results"
+  },
+  "stamps": {
+    "title": "Stamps",
+    "searchPlaceholder": "Search stamps...",
+    "filter": "Filter",
+    "collectedCount": "{{collected}} / {{total}} Collected",
+    "multi": "Stamps with multiple ink passes",
+    "single": "Stamps in a single color",
+    "viewAll": "View all"
+  },
+  "stampOverview": {
+    "multi": "Multi-color",
+    "single": "Single-color",
+    "multiDesc": "Stamps with multiple ink passes",
+    "singleDesc": "Stamps in a single color",
+    "chevron": "Explore",
+    "multiCount": "{{collected}} / {{total}}",
+    "singleCount": "{{collected}} / {{total}}"
+  },
+  "stampList": {
+    "multi": "Multi-color Stamps",
+    "single": "Single-color Stamps",
+    "prefecture": "Prefecture",
+    "ink": "Ink",
+    "notStarted": "Not captured yet",
+    "completedOn": "Completed {{date}}",
+    "scan": "Scan",
+    "viewFullStamp": "View Full Stamp"
+  },
+  "stampProgress": {
+    "inProgress": "In Progress",
+    "completed": "Completed",
+    "notCaptured": "Not captured yet",
+    "completedOn": "Completed {{date}}",
+    "scanColor": "Scan",
+    "viewFullStamp": "View Full Stamp"
+  },
+  "singleStampDetail": {
+    "collected": "Collected",
+    "collectedOn": "Collected on {{date}}",
+    "funFact": "Fun fact",
+    "aboutThisStamp": "About this stamp",
+    "exportPhoto": "Export photo",
+    "viewOnMap": "View on Map",
+    "scan": "Scan"
+  },
+  "stampCompleted": {
+    "title": "Stamp Completed",
+    "subtitle": "You've collected every color of this stamp",
+    "viewStamp": "View Stamp",
+    "continueCollecting": "Continue Collecting"
+  },
+  "scan": {
+    "title": "What are you scanning?",
+    "nearby": "Closest to you, within 2 km",
+    "noneNearby": "Nothing found nearby",
+    "noneNearbyText": "We could not find a manhole or stamp within 2 km, or location is turned off. Check your location settings and try again.",
+    "tryAgain": "Try again",
+    "backToHome": "Back to Home",
+    "noneOfThese": "None of these, go back",
+    "finding": "Finding where you are",
+    "position": "Position the stamp within the frame",
+    "tips": "Scanning tips",
+    "autoDetect": "Auto-detect",
+    "comingSoon": "Coming soon",
+    "retake": "Retake",
+    "validate": "Validate",
+    "colorChooser": "Which color are you stamping?",
+    "colorChooserSub": "Remaining colors come first.",
+    "openCamera": "Open camera"
+  },
+  "review": {
+    "title": "Review photo",
+    "caption": "Name, location and frame are added automatically."
+  },
+  "tips": {
+    "skip": "Skip",
+    "nextTip": "Next tip",
+    "startCollecting": "Start collecting",
+    "tip": "Tip {{n}} of 3",
+    "title1": "How to scan a manhole cover",
+    "step1Title": "Find a manhole",
+    "step1Text": "Tap Scan, pick a manhole nearby, and frame it.",
+    "title2": "How to scan a stamp",
+    "step2Title": "Pick the ink color",
+    "step2Text": "Multi-color stamps need one photo per ink color.",
+    "title3": "Review and validate",
+    "step3Title": "Check your photo",
+    "step3Text": "Retake if needed, then validate to save it."
+  }
+}

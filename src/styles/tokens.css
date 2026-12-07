@@ -1,0 +1,62 @@
+/* Design tokens. Import first in main.tsx. */
+:root {
+  /* surfaces + text */
+  --bg: #FDF8F8;
+  --surface: #FFFFFF;
+  --art-bg: #F4EEF0;        /* grey panel behind manhole / stamp art */
+  --dark: #323035;          /* completion + camera backgrounds */
+  --text: #2A2230;
+  --muted: #6B6270;         /* 4.5:1 on --bg */
+  --line: #F1E6EA;
+
+  /* brand */
+  --pink: #C9306A;
+  --pink-btn-top: #DE4A7E;
+  --pink-soft: #FCE4EC;
+  --pink-chip: #F9DCE5;
+  --track-pink: #F6DDE5;
+  --lavender: #7B5EC7;
+  --lavender-mid: #9B7FD8;
+  --lavender-soft: #EEE8FA;
+  --blue-soft: #E4EEFA;
+
+  /* multi-color stamp inks, in order */
+  --c-red: #E0607E;
+  --c-yellow: #F2C14E;
+  --c-green: #4FAE8A;
+  --c-blue: #6FA8DC;
+  --c-purple: #B9A6E8;
+  --ink-off: #E7DFE3;       /* color not collected yet */
+  --rainbow: linear-gradient(90deg, #E0607E, #F2C14E, #4FAE8A, #5B9BD5, #9B7FD8);
+
+  /* shape + elevation */
+  --radius-card: 18px;
+  --radius-sheet: 28px;
+  --radius-pill: 99px;
+  --shadow-card: 0 2px 12px rgba(80, 40, 60, .07);
+  --shadow-btn: 0 6px 16px rgba(201, 48, 106, .3);
+  --overlay: rgba(40, 30, 40, .5);
+
+  /* layout */
+  --tab-h: 84px;
+  --screen-pad: 20px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+
+  /* type */
+  --font: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --fs-xs: 12px; --fs-sm: 13px; --fs-md: 14px; --fs-lg: 16px;
+  --fs-xl: 20px; --fs-2xl: 24px; --fs-3xl: 28px;
+
+  /* photo overlay (baked into captured photos, see AGENTS.md 4.3) */
+  --ov-frame-outer: #C9306A;  --ov-frame-inner: #FFFFFF;
+  --ov-band: #FDF8F8;         --ov-band-ground: #F1D7E2;
+  --ov-sun: #F7C9D6;          --ov-fuji: #BFB2E6;  --ov-torii: #D9534F;
+  --ov-sakura: #F7C9D6;       --ov-sakura-edge: #E985A5;
+  --ov-chip: rgba(255, 255, 255, .9);
+
+  /* map style (custom @protomaps/basemaps flavor, see AGENTS.md 7.3) */
+  --map-land: #F1EDE8;  --map-water: #CFE3F0;  --map-water-label: #6A99B8;
+  --map-park: #D7E8D2;  --map-road: #FFFFFF;   --map-road-casing: #E2DAD0;
+  --map-rail: #C9C3C6;  --map-label: #6B6270;
+}

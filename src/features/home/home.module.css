@@ -1,0 +1,187 @@
+.homeHeader {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.homeIcon {
+  width: 64px;
+  height: 64px;
+  flex: none;
+}
+
+.title {
+  color: var(--pink);
+  font-size: var(--fs-3xl);
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.tagline {
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+
+.progressSection {
+  margin-bottom: 24px;
+}
+
+.ringCard {
+  position: relative;
+  width: 110px;
+  height: 110px;
+}
+
+.ringSvg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.ringTrack {
+  fill: none;
+  stroke: var(--track-pink);
+  stroke-width: 8;
+  stroke-linecap: round;
+}
+
+.ringFill {
+  fill: none;
+  stroke: var(--pink);
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-dasharray: 314;
+  stroke-dashoffset: 314;
+  transition: stroke-dashoffset 0.5s ease;
+}
+
+.ringPercent {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 24px;
+  color: var(--text);
+}
+
+.counts {
+  display: flex;
+  gap: 24px;
+}
+
+.count {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.countLabel {
+  color: var(--muted);
+  font-size: var(--fs-xs);
+}
+
+.countValue {
+  font-weight: 700;
+  color: var(--text);
+}
+
+.categoriesSection {
+  margin-bottom: 24px;
+}
+
+.categoryCards {
+  display: flex;
+  gap: 14px;
+}
+
+.categoryCard {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+  text-decoration: none;
+  color: inherit;
+}
+
+.categoryCardActive {
+  background: var(--pink-chip);
+}
+
+.artPanel {
+  height: 130px;
+  border-radius: 18px;
+  background: var(--pink-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.categoryBody {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.categoryName {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.explore {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--pink);
+}
+
+.sectionTitle {
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  color: var(--text);
+  margin: 0 0 12px;
+}
+
+.recentSection {
+  margin-bottom: 40px;
+}
+
+.recentHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.recentTitle {
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  color: var(--text);
+}
+
+.viewAll {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--pink);
+  text-decoration: none;
+}
+
+.recentGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.recentCell {
+  aspect-ratio: 1;
+  border-radius: 12px;
+  background: var(--art-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #D9CFD4;
+  font-size: var(--fs-xs);
+}
