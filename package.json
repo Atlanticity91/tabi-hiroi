@@ -27,7 +27,7 @@
     "pmtiles": "^4.1.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-i18next": "^15.5.0",
+    "react-i18next": "^18.0.3",
     "react-router-dom": "^7.5.0",
     "zod": "^4.6.7"
   },
@@ -43,7 +43,7 @@
     "@vitejs/devtools": "^0.8.3",
     "@vitejs/devtools-rolldown": "^0.8.3",
     "@vitejs/devtools-vite": "^0.8.3",
-    "@vitejs/plugin-basic-ssl": "^1.1.4",
+    "@vitejs/plugin-basic-ssl": "^2.3.0",
     "@vitejs/plugin-react": "^6.3.0",
     "eslint": "^10.15.0",
     "eslint-plugin-jsx-a11y": "^6.10.2",
@@ -58,5 +58,10 @@
     "vite": "^8.4.0",
     "vite-plugin-pwa": "^1.1.0",
     "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "eslint-plugin-jsx-a11y": {
+      "eslint": "$eslint"
+    }
   }
 }
