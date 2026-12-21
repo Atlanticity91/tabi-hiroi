@@ -1,0 +1,85 @@
+/* Profile screen styles */
+
+.screen {
+  position: relative;
+  min-height: 100dvh;
+  padding: calc(var(--safe-top) + 56px) var(--screen-pad) calc(var(--tab-h) + var(--safe-bottom) + 16px);
+  background: var(--bg);
+}
+
+.header {
+  margin-bottom: 24px;
+}
+
+.title {
+  font-size: var(--fs-2xl);
+  font-weight: 700;
+  color: var(--text);
+}
+
+.section {
+  margin-bottom: 24px;
+}
+
+.sectionTitle {
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 12px;
+}
+
+.sectionBody {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.label {
+  color: var(--muted);
+  font-size: var(--fs-md);
+  min-width: 100px;
+}
+
+.value {
+  color: var(--text);
+  font-size: var(--fs-md);
+}
+
+.languageButtons {
+  display: flex;
+  gap: 8px;
+}
+
+.languageButtons button {
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  font-size: var(--fs-md);
+}
+
+.languageButtons button.selected {
+  background: var(--pink-chip);
+  color: var(--pink);
+}
+
+.actionBtn {
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  font-size: var(--fs-md);
+}

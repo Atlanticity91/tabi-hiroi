@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { X, Check, RefreshCw } from '@/components';
 import { getPending, clearPending } from './captureStore';
 import { db } from '@/db/db';
+import { putCapture } from '@/db/repositories';
 import { multiStampProgress } from '@/domain/rules';
 import type { Item, StampColor } from '@/domain/types';
 import styles from './photoReview.module.css';
@@ -41,7 +42,7 @@ export function PhotoReviewScreen() {
       height,
     };
 
-    await db.captures.put(capture);
+      await putCapture(capture);
 
     if (kind === 'manhole') {
       navigate(`/manholes/${itemId}/collected`);

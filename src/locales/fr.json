@@ -28,7 +28,10 @@
     "retake": "Refaire",
     "continueCollecting": "Continuer la collecte",
     "album": "Album",
-    "flash": "Flash"
+    "flash": "Flash",
+    "locate_me": "Localiser",
+    "view": "Voir",
+    "not_collected": "Non collecté"
   },
   "collection": {
     "title": "Collection",
@@ -161,5 +164,28 @@
     "title3": "Révision et validation",
     "step3Title": "Vérifiez votre photo",
     "step3Text": "Reprenez-la si nécessaire, puis validez pour l'enregistrer."
+  },
+  "map": {
+    "tiles_unavailable": "Cartes hors ligne indisponibles"
+  },
+  "profile": {
+    "title": "Profil",
+    "language": "Langue",
+    "backupAndData": "Sauvegarde et données",
+    "catalogue": "Catalogue",
+    "about": "À propos",
+    "languageCurrent": "Langue actuelle",
+    "backupExport": "Exporter la sauvegarde",
+    "backupImport": "Importer la sauvegarde",
+    "backupExportAll": "Exporter toutes les photos",
+    "storageUsed": "Espace utilisé",
+    "catalogueCheck": "Vérifier les mises à jour",
+    "catalogueVersion": "Version du catalogue",
+    "catalogueLastChecked": "Dernière vérification",
+    "aboutReplayTips": "Rejouer les conseils",
+    "aboutVersion": "Version",
+    "aboutLicense": "Licence MIT",
+    "storageUsedLabel": "Espace utilisé",
+    "updateNow": "Mettre à jour"
   }
 }

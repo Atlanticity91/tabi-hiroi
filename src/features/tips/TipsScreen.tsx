@@ -19,8 +19,8 @@ export function TipsScreen() {
     }
   }, [tip]);
 
-  const handleSkip = useCallback(() => {
-    void setMeta('tipsSeen', 'true');
+  const handleSkip = useCallback(async () => {
+    await setMeta('tipsSeen', 'true');
     navigate('/');
   }, [navigate]);
 
@@ -31,8 +31,8 @@ export function TipsScreen() {
     [],
   );
 
-  const handleComplete = useCallback(() => {
-    void setMeta('tipsSeen', 'true');
+  const handleComplete = useCallback(async () => {
+    await setMeta('tipsSeen', 'true');
     navigate('/');
   }, [navigate]);
 

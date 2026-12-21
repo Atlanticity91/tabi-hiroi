@@ -1,0 +1,135 @@
+/**
+ * MapPreviewCard (AGENTS.md section 7.3).
+ *
+ * Bottom preview card shown when tapping a map point or cluster.
+ * Displays thumb or silhouette, name, prefecture/city, status badge,
+ * "View" link and a small pink Scan button.
+ */
+
+import { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Camera, MapPin, X } from '@/components';
+import { PhotoPlaceholder } from '@/components';
+import { useObjectUrl } from '@/components';
+import { db } from '@/db/db';
+import { prefectureByCode } from '@/data/prefectures';
+import type { Item } from '@/domain/types';
+import styles from './mapPreviewCard.module.css';
+
+interface MapPreviewCardProps {
+  feature: {
+    id: string;
+    kind: 'manhole' | 'stamp';
+    name: string;
+    prefectureCode: string;
+    collected: boolean;
+    captured: number;
+    total: number;
+    colors?: string[];
+  };
+  onClose: () => void;
+  onView: (id: string, kind: 'manhole' | 'stamp', colors?: string[]) => void;
+  onScan: (id: string, kind: 'manhole' | 'stamp', color?: string) => void;
+}
+
+export function MapPreviewCard({
+  feature,
+  onClose,
+  onView,
+  onScan,
+}: MapPreviewCardProps) {
+  const { t } = useTranslation();
+
+  const [thumbBlob, setThumbBlob] = useState<Blob | null>(null);
+  const [item, setItem] = useState<Item | null>(null);
+
+  // Load item data for city name and full name (AGENTS.md 7.3)
+  useEffect(() => {
+    const loadItem = async () => {
+      const dbItem = await db.items.get(feature.id);
+      if (dbItem) setItem(dbItem as Item);
+    };
+    loadItem();
+  }, [feature.id]);
+
+  // Load thumb blob for collected items (AGENTS.md 4.4: thumbs use thumbBlob)
+  useEffect(() => {
+    const loadThumb = async () => {
+      if (!item) return;
+      const itemCaptures = await db.captures.where('itemId').equals(item.id).toArray();
+      if (itemCaptures.length > 0) {
+        setThumbBlob(itemCaptures[itemCaptures.length - 1].thumbBlob);
+      }
+    };
+    loadThumb();
+  }, [item]);
+
+  const thumbUrl = useObjectUrl(thumbBlob);
+
+  const prefecture = prefectureByCode(feature.prefectureCode);
+  const cityName = item?.city.en ?? item?.city.ja ?? '';
+  const name = item?.names.en ?? item?.names.ja ?? feature.name;
+
+  const statusText = feature.collected
+    ? t('common.collected')
+    : t('common.not_collected');
+  const statusVariant = feature.collected ? 'collected' : 'not_collected';
+
+  return (
+    <div className={styles.mapPreview} onClick={(e) => e.stopPropagation()}>
+      <button
+        className="icon-btn icon-btn--ghost"
+        onClick={onClose}
+        aria-label={t('common.close')}
+      >
+        <X size={20} strokeWidth={2} aria-hidden="true" />
+      </button>
+
+      <div className={styles.thumbWrap}>
+        {feature.collected && thumbUrl ? (
+          <img src={thumbUrl} alt="" className={styles.thumb} />
+        ) : (
+          <PhotoPlaceholder className={styles.silhouette} />
+        )}
+        {feature.collected && (
+          <span className={styles.collectedBadge} aria-hidden="true" />
+        )}
+      </div>
+
+      <div className={styles.body}>
+        <div className={styles.name}>{name}</div>
+        <div className={styles.location}>
+          <MapPin size={12} strokeWidth={2} aria-hidden="true" />
+          <span>
+            {prefecture ? prefecture.names.en : ''} · {cityName}
+          </span>
+        </div>
+        <span className={`status-pill ${statusVariant}`}>{statusText}</span>
+      </div>
+
+      <div className={styles.actions}>
+        <div className={styles.actionGroup}>
+          <button
+            className="btn-text"
+            onClick={() => onView(feature.id, feature.kind, feature.colors)}
+            aria-label={t('common.view')}
+          >
+            {t('common.view')}
+          </button>
+        </div>
+        <div className={styles.actionGroup}>
+          <button
+            className="btn-secondary"
+            onClick={() => onScan(feature.id, feature.kind, feature.colors?.[0])}
+            aria-label={t('common.scan')}
+          >
+            <Camera size={16} strokeWidth={2} aria-hidden="true" />
+            {t('common.scan')}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default MapPreviewCard;

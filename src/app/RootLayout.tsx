@@ -4,6 +4,7 @@ import { TabBar } from './TabBar';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { getMeta } from '@/db/db';
 import { TipsScreen } from '@/features/tips/TipsScreen';
+import { UpdateToast } from '@/features/pwa/UpdateToast';
 
 export function RootLayout() {
   const location = useLocation();
@@ -29,6 +30,7 @@ export function RootLayout() {
     <>
       <Outlet />
       <TabBar />
+      <UpdateToast />
     </>
   );
 }

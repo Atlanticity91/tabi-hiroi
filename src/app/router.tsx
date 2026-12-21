@@ -15,11 +15,9 @@ import { NearbyPickerScreen } from '@/features/scan/NearbyPickerScreen';
 import { ScanScreen } from '@/features/scan/ScanScreen';
 import { PhotoReviewScreen } from '@/features/scan/PhotoReviewScreen';
 import { ColorChooserScreen } from '@/features/scan/ColorChooserScreen';
-import {
-  MapScreen,
-  ProfileScreen,
-  TipsScreen,
-} from './placeholderScreens';
+import { MapScreen } from '@/features/map/MapScreen';
+import { ProfileScreen } from '@/features/profile/ProfileScreen';
+import { TipsScreen } from './placeholderScreens';
 
 export const router = createHashRouter([
   {

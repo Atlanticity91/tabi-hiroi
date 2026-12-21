@@ -28,7 +28,10 @@
     "retake": "Retake",
     "continueCollecting": "Continue Collecting",
     "album": "Album",
-    "flash": "Flash"
+    "flash": "Flash",
+    "locate_me": "Locate me",
+    "view": "View",
+    "not_collected": "Not collected"
   },
   "collection": {
     "title": "Collection",
@@ -161,5 +164,28 @@
     "title3": "Review and validate",
     "step3Title": "Check your photo",
     "step3Text": "Retake if needed, then validate to save it."
+  },
+  "map": {
+    "tiles_unavailable": "Map tiles unavailable offline"
+  },
+  "profile": {
+    "title": "Profile",
+    "language": "Language",
+    "backupAndData": "Backup and data",
+    "catalogue": "Catalogue",
+    "about": "About",
+    "languageCurrent": "Current language",
+    "backupExport": "Export backup",
+    "backupImport": "Import backup",
+    "backupExportAll": "Export all photos",
+    "storageUsed": "Storage used",
+    "catalogueCheck": "Check for updates",
+    "catalogueVersion": "Catalogue version",
+    "catalogueLastChecked": "Last checked",
+    "aboutReplayTips": "Replay tips",
+    "aboutVersion": "Version",
+    "aboutLicense": "MIT Licence",
+    "storageUsedLabel": "Storage used",
+    "updateNow": "Update now"
   }
 }

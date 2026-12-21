@@ -1,0 +1,68 @@
+/* MapScreen styles (AGENTS.md section 7.3, 7.4) */
+
+.mapScreen {
+  position: fixed;
+  inset: 0;
+  max-width: 480px;
+  margin: 0 auto;
+  background: var(--bg);
+}
+
+.searchRow {
+  position: absolute;
+  z-index: 10;
+  top: calc(var(--safe-top) + 16px);
+  left: var(--screen-pad);
+  right: var(--screen-pad);
+  display: flex;
+  gap: 8px;
+}
+
+.searchRow {
+  position: absolute;
+  z-index: 10;
+  top: calc(var(--safe-top) + 16px);
+  left: var(--screen-pad);
+  right: var(--screen-pad);
+  display: flex;
+  gap: 8px;
+}
+
+.mapCanvas {
+  position: absolute;
+  inset: 0 0 calc(var(--tab-h) + var(--safe-bottom)) 0;
+}
+
+.mapChips {
+  position: absolute;
+  z-index: 2;
+  top: calc(var(--safe-top) + 16px);
+  left: var(--screen-pad);
+  right: var(--screen-pad);
+  display: flex;
+  gap: 8px;
+}
+
+.mapNote {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  transform: translateX(-50%);
+  top: calc(var(--safe-top) + 72px);
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  font-size: var(--fs-xs);
+  color: var(--muted);
+}
+
+.maplibregl-ctrl-attrib {
+  font-family: var(--font);
+}
+
+/* Ensure maplibre container fills the mapCanvas */
+.maplibregl-map {
+  width: 100%;
+  height: 100%;
+}

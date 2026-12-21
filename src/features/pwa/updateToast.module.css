@@ -1,0 +1,53 @@
+/* Update toast styles for PWA update notification (AGENTS.md section 9) */
+
+.updateToast {
+  position: fixed;
+  bottom: calc(var(--safe-bottom) + 84px + 16px);
+  left: var(--screen-pad);
+  right: var(--screen-pad);
+  max-width: 480px;
+  margin: 0 auto;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.updateToast__container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--surface);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: 12px 16px;
+  box-sizing: border-box;
+}
+
+.updateToast__message {
+  font-size: var(--fs-sm);
+  color: var(--text);
+  flex: 1;
+}
+
+.dismissBtn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.updateBtn {
+  margin-top: 8px;
+  width: 100%;
+  height: 36px;
+  border-radius: var(--radius-pill);
+  background: var(--pink);
+  color: #fff;
+  font: 600 var(--fs-sm) var(--font);
+  cursor: pointer;
+}
+
+.updateBtn:hover {
+  opacity: 0.9;
+}
