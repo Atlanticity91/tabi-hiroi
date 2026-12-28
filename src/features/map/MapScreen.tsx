@@ -2,12 +2,12 @@
  * MapScreen (AGENTS.md section 7).
  *
  * Full-bleed MapLibre GL JS map with PMTiles basemap. One GeoJSON source
- * with clustering drives all pins (no DOM markers). Manhole pins are --pink,
- * stamp pins are --lavender; collected = filled circle with white ring, not
- * collected = white fill with coloured stroke.
+ * with clustering drives all pins (no DOM markers). Manhole pins are pink
+ * (#C9306A), stamp pins are lavender (#7B5EC7); collected = filled circle
+ * with white ring, not collected = white fill with coloured stroke.
  *
- * Supports ?focus=manhole:<id> / ?focus=stamp:<id> to fly to an item and
- * open its preview card. Locate-me button does a one-shot geolocation.
+ * Clicking a pin opens its preview card (name, prefecture/city, status,
+ * View and Scan buttons). Locate-me button does a one-shot geolocation.
  * Online-only in the MVP.
  */
 
@@ -57,7 +57,7 @@ export function MapScreen() {
         ['==', ['$type', 'Point']],
         ['!', ['get', 'collected']],
         ['!', ['has', 'cluster']],
-      ] as any,
+      ] as unknown as maplibregl.FilterSpecification,
       paint: {
         'circle-color': '#FFFFFF',
         'circle-radius': 7,
@@ -82,7 +82,7 @@ export function MapScreen() {
         ['==', ['$type', 'Point']],
         ['==', ['get', 'collected'], true],
         ['!', ['has', 'cluster']],
-      ] as any,
+      ] as unknown as maplibregl.FilterSpecification,
       paint: {
         'circle-color': [
           'case',
@@ -153,7 +153,7 @@ export function MapScreen() {
     setMap(mapInstance);
 
     mapInstance.on('load', () => {
-      // Build and add GeoJSON source
+      // Build and add GeoJSON source (the pins)
       buildItemsGeoJSON().then((geoJSON) => {
         mapInstance.addSource('items', {
           type: 'geojson',
@@ -161,7 +161,7 @@ export function MapScreen() {
           cluster: true,
           clusterMaxZoom: 14,
           clusterRadius: 50,
-        } as any);
+        } as maplibregl.GeoJSONSourceSpecification);
 
         // Fit bounds to all items (AGENTS.md 7.3)
         const bounds = new maplibregl.LngLatBounds();
@@ -185,7 +185,7 @@ export function MapScreen() {
         }
       });
 
-      // Feature click - open preview card
+      // Feature click - open preview card with pin info
       mapInstance.on('click', 'item-point-collected', (e) => {
         const features = e.features;
         if (!features || features.length === 0) return;
@@ -224,8 +224,8 @@ export function MapScreen() {
           layers: ['clusters'],
         });
         if (features && features.length > 0) {
-          const zoom = (features[0].properties as any).cluster_zoom as number;
-          const coords = (features[0].geometry as any).coordinates as [number, number];
+          const zoom = (features[0].properties as { cluster_zoom?: number }).cluster_zoom as number;
+          const coords = (features[0].geometry as unknown as { coordinates: [number, number] }).coordinates;
           mapInstance.flyTo({
             center: coords,
             zoom: zoom + 2,
@@ -247,7 +247,7 @@ export function MapScreen() {
       mapInstance.remove();
       setMap(null);
     };
-  }, []);
+  }, [addLayers]);
 
   // Handle locate-me button
   const handleLocate = useCallback(() => {
@@ -334,7 +334,7 @@ export function MapScreen() {
             <span className="sr-only">{t('common.locate_me')}</span>
           </button>
 
-          {/* Preview card */}
+          {/* Preview card (pin info on click) */}
           {preview && (
             <MapPreviewCard
               feature={preview}

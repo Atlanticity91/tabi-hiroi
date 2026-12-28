@@ -58,6 +58,22 @@
 .timeline-item__body { flex: 1; min-width: 0; }
 .timeline-item__name { font-size: 15px; font-weight: 600; }
 
+/* Greyscale for not-started items */
+.timeline-item--grey { filter: grayscale(1); opacity: 0.85; }
+.photo-thumb--grey { filter: grayscale(1); opacity: 0.85; }
+.silhouette--grey { color: #B9A6E8; }
+
+/* Ink dots row (multi-color stamps) */
+.timeline-item__dots { display: flex; gap: 4px; margin-top: 4px; }
+.timeline-item__count { margin-left: 6px; font-size: var(--fs-xs); font-weight: 600; color: var(--muted); }
+
+/* Single lavender dot (single-color stamps) */
+.timeline-item__dot-single { display: inline-flex; gap: 4px; align-items: center; margin-top: 4px; }
+.timeline-item__dot-single::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--c, var(--lavender)); }
+
+/* Chevron on right side */
+.timeline-item__chevron { color: #B9A6E8; }
+
 /* ---- buttons, chips, switch ---- */
 .btn-primary { display: flex; align-items: center; justify-content: center; width: 100%; height: 54px; border: 0; border-radius: 28px; color: #fff; font: 600 var(--fs-lg) var(--font); text-decoration: none; background: linear-gradient(180deg, var(--pink-btn-top), var(--pink)); box-shadow: var(--shadow-btn); }
 .btn-secondary { display: flex; align-items: center; justify-content: center; width: 100%; height: 52px; border: 0; border-radius: 26px; background: #EFE9EB; color: var(--text); font: 600 15px var(--font); }

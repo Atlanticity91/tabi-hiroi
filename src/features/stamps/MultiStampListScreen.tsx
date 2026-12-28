@@ -130,7 +130,7 @@ export function MultiStampListScreen() {
       </div>
 
       <div className={styles.progressContainer}>
-        <div className="progress progress--pink">
+        <div className="progress">
           <div
             className="progress__fill"
             style={{ width: `${Math.round(progress * 100)}%` }}
@@ -149,16 +149,22 @@ export function MultiStampListScreen() {
           const captured = stats?.captured ?? 0;
           const completed = stats?.completed ?? false;
           const prefecture = prefectureByCode(item.prefectureCode);
-          const firstColor = item.colors[0];
-          const accentColor = firstColor ? INK_COLORS[firstColor] : '#7B5EC7';
+          const dotColors = item.colors.map((c) => INK_COLORS[c]);
+          const countText = `${captured} / ${item.colors.length}`;
+          const status: 'collected' | 'in_progress' | 'not_started' = completed
+            ? 'collected'
+            : captured > 0
+              ? 'in_progress'
+              : 'not_started';
           return (
             <TimelineItem
               key={item.id}
               name={item.names.en ?? item.names.ja ?? ''}
               prefecture={prefecture ? prefecture.names.en : ''}
-              status={completed ? 'collected' : captured > 0 ? 'in_progress' : 'not_started'}
-              accentColor={accentColor}
-              thumbSrc={undefined}
+              status={status}
+              dots={dotColors}
+              countText={countText}
+              rightVariant={completed ? 'check' : 'chevron'}
               onClick={() => navigate(`/stamps/multi/${item.id}`)}
             />
           );

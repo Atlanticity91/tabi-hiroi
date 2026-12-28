@@ -26,6 +26,10 @@
   font-size: var(--fs-xs);
 }
 
+.progressContainer {
+  margin-bottom: 24px;
+}
+
 .timeline {
   position: relative;
   margin-top: 16px;

@@ -77,7 +77,7 @@ export function HomeScreen() {
             }
           >
             <div className={styles.artPanel}>
-              <ManholeArt size={56} />
+              <ManholeArt size={78} />
             </div>
             <div className={styles.categoryBody}>
               <h2 className={styles.categoryName}>{t('home.manholeCovers')}</h2>
@@ -91,7 +91,7 @@ export function HomeScreen() {
             }
           >
             <div className={styles.artPanel}>
-              <StampArt kind="multi" size={56} />
+              <StampArt kind="multi" size={78} />
             </div>
             <div className={styles.categoryBody}>
               <h2 className={styles.categoryName}>{t('home.stamps')}</h2>

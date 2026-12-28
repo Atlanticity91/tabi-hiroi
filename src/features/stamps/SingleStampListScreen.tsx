@@ -117,7 +117,7 @@ export function SingleStampListScreen() {
       </div>
 
       <div className={styles.progressContainer}>
-        <div className="progress progress--pink">
+        <div className="progress progress--lavender">
           <div
             className="progress__fill"
             style={{ width: `${Math.round(progress * 100)}%` }}
@@ -140,7 +140,8 @@ export function SingleStampListScreen() {
               prefecture={prefecture ? prefecture.names.en : ''}
               status={collected ? 'collected' : 'not_started'}
               accentColor="#7B5EC7"
-              thumbSrc={undefined}
+              dots={['#7B5EC7']}
+              rightVariant={collected ? 'check' : 'ring'}
               onClick={() => navigate(`/stamps/single/${item.id}`)}
             />
           );

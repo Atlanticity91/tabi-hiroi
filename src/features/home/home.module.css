@@ -114,7 +114,7 @@
 .artPanel {
   height: 130px;
   border-radius: 18px;
-  background: var(--pink-soft);
+  background: var(--art-bg);
   display: flex;
   align-items: center;
   justify-content: center;

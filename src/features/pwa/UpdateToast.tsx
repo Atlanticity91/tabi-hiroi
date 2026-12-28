@@ -42,6 +42,7 @@ export function UpdateToast() {
       navigator.serviceWorker.addEventListener('statechange', (e) => {
         const target = e.target as ServiceWorker;
         if (target.state === 'installed') {
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any -- skipWaiting is a ServiceWorker method not in TS lib types
           (target as any).skipWaiting?.();
         }
       });

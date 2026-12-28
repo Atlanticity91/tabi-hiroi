@@ -3,7 +3,7 @@
  *
  * Bottom preview card shown when tapping a map point or cluster.
  * Displays thumb or silhouette, name, prefecture/city, status badge,
- * "View" link and a small pink Scan button.
+ * "View" link and "Scan" button.
  */
 
 import { useState, useEffect } from 'react';
@@ -28,7 +28,7 @@ interface MapPreviewCardProps {
     colors?: string[];
   };
   onClose: () => void;
-  onView: (id: string, kind: 'manhole' | 'stamp', colors?: string[]) => void;
+  onView: (id: string, kind: 'manhole' | 'stamp') => void;
   onScan: (id: string, kind: 'manhole' | 'stamp', color?: string) => void;
 }
 
@@ -64,7 +64,7 @@ export function MapPreviewCard({
     loadThumb();
   }, [item]);
 
-  const thumbUrl = useObjectUrl(thumbBlob);
+  const thumbUrl = useObjectUrl(thumbBlob ?? undefined);
 
   const prefecture = prefectureByCode(feature.prefectureCode);
   const cityName = item?.city.en ?? item?.city.ja ?? '';
@@ -74,6 +74,14 @@ export function MapPreviewCard({
     ? t('common.collected')
     : t('common.not_collected');
   const statusVariant = feature.collected ? 'collected' : 'not_collected';
+
+  const handleView = () => {
+    onView(feature.id, feature.kind);
+  };
+
+  const handleScan = () => {
+    onScan(feature.id, feature.kind, feature.colors?.[0]);
+  };
 
   return (
     <div className={styles.mapPreview} onClick={(e) => e.stopPropagation()}>
@@ -111,7 +119,7 @@ export function MapPreviewCard({
         <div className={styles.actionGroup}>
           <button
             className="btn-text"
-            onClick={() => onView(feature.id, feature.kind, feature.colors)}
+            onClick={handleView}
             aria-label={t('common.view')}
           >
             {t('common.view')}
@@ -120,7 +128,7 @@ export function MapPreviewCard({
         <div className={styles.actionGroup}>
           <button
             className="btn-secondary"
-            onClick={() => onScan(feature.id, feature.kind, feature.colors?.[0])}
+            onClick={handleScan}
             aria-label={t('common.scan')}
           >
             <Camera size={16} strokeWidth={2} aria-hidden="true" />
