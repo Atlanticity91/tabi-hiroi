@@ -66,19 +66,41 @@ export function ManholeListScreen() {
     return filtered;
   }, [items, captures, filters, debouncedQuery]);
 
-  const capturedMap = useMemo(() => {
-    const map = new Map<string, boolean>();
+  // Build per-item captured state + thumb blob (gallery-size, 320px)
+  const itemData = useMemo(() => {
+    const map = new Map<string, { collected: boolean; thumbBlob?: Blob }>();
     if (captures) {
-      for (const c of captures) {
-        const itemCaptures = captures.filter((x) => x.itemId === c.itemId);
-        map.set(c.itemId, manholeCollected(itemCaptures).collected);
+      for (const item of results) {
+        const itemCaptures = captures.filter((c) => c.itemId === item.id);
+        const r = manholeCollected(itemCaptures);
+        const lastCapture = itemCaptures[itemCaptures.length - 1];
+        map.set(item.id, {
+          collected: r.collected,
+          ...(r.collected && lastCapture ? { thumbBlob: lastCapture.thumbBlob } : {}),
+        });
       }
     }
     return map;
-  }, [captures]);
+  }, [captures, results]);
+
+  // Create object URLs for collected items with thumb blobs (memoized + cleanup)
+  const [thumbUrls, setThumbUrls] = useState<Map<string, string>>(new Map());
+  useEffect(() => {
+    const urls = new Map<string, string>();
+    for (const [itemId, data] of itemData) {
+      if (data.collected && data.thumbBlob) {
+        urls.set(itemId, URL.createObjectURL(data.thumbBlob));
+      }
+    }
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- object URL creation is a side effect, see useObjectUrl hook
+    setThumbUrls(urls);
+    return () => {
+      urls.forEach((url) => URL.revokeObjectURL(url));
+    };
+  }, [itemData]);
 
   const collectedCount = results.filter(
-    (i) => capturedMap.get(i.id) ?? false,
+    (i) => itemData.get(i.id)?.collected ?? false,
   ).length;
   const totalCount = results.length;
   const progress = totalCount === 0 ? 0 : collectedCount / totalCount;
@@ -142,9 +164,11 @@ export function ManholeListScreen() {
 
       <div className={styles.grid}>
         {results.map((item) => {
-          const collected = capturedMap.get(item.id) ?? false;
+          const data = itemData.get(item.id);
+          const collected = data?.collected ?? false;
           const prefecture = prefectureByCode(item.prefectureCode);
           const cityName = item.city.en ?? item.city.ja ?? '';
+          const thumbUrl = collected ? thumbUrls.get(item.id) : undefined;
 
           return (
             <div
@@ -161,7 +185,11 @@ export function ManholeListScreen() {
               }}
             >
               <div className={styles.artPanel}>
-                <Silhouette kind="manhole" className={styles.silhouette} />
+                {thumbUrl ? (
+                  <img src={thumbUrl} alt="" className={styles.collectionThumb} />
+                ) : (
+                  <Silhouette kind="manhole" className={styles.silhouette} />
+                )}
                 {collected && (
                   <span className="check-badge check-badge--corner" aria-hidden="true" />
                 )}
@@ -186,3 +214,5 @@ export function ManholeListScreen() {
     </div>
   );
 }
+
+export default ManholeListScreen;

@@ -6,6 +6,7 @@ import { ChevronLeft, Share2, MapPin, Camera, ManholeArt } from '@/components';
 import { db } from '@/db/db';
 import { manholeCollected } from '@/domain/rules';
 import { prefectureByCode } from '@/data/prefectures';
+import { useObjectUrl } from '@/components';
 import styles from './manholeDetail.module.css';
 
 export function ManholeDetailScreen() {
@@ -38,6 +39,8 @@ export function ManholeDetailScreen() {
     item && item.kind === 'manhole'
       ? (item.anecdote?.en ?? item.anecdote?.ja)
       : undefined;
+
+  const displayUrl = useObjectUrl(capture?.displayBlob);
 
   const takenAt = capture
     ? new Date(capture.takenAt).toLocaleDateString(undefined, {
@@ -98,7 +101,11 @@ export function ManholeDetailScreen() {
       </header>
 
       <div className={styles.hero}>
-        <ManholeArt size={140} />
+        {collected && displayUrl ? (
+          <img src={displayUrl} alt="" className={styles.heroPhoto} />
+        ) : (
+          <ManholeArt size={140} />
+        )}
       </div>
 
       <div className={styles.delimiter} />

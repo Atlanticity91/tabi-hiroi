@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect } from 'react';
+import { useState, useCallback, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router-dom';
 import { X, Zap, Image, Sun, Activity, Lock, Globe } from '@/components';
@@ -17,7 +17,8 @@ export function ScanScreen() {
 
   const [item, setItem] = useState<Item | null>(null);
   const [photoDataUrl, setPhotoDataUrl] = useState<string | null>(null);
-  const [showReview, setShowReview] = useState(false);
+
+  const albumInputRef = useRef<HTMLInputElement>(null);
 
   const { error, supported, videoRef, canvasRef, capture } = useCamera();
 
@@ -120,10 +121,10 @@ export function ScanScreen() {
       });
 
       setPhotoDataUrl(null);
-      setShowReview(true);
+      navigate('/scan/review');
     };
     imgEl.src = photoDataUrl;
-  }, [photoDataUrl, item, color, i18n.language]);
+  }, [photoDataUrl, item, color, i18n.language, navigate]);
 
   const handleShutter = useCallback(() => {
     const dataUrl = capture();
@@ -132,14 +133,14 @@ export function ScanScreen() {
     }
   }, [capture]);
 
+  const handleAlbum = useCallback(() => {
+    albumInputRef.current?.click();
+  }, []);
+
   const handleClose = useCallback(() => {
     clearPending();
     navigate(-1);
   }, [navigate]);
-
-  if (showReview) {
-    return null;
-  }
 
   if (!supported) {
     return (
@@ -166,24 +167,38 @@ export function ScanScreen() {
               if (!file) return;
               const url = URL.createObjectURL(file);
               setPhotoDataUrl(url);
-              setShowReview(true);
             }}
           />
+          <button
+            className="btn-secondary"
+            onClick={handleValidate}
+            disabled={!photoDataUrl}
+            style={{
+              position: 'fixed',
+              bottom: '100px',
+              left: '20px',
+              right: '20px',
+              maxWidth: 440,
+              margin: '0 auto',
+            }}
+          >
+            {t('scan.validate')}
+          </button>
+          <button
+            className="btn-secondary"
+            onClick={handleClose}
+            style={{
+              position: 'fixed',
+              bottom: '170px',
+              left: '20px',
+              right: '20px',
+              maxWidth: 440,
+              margin: '0 auto',
+            }}
+          >
+            {t('common.close')}
+          </button>
         </div>
-        <button
-          className="btn-secondary"
-          onClick={handleClose}
-          style={{
-            position: 'fixed',
-            bottom: '100px',
-            left: '20px',
-            right: '20px',
-            maxWidth: 440,
-            margin: '0 auto',
-          }}
-        >
-          {t('common.close')}
-        </button>
       </div>
     );
   }
@@ -203,12 +218,26 @@ export function ScanScreen() {
         </h1>
         <button
           className="icon-btn icon-btn--ghost"
-          onClick={() => {}}
-          aria-label={t('common.more')}
+          onClick={handleAlbum}
+          aria-label={t('common.album')}
         >
           <Image size={22} strokeWidth={2} aria-hidden="true" />
         </button>
       </header>
+
+      <input
+        ref={albumInputRef}
+        type="file"
+        accept="image/*"
+        capture="environment"
+        style={{ display: 'none' }}
+        onChange={(e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          const url = URL.createObjectURL(file);
+          setPhotoDataUrl(url);
+        }}
+      />
 
       <div className={styles.viewfinderWrap}>
         <video ref={videoRef} className={styles.video} autoPlay playsInline />
@@ -259,7 +288,7 @@ export function ScanScreen() {
       <div className={styles.controls}>
         <button
           className="icon-btn icon-btn--ghost"
-          onClick={() => {}}
+          onClick={handleAlbum}
           aria-label={t('common.album')}
         >
           <Image size={22} strokeWidth={2} aria-hidden="true" />
@@ -296,3 +325,5 @@ export function ScanScreen() {
     </div>
   );
 }
+
+export default ScanScreen;

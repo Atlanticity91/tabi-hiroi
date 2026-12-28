@@ -18,6 +18,12 @@
   margin-bottom: 16px;
 }
 
+.heroPhoto {
+  width: 190px;
+  border-radius: 50%;
+  filter: drop-shadow(0 8px 18px rgba(80, 40, 60, 0.25));
+}
+
 .detailSheet {
   position: relative;
   margin-top: -20px;

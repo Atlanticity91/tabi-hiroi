@@ -76,31 +76,47 @@ export function MultiStampListScreen() {
     return filtered;
   }, [items, captures, filters, debouncedQuery]);
 
-  const capturedMap = useMemo(() => {
-    const map = new Map<string, { captured: number; total: number; completed: boolean }>();
+  // Build per-item captured state + thumb blob (gallery-size, 320px)
+  const itemData = useMemo(() => {
+    const map = new Map<string, { completed: boolean; captured: number; total: number; thumbBlob?: Blob }>();
     if (captures) {
       for (const item of results) {
         if (item.kind !== 'stamp-multi') continue;
         const itemCaptures = captures.filter((c) => c.itemId === item.id);
         const r = multiStampProgress(item.colors, itemCaptures);
-        map.set(item.id, { captured: r.captured, total: r.total, completed: r.collected });
+        const lastCapture = itemCaptures[itemCaptures.length - 1];
+        map.set(item.id, {
+          completed: r.collected,
+          captured: r.captured,
+          total: r.total,
+          ...(r.collected && lastCapture ? { thumbBlob: lastCapture.thumbBlob } : {}),
+        });
       }
     }
     return map;
   }, [captures, results]);
 
+  // Create object URLs for collected items with thumb blobs (memoized + cleanup)
+  const [thumbUrls, setThumbUrls] = useState<Map<string, string>>(new Map());
+  useEffect(() => {
+    const urls = new Map<string, string>();
+    for (const [itemId, data] of itemData) {
+      if (data.completed && data.thumbBlob) {
+        urls.set(itemId, URL.createObjectURL(data.thumbBlob));
+      }
+    }
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- object URL creation is a side effect, see useObjectUrl hook
+    setThumbUrls(urls);
+    return () => {
+      urls.forEach((url) => URL.revokeObjectURL(url));
+    };
+  }, [itemData]);
+
   const collectedCount = results.filter(
-    (i) => capturedMap.get(i.id)?.completed ?? false,
+    (i) => itemData.get(i.id)?.completed ?? false,
   ).length;
   const totalCount = results.length;
   const progress = totalCount === 0 ? 0 : collectedCount / totalCount;
-
-  const handleItemPress = useMemo(
-    () => (id: string) => {
-      navigate(`/stamps/multi/${id}`);
-    },
-    [navigate],
-  );
 
   return (
     <div className="screen">
@@ -152,29 +168,33 @@ export function MultiStampListScreen() {
       <div className={styles.grid}>
         {results.map((item) => {
           if (item.kind !== 'stamp-multi') return null;
-          const stats = capturedMap.get(item.id);
-          const captured = stats?.captured ?? 0;
-          const completed = stats?.completed ?? false;
+          const data = itemData.get(item.id);
+          const completed = data?.completed ?? false;
           const prefecture = prefectureByCode(item.prefectureCode);
           const cityName = item.city.en ?? item.city.ja ?? '';
           const dotColors = item.colors.map((c) => INK_COLORS[c]);
+          const thumbUrl = completed ? thumbUrls.get(item.id) : undefined;
 
           return (
             <div
               key={item.id}
-              className={`${styles.collectionCard}${completed ? ' ' + styles.collected : ''}`}
-              onClick={() => handleItemPress(item.id)}
+              className={styles.collectionCard}
+              onClick={() => navigate(`/stamps/multi/${item.id}`)}
               role="button"
               tabIndex={0}
               onKeyDown={(e) => {
                 if (e.key === 'Enter' || e.key === ' ') {
                   e.preventDefault();
-                  handleItemPress(item.id);
+                  navigate(`/stamps/multi/${item.id}`);
                 }
               }}
             >
               <div className={styles.artPanel}>
-                <Silhouette kind="stamp" className={styles.silhouette} />
+                {thumbUrl ? (
+                  <img src={thumbUrl} alt="" className={styles.collectionThumb} />
+                ) : (
+                  <Silhouette kind="stamp" className={styles.silhouette} />
+                )}
                 {completed && (
                   <span className="check-badge check-badge--corner" aria-hidden="true" />
                 )}
@@ -188,7 +208,9 @@ export function MultiStampListScreen() {
                   {dotColors.map((c) => (
                     <span key={c} className="dot" style={{ '--c': c } as React.CSSProperties} />
                   ))}
-                  <span className={styles.inkCount}>{captured} / {item.colors.length}</span>
+                  <span className={styles.inkCount}>
+                    {data?.captured ?? 0} / {data?.total ?? item.colors.length}
+                  </span>
                 </div>
               </div>
             </div>

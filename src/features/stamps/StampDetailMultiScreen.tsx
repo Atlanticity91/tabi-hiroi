@@ -92,7 +92,7 @@ export function StampDetailMultiScreen() {
   const allCaptured = stats.completed;
 
   const handleScanColor = (color: StampColor) => {
-    navigate(`/stamps/${multiItem.id}/${color}`);
+    navigate(`/scan/stamp/${multiItem.id}/${color}`);
   };
 
   const handleViewFullStamp = () => {

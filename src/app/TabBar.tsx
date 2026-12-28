@@ -28,25 +28,16 @@ export function TabBar() {
   return (
     <nav className="tab-bar" aria-label="Bottom navigation">
       {TABS.map((tab) => {
-        if (tab.scan) {
-          return (
-            <a
-              key={tab.to}
-              href={tab.to}
-              className="tab-bar__scan"
-              aria-label={t(tab.key)}
-              title={t(tab.key)}
-            >
-              <tab.icon strokeWidth={2} size={26} aria-hidden="true" />
-            </a>
-          );
-        }
         return (
           <NavLink
             key={tab.to}
             to={tab.to}
             className={({ isActive }) => {
               let active = isActive;
+              if (tab.scan) {
+                active = isActive && location.pathname === '/scan';
+                return `tab-bar__scan${active ? ' tab-bar__item--active' : ''}`;
+              }
               if (tab.key === 'tabBar.collection' && isCollectionRoute(location.pathname)) {
                 active = true;
               }
@@ -54,8 +45,8 @@ export function TabBar() {
             }}
             aria-label={t(tab.key)}
           >
-            <tab.icon strokeWidth={2} size={22} aria-hidden="true" />
-            <span className="tab-bar__label">{t(tab.key)}</span>
+            <tab.icon strokeWidth={2} size={tab.scan ? 26 : 22} aria-hidden="true" />
+            {!tab.scan && <span className="tab-bar__label">{t(tab.key)}</span>}
           </NavLink>
         );
       })}

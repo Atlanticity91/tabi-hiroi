@@ -67,27 +67,44 @@ export function SingleStampListScreen() {
     return filtered;
   }, [items, captures, filters, debouncedQuery]);
 
-  const capturedMap = useMemo(() => {
-    const map = new Map<string, boolean>();
+  // Build per-item captured state + thumb blob (gallery-size, 320px)
+  const itemData = useMemo(() => {
+    const map = new Map<string, { collected: boolean; thumbBlob?: Blob }>();
     if (captures) {
       for (const item of results) {
         const itemCaptures = captures.filter((c) => c.itemId === item.id);
-        map.set(item.id, singleStampCollected(itemCaptures).collected);
+        const r = singleStampCollected(itemCaptures);
+        const lastCapture = itemCaptures[itemCaptures.length - 1];
+        map.set(item.id, {
+          collected: r.collected,
+          ...(r.collected && lastCapture ? { thumbBlob: lastCapture.thumbBlob } : {}),
+        });
       }
     }
     return map;
   }, [captures, results]);
 
-  const collectedCount = results.filter((i) => capturedMap.get(i.id) ?? false).length;
+  // Create object URLs for collected items with thumb blobs (memoized + cleanup)
+  const [thumbUrls, setThumbUrls] = useState<Map<string, string>>(new Map());
+  useEffect(() => {
+    const urls = new Map<string, string>();
+    for (const [itemId, data] of itemData) {
+      if (data.collected && data.thumbBlob) {
+        urls.set(itemId, URL.createObjectURL(data.thumbBlob));
+      }
+    }
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- object URL creation is a side effect, see useObjectUrl hook
+    setThumbUrls(urls);
+    return () => {
+      urls.forEach((url) => URL.revokeObjectURL(url));
+    };
+  }, [itemData]);
+
+  const collectedCount = results.filter(
+    (i) => itemData.get(i.id)?.collected ?? false,
+  ).length;
   const totalCount = results.length;
   const progress = totalCount === 0 ? 0 : collectedCount / totalCount;
-
-  const handleItemPress = useMemo(
-    () => (id: string) => {
-      navigate(`/stamps/single/${id}`);
-    },
-    [navigate],
-  );
 
   return (
     <div className="screen">
@@ -138,26 +155,32 @@ export function SingleStampListScreen() {
 
       <div className={styles.grid}>
         {results.map((item) => {
-          const collected = capturedMap.get(item.id) ?? false;
+          const data = itemData.get(item.id);
+          const collected = data?.collected ?? false;
           const prefecture = prefectureByCode(item.prefectureCode);
           const cityName = item.city.en ?? item.city.ja ?? '';
+          const thumbUrl = collected ? thumbUrls.get(item.id) : undefined;
 
           return (
             <div
               key={item.id}
-              className={`${styles.collectionCard}${collected ? ' ' + styles.collected : ''}`}
-              onClick={() => handleItemPress(item.id)}
+              className={styles.collectionCard}
+              onClick={() => navigate(`/stamps/single/${item.id}`)}
               role="button"
               tabIndex={0}
               onKeyDown={(e) => {
                 if (e.key === 'Enter' || e.key === ' ') {
                   e.preventDefault();
-                  handleItemPress(item.id);
+                  navigate(`/stamps/single/${item.id}`);
                 }
               }}
             >
               <div className={styles.artPanel}>
-                <Silhouette kind="stamp" className={styles.silhouette} />
+                {thumbUrl ? (
+                  <img src={thumbUrl} alt="" className={styles.collectionThumb} />
+                ) : (
+                  <Silhouette kind="stamp" className={styles.silhouette} />
+                )}
                 {collected && (
                   <span className="check-badge check-badge--corner" aria-hidden="true" />
                 )}

@@ -6,6 +6,7 @@ import { ChevronLeft, Share2, MapPin, Camera, StampArt } from '@/components';
 import { db } from '@/db/db';
 import { singleStampCollected } from '@/domain/rules';
 import { prefectureByCode } from '@/data/prefectures';
+import { useObjectUrl } from '@/components';
 import type { Item } from '@/domain/types';
 import styles from './singleStampDetail.module.css';
 
@@ -38,6 +39,8 @@ export function SingleStampDetailScreen() {
   const funFact = singleItem?.funFact?.en ?? singleItem?.funFact?.ja;
   const description = item?.description.en ?? item?.description.ja ?? '';
 
+  const displayUrl = useObjectUrl(capture?.displayBlob);
+
   const takenAt = capture
     ? new Date(capture.takenAt).toLocaleDateString(undefined, {
         year: 'numeric',
@@ -59,7 +62,7 @@ export function SingleStampDetailScreen() {
   };
 
   const handleScan = () => {
-    navigate(`/stamps/${id}`);
+    navigate(`/scan/stamp/${id}`);
   };
 
   const handleViewOnMap = () => {
@@ -97,7 +100,11 @@ export function SingleStampDetailScreen() {
       </header>
 
       <div className={styles.hero}>
-        <StampArt kind="single" size={140} />
+        {collected && displayUrl ? (
+          <img src={displayUrl} alt="" className={styles.heroPhoto} />
+        ) : (
+          <StampArt kind="single" size={140} />
+        )}
       </div>
 
       <div className={styles.delimiter} />
