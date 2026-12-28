@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useNavigate, useParams } from 'react-router-dom';
-import { ChevronLeft, Share2, Camera, ChevronRight } from '@/components';
+import { ChevronLeft, Share2, Camera, ChevronRight, MapPin } from '@/components';
 import { db } from '@/db/db';
 import { multiStampProgress } from '@/domain/rules';
 import { prefectureByCode } from '@/data/prefectures';
@@ -79,6 +79,7 @@ export function StampDetailMultiScreen() {
   const prefecture = prefectureByCode(multiItem?.prefectureCode ?? '');
   const cityName = multiItem?.city.en ?? multiItem?.city.ja ?? '';
   const name = multiItem?.names.en ?? multiItem?.names.ja ?? '';
+  const funFact = multiItem?.funFact?.en ?? multiItem?.funFact?.ja;
 
   if (!multiItem) {
     return (
@@ -96,6 +97,10 @@ export function StampDetailMultiScreen() {
 
   const handleViewFullStamp = () => {
     navigate(`/stamps/single/${multiItem.id}`);
+  };
+
+  const handleViewOnMap = () => {
+    navigate(`/map?focus=stamp:${multiItem.id}`);
   };
 
   return (
@@ -122,6 +127,8 @@ export function StampDetailMultiScreen() {
         <StampArt kind="multi" size={140} />
       </div>
 
+      <div className={styles.delimiter} />
+
       <div className={styles.detailSheet}>
         <div className={styles.locationRow}>
           <span className={styles.locationText}>
@@ -129,11 +136,12 @@ export function StampDetailMultiScreen() {
           </span>
         </div>
 
-        <h1 className={styles.itemTitle}>{name}</h1>
-
-        <span className={styles.statusPill}>
-          {allCaptured ? t('stampProgress.completed') : t('stampProgress.inProgress')}
-        </span>
+        <h1 className={styles.itemTitle}>
+          {name}
+          <span className={styles.statusPill}>
+            {allCaptured ? t('stampProgress.completed') : t('stampProgress.inProgress')}
+          </span>
+        </h1>
 
         <div className={styles.colorBar}>
           {INK_ORDER.map((color) => {
@@ -152,6 +160,13 @@ export function StampDetailMultiScreen() {
             {stats.captured} / {stats.total}
           </span>
         </div>
+
+        {funFact ? (
+          <div className={styles.noteCard}>
+            <span className={styles.noteTitle}>{t('singleStampDetail.funFact')}</span>
+            <p className={styles.noteText}>{funFact}</p>
+          </div>
+        ) : null}
 
         <div className={styles.colorRows}>
           {multiItem.colors.map((color: StampColor) => {
@@ -205,7 +220,17 @@ export function StampDetailMultiScreen() {
             );
           })}
         </div>
+      </div>
 
+      <div className={styles.detailActions}>
+        <button
+          className="btn-secondary"
+          onClick={handleViewOnMap}
+          aria-label={t('stampProgress.viewOnMap')}
+        >
+          <MapPin size={20} strokeWidth={2} aria-hidden="true" />
+          {t('stampProgress.viewOnMap')}
+        </button>
         <button
           className="btn-primary"
           onClick={handleViewFullStamp}
@@ -217,3 +242,5 @@ export function StampDetailMultiScreen() {
     </div>
   );
 }
+
+export default StampDetailMultiScreen;

@@ -1,45 +1,27 @@
-.hero {
-  position: relative;
-  height: 400px;
+.header {
   display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  padding-bottom: 24px;
-  background: #F4D3DC;
-}
-
-.heroBar {
-  position: absolute;
-  z-index: 1;
-  left: var(--screen-pad);
-  right: var(--screen-pad);
-  top: calc(var(--safe-top) + 56px);
-  display: flex;
+  align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  margin-bottom: 24px;
 }
 
-.heroPhoto {
-  width: 220px;
-  border-radius: 12px;
-  filter: drop-shadow(0 8px 18px rgba(80, 40, 60, 0.25));
+.title {
+  font-size: var(--fs-2xl);
+  font-weight: 700;
+  color: var(--text);
 }
 
-.silhouetteHero {
-  width: 220px;
-  height: 220px;
+.hero {
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 12px;
-  background: var(--art-bg);
-  color: #D9CFD4;
-  font-size: 48px;
+  margin-bottom: 16px;
 }
 
 .detailSheet {
   position: relative;
   margin-top: -20px;
+  margin-bottom: 70px;
   padding: 24px var(--screen-pad);
   border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
   background: var(--bg);
@@ -61,11 +43,14 @@
   font-size: 24px;
   font-weight: 700;
   color: var(--text);
-  margin: 8px 0 16px;
+  margin: 8px 0 12px;
   letter-spacing: -0.5px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
-.collectedPill {
+.statusPill {
   display: inline-block;
   padding: 4px 10px;
   border-radius: var(--radius-pill);
@@ -73,7 +58,7 @@
   color: var(--pink);
   font-size: var(--fs-xs);
   font-weight: 600;
-  margin-left: 8px;
+  margin-bottom: 0;
 }
 
 .description {
@@ -83,20 +68,20 @@
   margin-bottom: 16px;
 }
 
-.anecdoteCard {
+.noteCard {
   margin-top: 16px;
   padding: 16px;
   border-radius: 16px;
   background: var(--pink-soft);
 }
 
-.anecdoteTitle {
+.noteTitle {
   font-size: var(--fs-md);
   font-weight: 600;
   color: var(--pink);
 }
 
-.anecdoteText {
+.noteText {
   margin-top: 8px;
   font-size: var(--fs-sm);
   line-height: 1.5;
@@ -109,16 +94,23 @@
   margin-bottom: 24px;
 }
 
+.delimiter {
+  height: 1px;
+  background: var(--line);
+  margin: 0 var(--screen-pad);
+}
+
 .detailActions {
   position: absolute;
   left: var(--screen-pad);
   right: var(--screen-pad);
-  bottom: calc(var(--safe-bottom) + 34px);
+  bottom: calc(var(--tab-h) + var(--safe-bottom) + 16px);
   display: flex;
   gap: 12px;
 }
 
-.detailActions .btn-secondary {
+.detailActions .btn-secondary,
+.detailActions .btn-primary {
   flex: 1;
   width: auto;
   gap: 8px;

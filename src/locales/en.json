@@ -31,7 +31,8 @@
     "flash": "Flash",
     "locate_me": "Locate me",
     "view": "View",
-    "not_collected": "Not collected"
+    "not_collected": "Not collected",
+    "inProgress": "In Progress"
   },
   "collection": {
     "title": "Collection",
@@ -110,7 +111,8 @@
     "notCaptured": "Not captured yet",
     "completedOn": "Completed {{date}}",
     "scanColor": "Scan",
-    "viewFullStamp": "View Full Stamp"
+    "viewFullStamp": "View Full Stamp",
+    "viewOnMap": "View on Map"
   },
   "singleStampDetail": {
     "collected": "Collected",

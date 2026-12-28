@@ -31,7 +31,8 @@
     "flash": "Flash",
     "locate_me": "Localiser",
     "view": "Voir",
-    "not_collected": "Non collecté"
+    "not_collected": "Non collecté",
+    "inProgress": "En cours"
   },
   "collection": {
     "title": "Collection",
@@ -110,7 +111,8 @@
     "notCaptured": "Non capturé encore",
     "completedOn": "Complété le {{date}}",
     "scanColor": "Scanner",
-    "viewFullStamp": "Voir le tampon Complet"
+    "viewFullStamp": "Voir le tampon Complet",
+    "viewOnMap": "Voir sur la carte"
   },
   "singleStampDetail": {
     "collected": "Collecté",
