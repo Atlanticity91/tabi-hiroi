@@ -8,7 +8,7 @@ import { db } from '@/db/db';
 import { multiStampProgress } from '@/domain/rules';
 import { searchItems } from '@/domain/search';
 import { prefectureByCode } from '@/data/prefectures';
-import { TimelineItem } from '@/components';
+import { Silhouette } from '@/components';
 import { FilterSheet } from '@/features/filter/FilterSheet';
 import type { StampColor } from '@/domain/types';
 import styles from './multiStampList.module.css';
@@ -95,6 +95,13 @@ export function MultiStampListScreen() {
   const totalCount = results.length;
   const progress = totalCount === 0 ? 0 : collectedCount / totalCount;
 
+  const handleItemPress = useMemo(
+    () => (id: string) => {
+      navigate(`/stamps/multi/${id}`);
+    },
+    [navigate],
+  );
+
   return (
     <div className="screen">
       <header className={styles.header}>
@@ -142,31 +149,49 @@ export function MultiStampListScreen() {
         </div>
       </div>
 
-      <div className={styles.timeline}>
+      <div className={styles.grid}>
         {results.map((item) => {
           if (item.kind !== 'stamp-multi') return null;
           const stats = capturedMap.get(item.id);
           const captured = stats?.captured ?? 0;
           const completed = stats?.completed ?? false;
           const prefecture = prefectureByCode(item.prefectureCode);
+          const cityName = item.city.en ?? item.city.ja ?? '';
           const dotColors = item.colors.map((c) => INK_COLORS[c]);
-          const countText = `${captured} / ${item.colors.length}`;
-          const status: 'collected' | 'in_progress' | 'not_started' = completed
-            ? 'collected'
-            : captured > 0
-              ? 'in_progress'
-              : 'not_started';
+
           return (
-            <TimelineItem
+            <div
               key={item.id}
-              name={item.names.en ?? item.names.ja ?? ''}
-              prefecture={prefecture ? prefecture.names.en : ''}
-              status={status}
-              dots={dotColors}
-              countText={countText}
-              rightVariant={completed ? 'check' : 'chevron'}
-              onClick={() => navigate(`/stamps/multi/${item.id}`)}
-            />
+              className={`${styles.collectionCard}${completed ? ' ' + styles.collected : ''}`}
+              onClick={() => handleItemPress(item.id)}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  handleItemPress(item.id);
+                }
+              }}
+            >
+              <div className={styles.artPanel}>
+                <Silhouette kind="stamp" className={styles.silhouette} />
+                {completed && (
+                  <span className="check-badge check-badge--corner" aria-hidden="true" />
+                )}
+              </div>
+              <div className={styles.body}>
+                <div className={styles.name}>{item.names.en ?? item.names.ja ?? ''}</div>
+                <div className={styles.city}>
+                  {prefecture ? prefecture.names.en : ''} · {cityName}
+                </div>
+                <div className={styles.inkDots}>
+                  {dotColors.map((c) => (
+                    <span key={c} className="dot" style={{ '--c': c } as React.CSSProperties} />
+                  ))}
+                  <span className={styles.inkCount}>{captured} / {item.colors.length}</span>
+                </div>
+              </div>
+            </div>
           );
         })}
       </div>
@@ -180,3 +205,5 @@ export function MultiStampListScreen() {
     </div>
   );
 }
+
+export default MultiStampListScreen;

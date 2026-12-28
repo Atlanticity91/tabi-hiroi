@@ -8,7 +8,7 @@ import { db } from '@/db/db';
 import { singleStampCollected } from '@/domain/rules';
 import { searchItems } from '@/domain/search';
 import { prefectureByCode } from '@/data/prefectures';
-import { TimelineItem } from '@/components';
+import { Silhouette } from '@/components';
 import { FilterSheet } from '@/features/filter/FilterSheet';
 
 import styles from './singleStampList.module.css';
@@ -82,6 +82,13 @@ export function SingleStampListScreen() {
   const totalCount = results.length;
   const progress = totalCount === 0 ? 0 : collectedCount / totalCount;
 
+  const handleItemPress = useMemo(
+    () => (id: string) => {
+      navigate(`/stamps/single/${id}`);
+    },
+    [navigate],
+  );
+
   return (
     <div className="screen">
       <header className={styles.header}>
@@ -129,21 +136,39 @@ export function SingleStampListScreen() {
         </div>
       </div>
 
-      <div className={styles.timeline}>
+      <div className={styles.grid}>
         {results.map((item) => {
           const collected = capturedMap.get(item.id) ?? false;
           const prefecture = prefectureByCode(item.prefectureCode);
+          const cityName = item.city.en ?? item.city.ja ?? '';
+
           return (
-            <TimelineItem
+            <div
               key={item.id}
-              name={item.names.en ?? item.names.ja ?? ''}
-              prefecture={prefecture ? prefecture.names.en : ''}
-              status={collected ? 'collected' : 'not_started'}
-              accentColor="#7B5EC7"
-              dots={['#7B5EC7']}
-              rightVariant={collected ? 'check' : 'ring'}
-              onClick={() => navigate(`/stamps/single/${item.id}`)}
-            />
+              className={`${styles.collectionCard}${collected ? ' ' + styles.collected : ''}`}
+              onClick={() => handleItemPress(item.id)}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  handleItemPress(item.id);
+                }
+              }}
+            >
+              <div className={styles.artPanel}>
+                <Silhouette kind="stamp" className={styles.silhouette} />
+                {collected && (
+                  <span className="check-badge check-badge--corner" aria-hidden="true" />
+                )}
+              </div>
+              <div className={styles.body}>
+                <div className={styles.name}>{item.names.en ?? item.names.ja ?? ''}</div>
+                <div className={styles.city}>
+                  {prefecture ? prefecture.names.en : ''} · {cityName}
+                </div>
+              </div>
+            </div>
           );
         })}
       </div>
@@ -157,3 +182,5 @@ export function SingleStampListScreen() {
     </div>
   );
 }
+
+export default SingleStampListScreen;
