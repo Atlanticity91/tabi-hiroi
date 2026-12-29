@@ -11,6 +11,7 @@
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
+import { zip } from 'fflate';
 import { db } from '@/db/db';
 import { getMeta, setMeta } from '@/db/db';
 import styles from './profile.module.css';
@@ -37,9 +38,16 @@ export function ProfileScreen() {
   const [catalogueVersion, setCatalogueVersion] = useState<string>('');
   const [catalogueLastChecked, setCatalogueLastChecked] = useState<string>('');
   const [storageUsed, setStorageUsed] = useState<string>('0 B');
-void setStorageUsed;
 
-  // Load meta on mount
+  const formatBytes = (bytes: number): string => {
+    if (bytes === 0) return '0 B';
+    const k = 1024;
+    const sizes = ['B', 'KB', 'MB', 'GB'];
+    const i = Math.floor(Math.log(bytes) / Math.log(k));
+    return `${parseFloat((bytes / Math.pow(k, i)).toFixed(2))} ${sizes[i]}`;
+  };
+
+  // Load meta + storage estimate on mount
   useEffect(() => {
     const loadMeta = async () => {
       const langVal = await getMeta('lang');
@@ -48,6 +56,12 @@ void setStorageUsed;
       if (catVersion) setCatalogueVersion(catVersion);
       const catChecked = await getMeta('catalogueCheckedAt');
       if (catChecked) setCatalogueLastChecked(catChecked);
+
+      // Estimate IndexedDB storage used (AGENTS.md 4.4)
+      if ('storage' in navigator && navigator.storage.estimate) {
+        const est = await navigator.storage.estimate();
+        setStorageUsed(formatBytes(est.usage ?? 0));
+      }
     };
     loadMeta();
   }, []);
@@ -94,6 +108,55 @@ void setStorageUsed;
       URL.revokeObjectURL(url);
     } catch (err) {
       console.error('Export backup failed:', err);
+    }
+  };
+
+  const handleExportAllPhotos = async () => {
+    // Export all photos as a ZIP of fullBlobs (AGENTS.md 4.5)
+    try {
+      const captures = await db.captures.toArray();
+      if (captures.length === 0) {
+        alert(t('profile.exportAllPhotosEmpty'));
+        return;
+      }
+
+      const entries: Record<string, Uint8Array> = {};
+      for (const cap of captures) {
+        if (!cap.fullBlob) continue;
+        const arrayBuffer = await cap.fullBlob.arrayBuffer();
+        const fileName = `${cap.key}.jpg`;
+        entries[fileName] = new Uint8Array(arrayBuffer) as unknown as Uint8Array;
+      }
+
+      // Also include a manifest
+      const manifest = {
+        app: 'TabiHiroi',
+        exportedAt: new Date().toISOString(),
+        count: captures.length,
+      };
+      const manifestBytes = new TextEncoder().encode(JSON.stringify(manifest, null, 2)) as unknown as Uint8Array;
+      entries['manifest.json'] = manifestBytes;
+
+      const zipBlob = await new Promise<Blob>((resolve) => {
+        zip(entries, (err: Error | null, data: Uint8Array) => {
+          if (err) {
+            console.error('ZIP creation failed:', err);
+            resolve(new Blob([], { type: 'application/zip' }));
+            return;
+          }
+          resolve(new Blob([data as unknown as BlobPart], { type: 'application/zip' }));
+        });
+      });
+
+      const url = URL.createObjectURL(zipBlob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `tabihiroi-photos-${new Date().toISOString().split('T')[0]}.zip`;
+      a.click();
+      URL.revokeObjectURL(url);
+    } catch (err) {
+      console.error('Export all photos failed:', err);
+      alert(t('profile.exportAllPhotosFailed'));
     }
   };
 
@@ -171,7 +234,7 @@ void setStorageUsed;
         </div>
         <div className={styles.row}>
           <span className={styles.label}>{t('profile.backupExportAll')}</span>
-          <button className={styles.actionBtn} onClick={handleExportBackup}>
+          <button className={styles.actionBtn} onClick={handleExportAllPhotos}>
             {t('profile.backupExportAll')}
           </button>
         </div>

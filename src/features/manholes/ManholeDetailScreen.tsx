@@ -102,7 +102,12 @@ export function ManholeDetailScreen() {
 
       <div className={styles.hero}>
         {collected && displayUrl ? (
-          <img src={displayUrl} alt="" className={styles.heroPhoto} />
+          <div className={styles.heroImageWrap}>
+            <img src={displayUrl} alt="" className={styles.heroPhoto} />
+            <span className={styles.collectedOnBubble}>
+              {t('manholeDetail.collectedOn', { date: takenAt })}
+            </span>
+          </div>
         ) : (
           <ManholeArt size={140} />
         )}
@@ -132,12 +137,6 @@ export function ManholeDetailScreen() {
             <span className={styles.noteTitle}>{t('manholeDetail.anecdote')}</span>
             <p className={styles.noteText}>{anecdote}</p>
           </div>
-        ) : null}
-
-        {collected && takenAt ? (
-          <p className={styles.collectedOn}>
-            {t('manholeDetail.collectedOn', { date: takenAt })}
-          </p>
         ) : null}
       </div>
 

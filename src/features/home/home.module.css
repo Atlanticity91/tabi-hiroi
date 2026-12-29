@@ -52,7 +52,6 @@
   stroke-width: 8;
   stroke-linecap: round;
   stroke-dasharray: 314;
-  stroke-dashoffset: 314;
   transition: stroke-dashoffset 0.5s ease;
 }
 

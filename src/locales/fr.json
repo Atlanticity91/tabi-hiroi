@@ -180,6 +180,8 @@
     "backupExport": "Exporter la sauvegarde",
     "backupImport": "Importer la sauvegarde",
     "backupExportAll": "Exporter toutes les photos",
+    "exportAllPhotosEmpty": "Aucune photo à exporter",
+    "exportAllPhotosFailed": "Échec de l'exportation des photos",
     "storageUsed": "Espace utilisé",
     "catalogueCheck": "Vérifier les mises à jour",
     "catalogueVersion": "Version du catalogue",

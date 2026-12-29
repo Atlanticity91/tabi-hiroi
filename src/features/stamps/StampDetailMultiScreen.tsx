@@ -51,7 +51,12 @@ export function StampDetailMultiScreen() {
 
   const stats = useMemo(() => {
     if (!multiItem || !captures)
-      return { captured: 0, total: 0, completed: false, capturedColors: new Set<StampColor>() };
+      return {
+        collected: false,
+        captured: 0,
+        total: 0,
+        capturedColors: new Set<StampColor>(),
+      };
     const itemCaptures = captures.filter((c) => c.itemId === multiItem.id);
     const r = multiStampProgress(multiItem.colors, itemCaptures);
     const capturedColors = new Set(
@@ -60,14 +65,23 @@ export function StampDetailMultiScreen() {
     return { ...r, capturedColors };
   }, [multiItem, captures]);
 
+  const latestCapture = useMemo(() => {
+    if (!multiItem || !captures) return undefined;
+    const itemCaptures = captures.filter((c) => c.itemId === multiItem.id);
+    if (itemCaptures.length === 0) return undefined;
+    return itemCaptures.sort(
+      (a, b) => new Date(b.takenAt).getTime() - new Date(a.takenAt).getTime(),
+    )[0];
+  }, [captures, multiItem]);
+
+  const latestCaptureUrl = useObjectUrl(latestCapture?.thumbBlob);
+
   const getBlobForColor = (color: StampColor): Blob | undefined => {
     if (!captures || !multiItem) return undefined;
     const cap = captures.find((c) => c.itemId === multiItem.id && c.color === color);
     return cap?.thumbBlob;
   };
 
-  // Pre-compute object URLs for all captured color thumbnails (hook rule: no hooks in .map() or loops)
-  // These are called unconditionally before any early return.
   const colorThumbUrls: Record<StampColor, string | undefined> = {
     red: useObjectUrl(getBlobForColor('red')),
     yellow: useObjectUrl(getBlobForColor('yellow')),
@@ -89,7 +103,15 @@ export function StampDetailMultiScreen() {
     );
   }
 
-  const allCaptured = stats.completed;
+  const allCaptured = stats.collected;
+
+  const takenAt = latestCapture
+    ? new Date(latestCapture.takenAt).toLocaleDateString(undefined, {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric',
+      })
+    : '';
 
   const handleScanColor = (color: StampColor) => {
     navigate(`/scan/stamp/${multiItem.id}/${color}`);
@@ -124,7 +146,18 @@ export function StampDetailMultiScreen() {
       </header>
 
       <div className={styles.hero}>
-        <StampArt kind="multi" size={140} />
+        {latestCaptureUrl ? (
+          <div className={styles.heroImageWrap}>
+            <img src={latestCaptureUrl} alt="" className={styles.heroPhoto} />
+            {allCaptured && (
+              <span className={styles.collectedOnBubble}>
+                {t('stampProgress.completedOn', { date: takenAt })}
+              </span>
+            )}
+          </div>
+        ) : (
+          <StampArt kind="multi" size={140} />
+        )}
       </div>
 
       <div className={styles.delimiter} />
@@ -139,7 +172,7 @@ export function StampDetailMultiScreen() {
         <h1 className={styles.itemTitle}>
           {name}
           <span className={styles.statusPill}>
-            {allCaptured ? t('stampProgress.completed') : t('stampProgress.inProgress')}
+            {allCaptured ? t('manholeDetail.collected') : t('stampProgress.inProgress')}
           </span>
         </h1>
 
@@ -175,7 +208,7 @@ export function StampDetailMultiScreen() {
               (c) => c.itemId === multiItem.id && c.color === color,
             );
             const thumbUrl = colorThumbUrls[color];
-            const takenAt = itemCapture
+            const colorTakenAt = itemCapture
               ? new Date(itemCapture.takenAt).toLocaleDateString(undefined, {
                   year: 'numeric',
                   month: 'long',
@@ -200,7 +233,7 @@ export function StampDetailMultiScreen() {
                   <div className={styles.colorName}>{inkLabels[color]}</div>
                   <div className={styles.colorStatus}>
                     {captured
-                      ? t('stampProgress.completedOn', { date: takenAt })
+                      ? t('stampProgress.completedOn', { date: colorTakenAt })
                       : t('stampProgress.notCaptured')}
                   </div>
                 </div>

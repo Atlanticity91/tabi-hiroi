@@ -125,7 +125,16 @@ export function HomeScreen() {
           <div className={styles.ringCard}>
             <svg width="110" height="110" className={styles.ringSvg}>
               <circle cx="55" cy="55" r="50" className={styles.ringTrack} />
-              <circle cx="55" cy="55" r="50" className={styles.ringFill} />
+              <circle
+                cx="55"
+                cy="55"
+                r="50"
+                className={styles.ringFill}
+                style={{
+                  strokeDasharray: 314,
+                  strokeDashoffset: 314 * (1 - progress.progress),
+                }}
+              />
             </svg>
             <span className={styles.ringPercent}>
               {Math.round(progress.progress * 100)}%

@@ -101,7 +101,12 @@ export function SingleStampDetailScreen() {
 
       <div className={styles.hero}>
         {collected && displayUrl ? (
-          <img src={displayUrl} alt="" className={styles.heroPhoto} />
+          <div className={styles.heroImageWrap}>
+            <img src={displayUrl} alt="" className={styles.heroPhoto} />
+            <span className={styles.collectedOnBubble}>
+              {t('singleStampDetail.collectedOn', { date: takenAt })}
+            </span>
+          </div>
         ) : (
           <StampArt kind="single" size={140} />
         )}
@@ -131,12 +136,6 @@ export function SingleStampDetailScreen() {
             <span className={styles.noteTitle}>{t('singleStampDetail.funFact')}</span>
             <p className={styles.noteText}>{funFact}</p>
           </div>
-        ) : null}
-
-        {collected && takenAt ? (
-          <p className={styles.collectedOn}>
-            {t('singleStampDetail.collectedOn', { date: takenAt })}
-          </p>
         ) : null}
       </div>
 

@@ -18,6 +18,31 @@
   margin-bottom: 16px;
 }
 
+.heroImageWrap {
+  position: relative;
+  display: inline-block;
+}
+
+.heroPhoto {
+  width: 190px;
+  border-radius: 12px;
+  filter: drop-shadow(0 8px 18px rgba(80, 40, 60, 0.25));
+}
+
+.collectedOnBubble {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--pink-soft);
+  color: var(--pink);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  backdrop-filter: blur(4px);
+  box-shadow: 0 2px 8px rgba(201, 48, 106, 0.15);
+}
+
 .detailSheet {
   position: relative;
   margin-top: -20px;

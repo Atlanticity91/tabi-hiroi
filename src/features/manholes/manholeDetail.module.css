@@ -18,10 +18,29 @@
   margin-bottom: 16px;
 }
 
+.heroImageWrap {
+  position: relative;
+  display: inline-block;
+}
+
 .heroPhoto {
   width: 220px;
   border-radius: 12px;
   filter: drop-shadow(0 8px 18px rgba(80, 40, 60, 0.25));
+}
+
+.collectedOnBubble {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--pink-soft);
+  color: var(--pink);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  backdrop-filter: blur(4px);
+  box-shadow: 0 2px 8px rgba(201, 48, 106, 0.15);
 }
 
 .detailSheet {
@@ -92,12 +111,6 @@
   font-size: var(--fs-sm);
   line-height: 1.5;
   color: var(--text);
-}
-
-.collectedOn {
-  color: var(--muted);
-  font-size: var(--fs-xs);
-  margin-bottom: 24px;
 }
 
 .delimiter {
