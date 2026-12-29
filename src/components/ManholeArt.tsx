@@ -14,11 +14,22 @@ export function ManholeArt({ size = 78, className }: ManholeArtProps) {
       aria-label="Manhole cover art"
       aria-hidden="true"
     >
-      <circle cx="50" cy="50" r="40" fill="#2A2230" />
-      <circle cx="50" cy="50" r="34" fill="none" stroke="#E7DFE3" strokeWidth="2" />
-      <circle cx="50" cy="50" r="28" fill="none" stroke="#E7DFE3" strokeWidth="1" />
-      <circle cx="50" cy="50" r="14" fill="#977dc4" />
-      <circle cx="50" cy="50" r="8" fill="#FDF8F8" />
+      {/* External dashed circle (stamp style) */}
+      <circle cx="50" cy="50" r="40" fill="none" stroke="#2A2230" strokeWidth="3" strokeDasharray="8 4" />
+      {/* Inner circle */}
+      <circle cx="50" cy="50" r="32" fill="#E7DFE3" />
+      {/* Center text */}
+      <text
+        x="50"
+        y="55"
+        fontSize="9"
+        fontWeight="700"
+        fill="#2A2230"
+        textAnchor="middle"
+        fontFamily="system-ui, -apple-system, sans-serif"
+      >
+        マンホール
+      </text>
     </svg>
   );
 }

@@ -188,7 +188,7 @@ export function ManholeListScreen() {
                 {thumbUrl ? (
                   <img src={thumbUrl} alt="" className={styles.collectionThumb} />
                 ) : (
-                  <ManholeArt size={96} />
+                  <ManholeArt size={104} />
                 )}
                 {collected && (
                   <button
