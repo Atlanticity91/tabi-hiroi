@@ -14,6 +14,7 @@ import { useNavigate } from 'react-router-dom';
 import { zip } from 'fflate';
 import { db } from '@/db/db';
 import { getMeta, setMeta } from '@/db/db';
+import { syncCatalogue, getCatalogueVersion, getCatalogueCheckedAt, isCatalogueUpdateDue } from '@/services/catalogueSync';
 import styles from './profile.module.css';
 
 interface ProfileSectionProps {
@@ -52,9 +53,9 @@ export function ProfileScreen() {
     const loadMeta = async () => {
       const langVal = await getMeta('lang');
       if (langVal) setLang(langVal);
-      const catVersion = await getMeta('catalogueVersion');
+      const catVersion = await getCatalogueVersion();
       if (catVersion) setCatalogueVersion(catVersion);
-      const catChecked = await getMeta('catalogueCheckedAt');
+      const catChecked = await getCatalogueCheckedAt();
       if (catChecked) setCatalogueLastChecked(catChecked);
 
       // Estimate IndexedDB storage used (AGENTS.md 4.4)
@@ -62,8 +63,42 @@ export function ProfileScreen() {
         const est = await navigator.storage.estimate();
         setStorageUsed(formatBytes(est.usage ?? 0));
       }
+
+      // Auto-check catalogue on app start when online (AGENTS.md 8.1)
+      if (navigator.onLine && (await isCatalogueUpdateDue())) {
+        try {
+          const result = await syncCatalogue();
+          if (!result.error && result.updated > 0) {
+            const version = await getCatalogueVersion();
+            if (version) setCatalogueVersion(version);
+            const checked = await getCatalogueCheckedAt();
+            if (checked) setCatalogueLastChecked(checked);
+          }
+        } catch {
+          // Silent failure for auto-check
+        }
+      }
     };
     loadMeta();
+
+    // Re-check catalogue when coming back online (AGENTS.md 8.1)
+    const handleOnline = async () => {
+      if ((await isCatalogueUpdateDue())) {
+        try {
+          const result = await syncCatalogue();
+          if (!result.error && result.updated > 0) {
+            const version = await getCatalogueVersion();
+            if (version) setCatalogueVersion(version);
+            const checked = await getCatalogueCheckedAt();
+            if (checked) setCatalogueLastChecked(checked);
+          }
+        } catch {
+          // Silent failure
+        }
+      }
+    };
+    window.addEventListener('online', handleOnline);
+    return () => window.removeEventListener('online', handleOnline);
   }, []);
 
   const handleLangChange = async (newLang: string) => {
@@ -185,12 +220,20 @@ export function ProfileScreen() {
   };
 
   const handleCheckUpdates = async () => {
-    // Placeholder for catalogue sync
-    setCatalogueVersion('1');
-    setCatalogueLastChecked(new Date().toISOString());
-    await setMeta('catalogueVersion', '1');
-    await setMeta('catalogueCheckedAt', new Date().toISOString());
-    alert('Catalogue is up to date');
+    try {
+      const result = await syncCatalogue();
+      if (result.error) {
+        alert(`Catalogue check failed: ${result.error}`);
+        return;
+      }
+      const version = await getCatalogueVersion();
+      if (version) setCatalogueVersion(version);
+      const checked = await getCatalogueCheckedAt();
+      if (checked) setCatalogueLastChecked(checked);
+      alert(result.updated > 0 ? `${result.updated} items updated` : 'Catalogue is up to date');
+    } catch {
+      alert('Catalogue check failed');
+    }
   };
 
   return (
