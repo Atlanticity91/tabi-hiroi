@@ -4,6 +4,7 @@ import { defineConfig } from 'vitest/config'
 import { VitePWA } from 'vite-plugin-pwa'
 
 const base = process.env.VITE_BASE ?? '/tabi-hiroi/'
+const CATALOGUE_URL = 'https://raw.githubusercontent.com/Atlanticity91/tabi-hiroi/main/data/catalog.json'
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -12,6 +13,9 @@ export default defineConfig({
     alias: {
       '@': path.resolve(import.meta.dirname, 'src'),
     },
+  },
+  define: {
+    'import.meta.env.VITE_CATALOGUE_URL': JSON.stringify(CATALOGUE_URL),
   },
   plugins: [
     react(),
@@ -29,7 +33,7 @@ export default defineConfig({
         display: 'standalone',
         orientation: 'portrait',
         background_color: '#FDF8F8',
-        theme_color: '#C9306A',
+        theme_color: '#977dc4',
         icons: [
           {
             src: 'icons/icon-192.png',
