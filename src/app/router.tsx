@@ -1,4 +1,5 @@
 import { createHashRouter } from 'react-router-dom';
+import ErrorPage from './ErrorPage';
 import { RootLayout } from './RootLayout';
 import { HomeScreen } from '@/features/home/HomeScreen';
 import { ManholeListScreen } from '@/features/manholes/ManholeListScreen';
@@ -23,6 +24,7 @@ export const router = createHashRouter([
   {
     path: '/',
     element: <RootLayout />,
+    errorElement: <ErrorPage />,
     children: [
       { index: true, element: <HomeScreen /> },
       { path: 'collection', element: <CollectionScreen /> },

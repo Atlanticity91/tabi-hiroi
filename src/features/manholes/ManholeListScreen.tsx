@@ -2,13 +2,13 @@ import { useState, useEffect, useMemo, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useNavigate } from 'react-router-dom';
-import { ChevronLeft, SlidersHorizontal } from '@/components';
+import { ChevronLeft, SlidersHorizontal, Check } from '@/components';
 import { SearchField } from '@/components';
 import { db } from '@/db/db';
 import { manholeCollected } from '@/domain/rules';
 import { searchItems } from '@/domain/search';
 import { prefectureByCode } from '@/data/prefectures';
-import { Silhouette } from '@/components';
+import { ManholeArt } from '@/components';
 import { FilterSheet } from '@/features/filter/FilterSheet';
 import styles from './manholeList.module.css';
 
@@ -188,10 +188,15 @@ export function ManholeListScreen() {
                 {thumbUrl ? (
                   <img src={thumbUrl} alt="" className={styles.collectionThumb} />
                 ) : (
-                  <Silhouette kind="manhole" className={styles.silhouette} />
+                  <ManholeArt size={96} />
                 )}
                 {collected && (
-                  <span className="check-badge check-badge--corner" aria-hidden="true" />
+                  <button
+                    className="check-badge check-badge--corner"
+                    aria-label={t('manholeDetail.collected')}
+                  >
+                    <Check size={20} strokeWidth={2} aria-hidden="true" />
+                  </button>
                 )}
               </div>
               <div className={styles.body}>

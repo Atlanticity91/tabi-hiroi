@@ -17,7 +17,7 @@ export function ManholeArt({ size = 78, className }: ManholeArtProps) {
       <circle cx="50" cy="50" r="40" fill="#2A2230" />
       <circle cx="50" cy="50" r="34" fill="none" stroke="#E7DFE3" strokeWidth="2" />
       <circle cx="50" cy="50" r="28" fill="none" stroke="#E7DFE3" strokeWidth="1" />
-      <circle cx="50" cy="50" r="14" fill="#C9306A" />
+      <circle cx="50" cy="50" r="14" fill="#977dc4" />
       <circle cx="50" cy="50" r="8" fill="#FDF8F8" />
     </svg>
   );

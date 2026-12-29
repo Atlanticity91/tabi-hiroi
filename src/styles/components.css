@@ -35,8 +35,8 @@
 .progress--thick { height: 6px; }
 
 /* ---- badges + dots ---- */
-.check-badge { width: 26px; height: 26px; flex: none; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--pink); color: #fff; }
-.check-badge--corner { position: absolute; top: 8px; right: 8px; width: 22px; height: 22px; }
+.check-badge { width: 30px; height: 30px; flex: none; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--pink); color: #fff; }
+.check-badge--corner { position: absolute; top: 8px; right: 8px; width: 26px; height: 26px; }
 .ring-badge { width: 26px; height: 26px; flex: none; border-radius: 50%; border: 2px solid #D8CDD2; }
 .color-dots { display: flex; gap: 5px; margin: 6px 0 2px; }
 .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--c, var(--ink-off)); }

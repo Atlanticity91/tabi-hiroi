@@ -52,6 +52,17 @@ export function StampArt({ kind, size = 78, className }: StampArtProps) {
         ) : (
           <circle cx="50" cy="50" r="32" fill="none" stroke="currentColor" strokeWidth="3" />
         )}
+        <text
+          x="50"
+          y="55"
+          fontSize="16"
+          fontFamily="system-ui, -apple-system, sans-serif"
+          fill="currentColor"
+          textAnchor="middle"
+          opacity={0.8}
+        >
+          スタンプ
+        </text>
       </g>
     </svg>
   );

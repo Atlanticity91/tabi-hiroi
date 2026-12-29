@@ -58,6 +58,7 @@ export function ScanScreen() {
           month: 'long',
           day: 'numeric',
         }),
+        kind: item.kind === 'manhole' ? 'lid' : 'stamp',
       });
 
       const fullBlob = await new Promise<Blob>((res) =>

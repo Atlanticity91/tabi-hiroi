@@ -7,7 +7,7 @@ export function Logo({ size = 36 }: { size?: number }) {
       aria-label="TabiHiroi"
       role="img"
     >
-      <rect width="36" height="36" rx="11" fill="#C9306A" />
+      <rect width="36" height="36" rx="11" fill="#977dc4" />
       <circle cx="18" cy="18" r="8" fill="none" stroke="#FFFFFF" strokeWidth={2} />
       <circle cx="18" cy="18" r="2" fill="#FFFFFF" />
     </svg>

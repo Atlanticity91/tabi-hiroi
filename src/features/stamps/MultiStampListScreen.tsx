@@ -2,13 +2,13 @@ import { useState, useEffect, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useNavigate } from 'react-router-dom';
-import { ChevronLeft, SlidersHorizontal } from '@/components';
+import { ChevronLeft, SlidersHorizontal, Check } from '@/components';
 import { SearchField } from '@/components';
 import { db } from '@/db/db';
 import { multiStampProgress } from '@/domain/rules';
 import { searchItems } from '@/domain/search';
 import { prefectureByCode } from '@/data/prefectures';
-import { Silhouette } from '@/components';
+import { StampArt } from '@/components';
 import { FilterSheet } from '@/features/filter/FilterSheet';
 import type { StampColor } from '@/domain/types';
 import styles from './multiStampList.module.css';
@@ -193,10 +193,15 @@ export function MultiStampListScreen() {
                 {thumbUrl ? (
                   <img src={thumbUrl} alt="" className={styles.collectionThumb} />
                 ) : (
-                  <Silhouette kind="stamp" className={styles.silhouette} />
+                  <StampArt kind="multi" size={96} />
                 )}
                 {completed && (
-                  <span className="check-badge check-badge--corner" aria-hidden="true" />
+                  <button
+                    className="check-badge check-badge--corner"
+                    aria-label={t('stampProgress.completed')}
+                  >
+                    <Check size={20} strokeWidth={2} aria-hidden="true" />
+                  </button>
                 )}
               </div>
               <div className={styles.body}>

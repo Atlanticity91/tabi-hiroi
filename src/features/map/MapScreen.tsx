@@ -3,7 +3,7 @@
  *
  * Full-bleed MapLibre GL JS map with PMTiles basemap. One GeoJSON source
  * with clustering drives all pins (no DOM markers). Manhole pins are pink
- * (#C9306A), stamp pins are lavender (#7B5EC7); collected = filled circle
+ * (#977dc4), stamp pins are lavender (#7B5EC7); collected = filled circle
  * with white ring, not collected = white fill with coloured stroke.
  *
  * Clicking a pin opens its preview card (name, prefecture/city, status,
@@ -44,7 +44,7 @@ export function MapScreen() {
   const [preview, setPreview] = useState<MapPointFeature | null>(null);
 
   const addLayers = useCallback((mapInstance: maplibregl.Map) => {
-    const pink = '#C9306A';
+    const pink = '#977dc4';
     const lavender = '#7B5EC7';
 
     // Uncollected points: white fill with coloured stroke

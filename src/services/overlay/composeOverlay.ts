@@ -1,19 +1,81 @@
 /**
- * Compose photo overlay on canvas (AGENTS.md 4.3).
+ * Compose photo overlay on canvas (agent/overlay/overlay.md).
+ *
  * The overlay is baked into fullBlob only. Thumbnails and detail photos stay clean.
+ *
+ * Two themes share one layout:
+ *   - lid   (manhole): main #977dc4, plate #2f2640, text #ffffff, secondary #cbb8ea, badge 蓋
+ *   - stamp (stamp):   main #977dc4, plate #f4effa, text #3d2f5c, secondary #6b5594, badge 印
+ *
+ * Draw order: photo (already on canvas), outer frame, inner line, bottom plate,
+ * badge circle, badge ring, badge char, title, title-ja, meta, brand pill,
+ * brand ring, brand wordmark.
  */
 
 import { type OverlayLayout } from './layout';
 
+export interface OverlayTheme {
+  name: 'lid' | 'stamp';
+  main: string;
+  plate: string;
+  text: string;
+  secondary: string;
+  badgeChar: string;
+}
+
+const THEMES: Record<'lid' | 'stamp', OverlayTheme> = {
+  lid: {
+    name: 'lid',
+    main: '#977dc4',
+    plate: '#2f2640',
+    text: '#ffffff',
+    secondary: '#cbb8ea',
+    badgeChar: '蓋',
+  },
+  stamp: {
+    name: 'stamp',
+    main: '#977dc4',
+    plate: '#f4effa',
+    text: '#3d2f5c',
+    secondary: '#6b5594',
+    badgeChar: '印',
+  },
+};
+
 /**
- * Compose the overlay onto a canvas that already contains the photo.
- * ctx: 2D context of a canvas sized W x H containing the photo.
- * layout: precomputed overlayLayout(W, H).
- * itemName: label text for the chip (UI language).
- * japaneseName: optional Japanese name.
- * prefectureCity: "Prefecture, City" string.
- * dateStr: formatted date string.
+ * Fit text to maxWidth by reducing font size down to 70%, then truncating
+ * with ellipsis. maxWidth is given in canvas pixels.
  */
+function fitText(
+  ctx: CanvasRenderingContext2D,
+  text: string,
+  font: string,
+  maxWidth: number,
+): string {
+  ctx.font = font;
+  if (ctx.measureText(text).width <= maxWidth) return text;
+
+  const baseSize = parseFloat(font);
+  const family = font.split(' ').slice(1).join(' ');
+  const weight = font.split(' ')[0];
+
+  // Reduce size down to 70%
+  for (let size = baseSize; size >= baseSize * 0.7; size -= 0.5) {
+    ctx.font = `${weight} ${size}px ${family}`;
+    if (ctx.measureText(text).width <= maxWidth) return text;
+  }
+
+  // Truncate with ellipsis
+  let truncated = '';
+  const ellipsis = '…';
+  for (let i = 0; i < text.length; i++) {
+    const test = truncated + text[i] + ellipsis;
+    if (ctx.measureText(test).width > maxWidth) break;
+    truncated += text[i];
+  }
+  return truncated + ellipsis;
+}
+
 export function composeOverlay(
   ctx: CanvasRenderingContext2D,
   layout: OverlayLayout,
@@ -22,156 +84,154 @@ export function composeOverlay(
     japaneseName?: string;
     prefectureCity: string;
     dateStr: string;
+    kind: 'lid' | 'stamp';
   },
 ): void {
+  const theme = THEMES[opts.kind];
   const {
-    outerFrame,
     innerFrame,
-    sakura,
-    landscapeBand,
-    labelChip,
-    appMark,
-    appMarkWordmark,
+    bottomPlate,
+    badgeCircle,
+    badgeRing,
+    badgeText,
+    title,
+    titleJa,
+    meta,
+    brandPill,
+    brandRing,
+    brandText,
   } = layout;
-  const H = ctx.canvas.height;
+  const W = ctx.canvas.width;
 
-  // Outer frame --ov-frame-outer (#C9306A)
-  ctx.strokeStyle = '#C9306A';
-  ctx.lineWidth = outerFrame.w * 0.01; // 1% W
-  ctx.beginPath();
-  ctx.roundRect(
-    outerFrame.x,
-    outerFrame.y,
-    outerFrame.w,
-    outerFrame.h,
-    outerFrame.w * 0.06, // radius 6% W
-  );
-  ctx.stroke();
+  // Max width for titles (1030px at 1500px canvas = 0.687W)
+  const titleMaxWidth = W * 0.687;
 
-  // Inner line --ov-frame-inner (#FFFFFF)
-  ctx.strokeStyle = '#FFFFFF';
-  ctx.lineWidth = innerFrame.w * 0.005; // 0.5% W
+  // ---------- Inner line ----------
+  ctx.strokeStyle = theme.main;
+  ctx.lineWidth = innerFrame.w * 0.01; // ~14px at 1500px
   ctx.beginPath();
   ctx.roundRect(
     innerFrame.x,
     innerFrame.y,
     innerFrame.w,
     innerFrame.h,
-    innerFrame.w * 0.043, // radius 4.3% W
+    innerFrame.w * 0.026, // rx=36 at 1500px
   );
   ctx.stroke();
 
-  // Landscape band --ov-band (#FDF8F8) at 86% opacity, ground strip --ov-band-ground (#F1D7E2)
-  ctx.fillStyle = 'rgba(253, 248, 248, 0.86)';
-  ctx.fillRect(
-    landscapeBand.x,
-    landscapeBand.y,
-    landscapeBand.w,
-    landscapeBand.h,
-  );
-  // Ground strip at bottom of band
-  const groundH = landscapeBand.h * 0.35;
-  ctx.fillStyle = '#F1D7E2'; // --ov-band-ground
-  ctx.fillRect(
-    landscapeBand.x,
-    landscapeBand.y + landscapeBand.h - groundH,
-    landscapeBand.w,
-    groundH,
-  );
-
-  // Sakura (x4) --ov-sakura (#F7C9D6), --ov-sakura-edge (#E985A5), centre --pink (#C9306A)
-  for (const s of sakura) {
-    const isBottom = s.cy > H * 0.8;
-    const r = s.r;
-    ctx.fillStyle = '#F7C9D6';
-    ctx.beginPath();
-    ctx.arc(s.cx, s.cy, r, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.strokeStyle = '#E985A5';
-    ctx.lineWidth = 1.5;
-    ctx.stroke();
-    if (!isBottom) {
-      ctx.fillStyle = '#C9306A';
-      ctx.beginPath();
-      ctx.arc(s.cx, s.cy, r * 0.35, 0, Math.PI * 2);
-      ctx.fill();
-    }
-  }
-
-  // Label chip --ov-chip (rgba(255,255,255,0.9))
-  ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+  // ---------- Bottom plate ----------
+  ctx.fillStyle = theme.plate;
   ctx.beginPath();
   ctx.roundRect(
-    labelChip.x,
-    labelChip.y,
-    labelChip.w,
-    labelChip.h,
-    labelChip.w * 0.04, // radius 4% W
+    bottomPlate.x,
+    bottomPlate.y,
+    bottomPlate.w,
+    bottomPlate.h,
+    bottomPlate.w * 0.097, // rx=130 at 1500px
   );
   ctx.fill();
 
-  // Chip text: name 4.2% W bold --pink (#C9306A)
-  const nameSize = labelChip.w * 0.074; // approx 4.2% W relative to chip
-  ctx.fillStyle = '#C9306A';
-  ctx.font = `bold ${nameSize}px 'Plus Jakarta Sans', sans-serif`;
-  ctx.fillText(opts.itemName, labelChip.x + labelChip.w * 0.04, labelChip.y + labelChip.h * 0.4);
+  // ---------- Badge circle ----------
+  ctx.fillStyle = theme.main;
+  ctx.beginPath();
+  ctx.arc(badgeCircle.cx, badgeCircle.cy, badgeCircle.r, 0, Math.PI * 2);
+  ctx.fill();
 
-  // Japanese name 3.3% W --text (#2A2230)
+  // ---------- Badge ring (white, dashed) ----------
+  ctx.strokeStyle = '#FFFFFF';
+  ctx.lineWidth = badgeRing.r * 0.125; // ~10px at 1500px (r=80)
+  ctx.setLineDash([14, 11]);
+  ctx.beginPath();
+  ctx.arc(badgeRing.cx, badgeRing.cy, badgeRing.r, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  // ---------- Badge character (蓋 or 印) ----------
+  ctx.fillStyle = '#FFFFFF';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.font = `bold ${W * 0.0467}px 'Plus Jakarta Sans', sans-serif`;
+  ctx.fillText(theme.badgeChar, badgeText.x, badgeText.y);
+
+  // ---------- Title ----------
+  const fitTitle = fitText(
+    ctx,
+    opts.itemName,
+    `bold ${W * 0.0427}px 'Plus Jakarta Sans', sans-serif`,
+    titleMaxWidth,
+  );
+  ctx.fillStyle = theme.text;
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'alphabetic';
+  ctx.fillText(fitTitle, title.x, title.y);
+
+  // ---------- Japanese title ----------
   if (opts.japaneseName) {
-    const jaSize = labelChip.w * 0.058;
-    ctx.fillStyle = '#2A2230';
-    ctx.font = `${jaSize}px 'Plus Jakarta Sans', sans-serif`;
-    ctx.fillText(
+    const fitJa = fitText(
+      ctx,
       opts.japaneseName,
-      labelChip.x + labelChip.w * 0.04,
-      labelChip.y + labelChip.h * 0.75,
+      `${W * 0.0293}px 'Plus Jakarta Sans', sans-serif`,
+      titleMaxWidth,
     );
+    ctx.fillStyle = theme.text;
+    ctx.fillText(fitJa, titleJa.x, titleJa.y);
   }
 
-  // "Prefecture, City · date" 2.8% W --muted (#6B6270)
-  const metaSize = labelChip.w * 0.049;
-  ctx.fillStyle = '#6B6270';
-  ctx.font = `${metaSize}px 'Plus Jakarta Sans', sans-serif`;
-  ctx.fillText(
-    `${opts.prefectureCity} · ${opts.dateStr}`,
-    labelChip.x + labelChip.w * 0.04,
-    labelChip.y + labelChip.h * 0.92,
-  );
+  // ---------- Metadata ----------
+  const metaText = `${opts.prefectureCity} · ${opts.dateStr}`;
+  ctx.fillStyle = theme.secondary;
+  ctx.font = `${W * 0.024}px 'Plus Jakarta Sans', sans-serif`;
+  ctx.fillText(metaText, meta.x, meta.y);
 
-  // App mark: logo square 6% W --pink (#C9306A)
-  ctx.fillStyle = '#C9306A';
-  ctx.fillRect(appMark.x, appMark.y, appMark.w, appMark.h);
-  // White ring with white centre dot
-  ctx.strokeStyle = '#FFFFFF';
-  ctx.lineWidth = 2;
+  // ---------- Brand pill ----------
+  ctx.fillStyle = theme.plate;
   ctx.beginPath();
-  ctx.arc(
-    appMark.x + appMark.w / 2,
-    appMark.y + appMark.h / 2,
-    appMark.w * 0.22,
-    0,
-    Math.PI * 2,
-  );
-  ctx.stroke();
-  ctx.fillStyle = '#FFFFFF';
-  ctx.beginPath();
-  ctx.arc(
-    appMark.x + appMark.w / 2,
-    appMark.y + appMark.h / 2,
-    appMark.w * 0.11,
-    0,
-    Math.PI * 2,
+  ctx.roundRect(
+    brandPill.x,
+    brandPill.y,
+    brandPill.w,
+    brandPill.h,
+    brandPill.w * 0.137, // rx=48 at 1500px
   );
   ctx.fill();
 
-  // Wordmark "TabiHiroi" 3.2% W bold --pink
-  ctx.fillStyle = '#C9306A';
-  ctx.font = `bold ${appMarkWordmark.h * 0.9}px 'Plus Jakarta Sans', sans-serif`;
-  ctx.fillText(
-    'TabiHiroi',
-    appMarkWordmark.x,
-    appMarkWordmark.y + appMarkWordmark.h * 0.75,
+  // ---------- Brand mark (app icon) inside brand ring ----------
+  const logoSize = W * 0.028; // 36px at 1500px
+  const logoRx = logoSize * 0.306; // 11px at 1500px
+  const logoRingR = logoSize * 0.222; // 8px at 1500px
+  const logoDotR = logoSize * 0.056; // 2px at 1500px
+
+  // Pink rounded square
+  ctx.fillStyle = theme.main;
+  ctx.beginPath();
+  ctx.roundRect(
+    brandRing.cx - logoSize / 2,
+    brandRing.cy - logoSize / 2,
+    logoSize,
+    logoSize,
+    logoRx,
   );
+  ctx.fill();
+
+  // White ring
+  ctx.strokeStyle = '#FFFFFF';
+  ctx.lineWidth = logoSize * 0.056; // ~2px at 1500px
+  ctx.beginPath();
+  ctx.arc(brandRing.cx, brandRing.cy, logoRingR, 0, Math.PI * 2);
+  ctx.stroke();
+
+  // White centre dot
+  ctx.fillStyle = '#FFFFFF';
+  ctx.beginPath();
+  ctx.arc(brandRing.cx, brandRing.cy, logoDotR, 0, Math.PI * 2);
+  ctx.fill();
+
+  // ---------- Brand wordmark ----------
+  ctx.fillStyle = theme.text;
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'alphabetic';
+  ctx.font = `bold ${W * 0.032}px 'Plus Jakarta Sans', sans-serif`;
+  ctx.fillText('TabiHiroi', brandText.x, brandText.y);
 }
 
 export default composeOverlay;

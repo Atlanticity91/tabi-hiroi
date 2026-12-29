@@ -10,11 +10,11 @@
   --line: #F1E6EA;
 
   /* brand */
-  --pink: #C9306A;
-  --pink-btn-top: #DE4A7E;
-  --pink-soft: #FCE4EC;
-  --pink-chip: #F9DCE5;
-  --track-pink: #F6DDE5;
+  --pink: #977dc4;
+  --pink-btn-top: #A88FD0;
+  --pink-soft: #EFE9F7;
+  --pink-chip: #EADCF2;
+  --track-pink: #E5D8F0;
   --lavender: #7B5EC7;
   --lavender-mid: #9B7FD8;
   --lavender-soft: #EEE8FA;
@@ -34,7 +34,7 @@
   --radius-sheet: 28px;
   --radius-pill: 99px;
   --shadow-card: 0 2px 12px rgba(80, 40, 60, .07);
-  --shadow-btn: 0 6px 16px rgba(201, 48, 106, .3);
+  --shadow-btn: 0 6px 16px rgba(151, 125, 196, .3);
   --overlay: rgba(40, 30, 40, .5);
 
   /* layout */
@@ -49,7 +49,7 @@
   --fs-xl: 20px; --fs-2xl: 24px; --fs-3xl: 28px;
 
   /* photo overlay (baked into captured photos, see AGENTS.md 4.3) */
-  --ov-frame-outer: #C9306A;  --ov-frame-inner: #FFFFFF;
+  --ov-frame-outer: #977dc4;  --ov-frame-inner: #FFFFFF;
   --ov-band: #FDF8F8;         --ov-band-ground: #F1D7E2;
   --ov-sun: #F7C9D6;          --ov-fuji: #BFB2E6;  --ov-torii: #D9534F;
   --ov-sakura: #F7C9D6;       --ov-sakura-edge: #E985A5;
