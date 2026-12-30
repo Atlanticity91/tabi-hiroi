@@ -49,10 +49,12 @@
   right: var(--screen-pad);
   bottom: calc(var(--tab-h) + var(--safe-bottom) + 16px);
   display: flex;
+  justify-content: center;
   gap: 12px;
 }
 
 .actions .btn-primary,
 .actions .btn-secondary {
-  flex: 1;
+  flex: none;
+  width: auto;
 }
