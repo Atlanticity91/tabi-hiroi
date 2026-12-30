@@ -3,12 +3,12 @@
 .screen {
   position: relative;
   min-height: 100dvh;
-  padding: calc(var(--safe-top) + 56px) var(--screen-pad) calc(var(--tab-h) + var(--safe-bottom) + 16px);
+  padding: calc(var(--safe-top) + 20px) var(--screen-pad) calc(var(--tab-h) + var(--safe-bottom) + 16px);
   background: var(--bg);
 }
 
 .header {
-  margin-bottom: 24px;
+  margin-bottom: 16px;
 }
 
 .title {

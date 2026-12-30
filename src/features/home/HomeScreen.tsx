@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo, useRef } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { NavLink } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
@@ -10,34 +10,9 @@ import styles from './home.module.css';
 
 export function HomeScreen() {
   const { t } = useTranslation();
-  const [rows, setRows] = useState<1 | 2>(1);
-  const gridRef = useRef<HTMLDivElement>(null);
 
   const items = useLiveQuery(() => db.items.toArray());
   const captures = useLiveQuery(() => db.captures.toArray());
-
-  // Measure available height to decide 1 vs 2 rows (AGENTS.md 6.3 Home)
-  useEffect(() => {
-    const measure = () => {
-      if (!gridRef.current) {
-        setRows(1);
-        return;
-      }
-      const screenTopInset = 56;
-      const tabBarHeight = 84;
-      const bottomPadding = 16;
-      const categoryCardHeight = 220;
-      const viewportH = window.innerHeight;
-      const remaining =
-        viewportH - screenTopInset - categoryCardHeight - tabBarHeight - bottomPadding;
-      setRows(remaining >= 260 ? 2 : 1);
-    };
-    measure();
-    window.addEventListener('resize', measure);
-    return () => window.removeEventListener('resize', measure);
-  }, []);
-
-  const cardCount = rows === 1 ? 3 : 6;
 
   const progress = useMemo(() => {
     if (!items || !captures) {
@@ -69,7 +44,7 @@ export function HomeScreen() {
     };
   }, [items, captures]);
 
-  // Recently collected items (sorted by takenAt desc), limited to cardCount
+  // Recently collected items (sorted by takenAt desc), limited to 3
   const recentCollected = useMemo(() => {
     if (!items || !captures) return [];
     const itemMap = new Map(items.map((i) => [i.id, i]));
@@ -84,13 +59,13 @@ export function HomeScreen() {
       const item = itemMap.get(cap.itemId);
       if (item && !item.retired) {
         recent.push({ item, thumbBlob: cap.thumbBlob });
-        if (recent.length >= cardCount) break;
+        if (recent.length >= 3) break;
       }
     }
     return recent;
-  }, [items, captures, cardCount]);
+  }, [items, captures]);
 
-  // Create object URLs for recent thumbnails (memoized + cleanup)
+  // Create object URLs for recent thumbnails
   const [recentThumbUrls, setRecentThumbUrls] = useState<Map<string, string>>(new Map());
   useEffect(() => {
     const urls = new Map<string, string>();
@@ -197,7 +172,7 @@ export function HomeScreen() {
             {t('home.viewAll')}
           </NavLink>
         </div>
-        <div ref={gridRef} className={styles.recentGrid}>
+        <div className={styles.recentGrid}>
           {recentCollected.map(({ item }) => {
             const thumbUrl = recentThumbUrls.get(item.id);
             return (
@@ -226,7 +201,7 @@ export function HomeScreen() {
             );
           })}
           {/* Fill remaining cells with empty placeholders */}
-          {Array.from({ length: cardCount - recentCollected.length }).map((_, i) => (
+          {Array.from({ length: 3 - recentCollected.length }).map((_, i) => (
             <div
               key={`empty-${i}`}
               className={styles.recentCell}

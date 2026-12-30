@@ -1,7 +1,7 @@
 import { useState, useCallback, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router-dom';
-import { X, Zap, Image, Sun, Activity, Lock, Globe } from '@/components';
+import { X, Zap, Image, Sun, Activity, Lock, Globe, RefreshCw } from '@/components';
 import { useCamera } from './useCamera';
 import { setPending, clearPending } from './captureStore';
 import { composeOverlay } from '@/services/overlay/composeOverlay';
@@ -142,6 +142,10 @@ export function ScanScreen() {
     clearPending();
     navigate(-1);
   }, [navigate]);
+
+  const handleRetry = useCallback(() => {
+    setPhotoDataUrl(null);
+  }, []);
 
   if (!supported) {
     return (

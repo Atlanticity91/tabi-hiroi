@@ -55,6 +55,6 @@
 
 .actions .btn-primary,
 .actions .btn-secondary {
-  flex: none;
-  width: auto;
+  flex: 1;
+  min-width: 0;
 }
