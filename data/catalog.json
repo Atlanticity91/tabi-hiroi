@@ -1,699 +1,732 @@
 {
-  "items":[
-  {
-    "id": "mh-pokefuta-001",
-    "kind": "manhole",
-    "names": {
-      "en": "Poké Lids #1",
-      "ja": "ポケふた #1",
-      "jaKana": "ぽけふた なんばー 1"
+  "schemaVersion": 1,
+  "catalogueVersion": 1,
+  "updatedAt": "2026-12-31T14:28:42.693Z",
+  "items": [
+    {
+      "id": "mh-pokefuta-001",
+      "kind": "manhole",
+      "names": {
+        "en": "Poké Lids #1",
+        "ja": "ポケふた #1",
+        "jaKana": "ぽけふた なんばー 1"
+      },
+      "prefectureCode": "46",
+      "city": {
+        "en": "Ibusuki",
+        "ja": "指宿市",
+        "jaKana": "いぶすきし"
+      },
+      "postalCode": "891-0406",
+      "location": {
+        "lat": 31.237194,
+        "lng": 130.642861
+      },
+      "description": {
+        "en": "Pokémon-themed manhole cover listed as Poké Lids entry 1.",
+        "ja": "ポケふたの掲載番号 1 のポケモンデザインマンホール蓋。"
+      },
+      "retired": false,
+      "anecdote": {
+        "en": "",
+        "ja": ""
+      },
+      "searchText": "pokemon pokefuta manhole Ibusuki 指宿市 ポケふた ポケモン"
+    },
+    {
+      "id": "mh-pokefuta-002",
+      "kind": "manhole",
+      "names": {
+        "en": "Poké Lids #2",
+        "ja": "ポケふた #2",
+        "jaKana": "ぽけふた なんばー 2"
+      },
+      "prefectureCode": "46",
+      "city": {
+        "en": "Ibusuki",
+        "ja": "指宿市",
+        "jaKana": "いぶすきし"
+      },
+      "postalCode": "891-0406",
+      "location": {
+        "lat": 31.228,
+        "lng": 130.653028
+      },
+      "description": {
+        "en": "Pokémon-themed manhole cover listed as Poké Lids entry 2.",
+        "ja": "ポケふたの掲載番号 2 のポケモンデザインマンホール蓋。"
+      },
+      "retired": false,
+      "anecdote": {
+        "en": "",
+        "ja": ""
+      },
+      "searchText": "pokemon pokefuta manhole Ibusuki 指宿市 ポケふた ポケモン"
+    },
+    {
+      "id": "mh-pokefuta-003",
+      "kind": "manhole",
+      "names": {
+        "en": "Poké Lids #3",
+        "ja": "ポケふた #3",
+        "jaKana": "ぽけふた なんばー 3"
+      },
+      "prefectureCode": "46",
+      "city": {
+        "en": "Ibusuki",
+        "ja": "指宿市",
+        "jaKana": "いぶすきし"
+      },
+      "postalCode": "891-0404",
+      "location": {
+        "lat": 31.255278,
+        "lng": 130.647639
+      },
+      "description": {
+        "en": "Pokémon-themed manhole cover listed as Poké Lids entry 3.",
+        "ja": "ポケふたの掲載番号 3 のポケモンデザインマンホール蓋。"
+      },
+      "retired": false,
+      "anecdote": {
+        "en": "",
+        "ja": ""
+      },
+      "searchText": "pokemon pokefuta manhole Ibusuki 指宿市 ポケふた ポケモン"
+    },
+    {
+      "id": "mh-pokefuta-004",
+      "kind": "manhole",
+      "names": {
+        "en": "Poké Lids #4",
+        "ja": "ポケふた #4",
+        "jaKana": "ぽけふた なんばー 4"
+      },
+      "prefectureCode": "46",
+      "city": {
+        "en": "Ibusuki",
+        "ja": "指宿市",
+        "jaKana": "いぶすきし"
+      },
+      "postalCode": "891-0406",
+      "location": {
+        "lat": 31.229417,
+        "lng": 130.651972
+      },
+      "description": {
+        "en": "Pokémon-themed manhole cover listed as Poké Lids entry 4.",
+        "ja": "ポケふたの掲載番号 4 のポケモンデザインマンホール蓋。"
+      },
+      "retired": false,
+      "anecdote": {
+        "en": "",
+        "ja": ""
+      },
+      "searchText": "pokemon pokefuta manhole Ibusuki 指宿市 ポケふた ポケモン"
+    },
+    {
+      "id": "mh-pokefuta-005",
+      "kind": "manhole",
+      "names": {
+        "en": "Poké Lids #5",
+        "ja": "ポケふた #5",
+        "jaKana": "ぽけふた なんばー 5"
+      },
+      "prefectureCode": "46",
+      "city": {
+        "en": "Ibusuki",
+        "ja": "指宿市",
+        "jaKana": "いぶすきし"
+      },
+      "postalCode": "891-0405",
+      "location": {
+        "lat": 31.238278,
+        "lng": 130.645
+      },
+      "description": {
+        "en": "Pokémon-themed manhole cover listed as Poké Lids entry 5.",
+        "ja": "ポケふたの掲載番号 5 のポケモンデザインマンホール蓋。"
+      },
+      "retired": false,
+      "anecdote": {
+        "en": "",
+        "ja": ""
+      },
+      "searchText": "pokemon pokefuta manhole Ibusuki 指宿市 ポケふた ポケモン"
+    },
+    {
+      "id": "mh-pokefuta-006",
+      "kind": "manhole",
+      "names": {
+        "en": "Poké Lids #6",
+        "ja": "ポケふた #6",
+        "jaKana": "ぽけふた なんばー 6"
+      },
+      "prefectureCode": "46",
+      "city": {
+        "en": "Ibusuki",
+        "ja": "指宿市",
+        "jaKana": "いぶすきし"
+      },
+      "postalCode": "891-0403",
+      "location": {
+        "lat": 31.236833,
+        "lng": 130.642194
+      },
+      "description": {
+        "en": "Pokémon-themed manhole cover listed as Poké Lids entry 6.",
+        "ja": "ポケふたの掲載番号 6 のポケモンデザインマンホール蓋。"
+      },
+      "retired": false,
+      "anecdote": {
+        "en": "",
+        "ja": ""
+      },
+      "searchText": "pokemon pokefuta manhole Ibusuki 指宿市 ポケふた ポケモン"
+    },
+    {
+      "id": "mh-pokefuta-007",
+      "kind": "manhole",
+      "names": {
+        "en": "Poké Lids #7",
+        "ja": "ポケふた #7",
+        "jaKana": "ぽけふた なんばー 7"
+      },
+      "prefectureCode": "46",
+      "city": {
+        "en": "Ibusuki",
+        "ja": "指宿市",
+        "jaKana": "いぶすきし"
+      },
+      "postalCode": "891-0404",
+      "location": {
+        "lat": 31.263889,
+        "lng": 130.662917
+      },
+      "description": {
+        "en": "Pokémon-themed manhole cover listed as Poké Lids entry 7.",
+        "ja": "ポケふたの掲載番号 7 のポケモンデザインマンホール蓋。"
+      },
+      "retired": false,
+      "anecdote": {
+        "en": "",
+        "ja": ""
+      },
+      "searchText": "pokemon pokefuta manhole Ibusuki 指宿市 ポケふた ポケモン"
+    },
+    {
+      "id": "mh-pokefuta-008",
+      "kind": "manhole",
+      "names": {
+        "en": "Poké Lids #8",
+        "ja": "ポケふた #8",
+        "jaKana": "ぽけふた なんばー 8"
+      },
+      "prefectureCode": "46",
+      "city": {
+        "en": "Ibusuki",
+        "ja": "指宿市",
+        "jaKana": "いぶすきし"
+      },
+      "postalCode": "891-0403",
+      "location": {
+        "lat": 31.231056,
+        "lng": 130.644611
+      },
+      "description": {
+        "en": "Pokémon-themed manhole cover listed as Poké Lids entry 8.",
+        "ja": "ポケふたの掲載番号 8 のポケモンデザインマンホール蓋。"
+      },
+      "retired": false,
+      "anecdote": {
+        "en": "",
+        "ja": ""
+      },
+      "searchText": "pokemon pokefuta manhole Ibusuki 指宿市 ポケふた ポケモン"
+    },
+    {
+      "id": "mh-pokefuta-009",
+      "kind": "manhole",
+      "names": {
+        "en": "Poké Lids #9",
+        "ja": "ポケふた #9",
+        "jaKana": "ぽけふた なんばー 9"
+      },
+      "prefectureCode": "46",
+      "city": {
+        "en": "Ibusuki",
+        "ja": "指宿市",
+        "jaKana": "いぶすきし"
+      },
+      "postalCode": "891-0403",
+      "location": {
+        "lat": 31.235444,
+        "lng": 130.641389
+      },
+      "description": {
+        "en": "Pokémon-themed manhole cover listed as Poké Lids entry 9.",
+        "ja": "ポケふたの掲載番号 9 のポケモンデザインマンホール蓋。"
+      },
+      "retired": false,
+      "anecdote": {
+        "en": "",
+        "ja": ""
+      },
+      "searchText": "pokemon pokefuta manhole Ibusuki 指宿市 ポケふた ポケモン"
+    },
+    {
+      "id": "mh-pokefuta-010",
+      "kind": "manhole",
+      "names": {
+        "en": "Poké Lids #10",
+        "ja": "ポケふた #10",
+        "jaKana": "ぽけふた なんばー 10"
+      },
+      "prefectureCode": "03",
+      "city": {
+        "en": "Hirono",
+        "ja": "洋野町",
+        "jaKana": "ひろのちょう"
+      },
+      "postalCode": "028-7915",
+      "location": {
+        "lat": 40.406111,
+        "lng": 141.719528
+      },
+      "description": {
+        "en": "Pokémon-themed manhole cover listed as Poké Lids entry 10.",
+        "ja": "ポケふたの掲載番号 10 のポケモンデザインマンホール蓋。"
+      },
+      "retired": false,
+      "anecdote": {
+        "en": "",
+        "ja": ""
+      },
+      "searchText": "pokemon pokefuta manhole Hirono 洋野町 ポケふた ポケモン"
+    },
+    {
+      "id": "mh-pokefuta-011",
+      "kind": "manhole",
+      "names": {
+        "en": "Poké Lids #11",
+        "ja": "ポケふた #11",
+        "jaKana": "ぽけふた なんばー 11"
+      },
+      "prefectureCode": "03",
+      "city": {
+        "en": "Kuji",
+        "ja": "久慈市",
+        "jaKana": "くじし"
+      },
+      "postalCode": "028-0056",
+      "location": {
+        "lat": 40.18975,
+        "lng": 141.765833
+      },
+      "description": {
+        "en": "Pokémon-themed manhole cover listed as Poké Lids entry 11.",
+        "ja": "ポケふたの掲載番号 11 のポケモンデザインマンホール蓋。"
+      },
+      "retired": false,
+      "anecdote": {
+        "en": "",
+        "ja": ""
+      },
+      "searchText": "pokemon pokefuta manhole Kuji 久慈市 ポケふた ポケモン"
+    },
+    {
+      "id": "mh-pokefuta-012",
+      "kind": "manhole",
+      "names": {
+        "en": "Poké Lids #12",
+        "ja": "ポケふた #12",
+        "jaKana": "ぽけふた なんばー 12"
+      },
+      "prefectureCode": "03",
+      "city": {
+        "en": "Noda",
+        "ja": "野田村",
+        "jaKana": "のだむら"
+      },
+      "postalCode": "028-8202",
+      "location": {
+        "lat": 40.082722,
+        "lng": 141.828667
+      },
+      "description": {
+        "en": "Pokémon-themed manhole cover listed as Poké Lids entry 12.",
+        "ja": "ポケふたの掲載番号 12 のポケモンデザインマンホール蓋。"
+      },
+      "retired": false,
+      "anecdote": {
+        "en": "",
+        "ja": ""
+      },
+      "searchText": "pokemon pokefuta manhole Noda 野田村 ポケふた ポケモン"
+    },
+    {
+      "id": "mh-pokefuta-013",
+      "kind": "manhole",
+      "names": {
+        "en": "Poké Lids #13",
+        "ja": "ポケふた #13",
+        "jaKana": "ぽけふた なんばー 13"
+      },
+      "prefectureCode": "03",
+      "city": {
+        "en": "Fudai",
+        "ja": "普代村",
+        "jaKana": "ふだいむら"
+      },
+      "postalCode": "028-8332",
+      "location": {
+        "lat": 40.002833,
+        "lng": 141.88575
+      },
+      "description": {
+        "en": "Pokémon-themed manhole cover listed as Poké Lids entry 13.",
+        "ja": "ポケふたの掲載番号 13 のポケモンデザインマンホール蓋。"
+      },
+      "retired": false,
+      "anecdote": {
+        "en": "",
+        "ja": ""
+      },
+      "searchText": "pokemon pokefuta manhole Fudai 普代村 ポケふた ポケモン"
+    },
+    {
+      "id": "mh-pokefuta-014",
+      "kind": "manhole",
+      "names": {
+        "en": "Poké Lids #14",
+        "ja": "ポケふた #14",
+        "jaKana": "ぽけふた なんばー 14"
+      },
+      "prefectureCode": "03",
+      "city": {
+        "en": "Iwaizumi",
+        "ja": "岩泉町",
+        "jaKana": "いわいずみちょう"
+      },
+      "postalCode": "027-0501",
+      "location": {
+        "lat": 39.860444,
+        "lng": 141.796528
+      },
+      "description": {
+        "en": "Pokémon-themed manhole cover listed as Poké Lids entry 14.",
+        "ja": "ポケふたの掲載番号 14 のポケモンデザインマンホール蓋。"
+      },
+      "retired": false,
+      "anecdote": {
+        "en": "",
+        "ja": ""
+      },
+      "searchText": "pokemon pokefuta manhole Iwaizumi 岩泉町 ポケふた ポケモン"
+    },
+    {
+      "id": "mh-pokefuta-015",
+      "kind": "manhole",
+      "names": {
+        "en": "Poké Lids #15",
+        "ja": "ポケふた #15",
+        "jaKana": "ぽけふた なんばー 15"
+      },
+      "prefectureCode": "03",
+      "city": {
+        "en": "Tanohata",
+        "ja": "田野畑村",
+        "jaKana": "たのはたむら"
+      },
+      "postalCode": "028-8404",
+      "location": {
+        "lat": 39.916694,
+        "lng": 141.938694
+      },
+      "description": {
+        "en": "Pokémon-themed manhole cover listed as Poké Lids entry 15.",
+        "ja": "ポケふたの掲載番号 15 のポケモンデザインマンホール蓋。"
+      },
+      "retired": false,
+      "anecdote": {
+        "en": "",
+        "ja": ""
+      },
+      "searchText": "pokemon pokefuta manhole Tanohata 田野畑村 ポケふた ポケモン"
+    },
+    {
+      "id": "mh-pokefuta-016",
+      "kind": "manhole",
+      "names": {
+        "en": "Poké Lids #16",
+        "ja": "ポケふた #16",
+        "jaKana": "ぽけふた なんばー 16"
+      },
+      "prefectureCode": "03",
+      "city": {
+        "en": "Miyako",
+        "ja": "宮古市",
+        "jaKana": "みやこし"
+      },
+      "postalCode": "027-0004",
+      "location": {
+        "lat": 39.639472,
+        "lng": 141.969694
+      },
+      "description": {
+        "en": "Pokémon-themed manhole cover listed as Poké Lids entry 16.",
+        "ja": "ポケふたの掲載番号 16 のポケモンデザインマンホール蓋。"
+      },
+      "retired": false,
+      "anecdote": {
+        "en": "",
+        "ja": ""
+      },
+      "searchText": "pokemon pokefuta manhole Miyako 宮古市 ポケふた ポケモン"
+    },
+    {
+      "id": "mh-pokefuta-017",
+      "kind": "manhole",
+      "names": {
+        "en": "Poké Lids #17",
+        "ja": "ポケふた #17",
+        "jaKana": "ぽけふた なんばー 17"
+      },
+      "prefectureCode": "03",
+      "city": {
+        "en": "Yamada",
+        "ja": "山田町",
+        "jaKana": "やまだまち"
+      },
+      "postalCode": "028-1342",
+      "location": {
+        "lat": 39.464194,
+        "lng": 141.951056
+      },
+      "description": {
+        "en": "Pokémon-themed manhole cover listed as Poké Lids entry 17.",
+        "ja": "ポケふたの掲載番号 17 のポケモンデザインマンホール蓋。"
+      },
+      "retired": false,
+      "anecdote": {
+        "en": "",
+        "ja": ""
+      },
+      "searchText": "pokemon pokefuta manhole Yamada 山田町 ポケふた ポケモン"
+    },
+    {
+      "id": "mh-pokefuta-018",
+      "kind": "manhole",
+      "names": {
+        "en": "Poké Lids #18",
+        "ja": "ポケふた #18",
+        "jaKana": "ぽけふた なんばー 18"
+      },
+      "prefectureCode": "03",
+      "city": {
+        "en": "Otsuchi",
+        "ja": "大槌町",
+        "jaKana": "おおつちちょう"
+      },
+      "postalCode": "028-1116",
+      "location": {
+        "lat": 39.35725,
+        "lng": 141.903167
+      },
+      "description": {
+        "en": "Pokémon-themed manhole cover listed as Poké Lids entry 18.",
+        "ja": "ポケふたの掲載番号 18 のポケモンデザインマンホール蓋。"
+      },
+      "retired": false,
+      "anecdote": {
+        "en": "",
+        "ja": ""
+      },
+      "searchText": "pokemon pokefuta manhole Otsuchi 大槌町 ポケふた ポケモン"
+    },
+    {
+      "id": "mh-pokefuta-019",
+      "kind": "manhole",
+      "names": {
+        "en": "Poké Lids #19",
+        "ja": "ポケふた #19",
+        "jaKana": "ぽけふた なんばー 19"
+      },
+      "prefectureCode": "03",
+      "city": {
+        "en": "Kamaishi",
+        "ja": "釜石市",
+        "jaKana": "かまいしし"
+      },
+      "postalCode": "026-0301",
+      "location": {
+        "lat": 39.326861,
+        "lng": 141.887861
+      },
+      "description": {
+        "en": "Pokémon-themed manhole cover listed as Poké Lids entry 19.",
+        "ja": "ポケふたの掲載番号 19 のポケモンデザインマンホール蓋。"
+      },
+      "retired": false,
+      "anecdote": {
+        "en": "",
+        "ja": ""
+      },
+      "searchText": "pokemon pokefuta manhole Kamaishi 釜石市 ポケふた ポケモン"
+    },
+    {
+      "id": "mh-pokefuta-020",
+      "kind": "manhole",
+      "names": {
+        "en": "Poké Lids #20",
+        "ja": "ポケふた #20",
+        "jaKana": "ぽけふた なんばー 20"
+      },
+      "prefectureCode": "03",
+      "city": {
+        "en": "Ofunato",
+        "ja": "大船渡市",
+        "jaKana": "おおふなとし"
+      },
+      "postalCode": "022-0003",
+      "location": {
+        "lat": 39.085917,
+        "lng": 141.71025
+      },
+      "description": {
+        "en": "Pokémon-themed manhole cover listed as Poké Lids entry 20.",
+        "ja": "ポケふたの掲載番号 20 のポケモンデザインマンホール蓋。"
+      },
+      "retired": false,
+      "anecdote": {
+        "en": "",
+        "ja": ""
+      },
+      "searchText": "pokemon pokefuta manhole Ofunato 大船渡市 ポケふた ポケモン"
+    },
+    {
+      "id": "mh-pokefuta-021",
+      "kind": "manhole",
+      "names": {
+        "en": "Poké Lids #21",
+        "ja": "ポケふた #21",
+        "jaKana": "ぽけふた なんばー 21"
+      },
+      "prefectureCode": "03",
+      "city": {
+        "en": "Rikuzentakata",
+        "ja": "陸前高田市",
+        "jaKana": "りくぜんたかたし"
+      },
+      "postalCode": "029-2205",
+      "location": {
+        "lat": 39.01675,
+        "lng": 141.628694
+      },
+      "description": {
+        "en": "Pokémon-themed manhole cover listed as Poké Lids entry 21.",
+        "ja": "ポケふたの掲載番号 21 のポケモンデザインマンホール蓋。"
+      },
+      "retired": false,
+      "anecdote": {
+        "en": "",
+        "ja": ""
+      },
+      "searchText": "pokemon pokefuta manhole Rikuzentakata 陸前高田市 ポケふた ポケモン"
+    },
+    {
+      "id": "mh-pokefuta-022",
+      "kind": "manhole",
+      "names": {
+        "en": "Poké Lids #22",
+        "ja": "ポケふた #22",
+        "jaKana": "ぽけふた なんばー 22"
+      },
+      "prefectureCode": "03",
+      "city": {
+        "en": "Sumita",
+        "ja": "住田町",
+        "jaKana": "すみたちょう"
+      },
+      "postalCode": "029-2311",
+      "location": {
+        "lat": 39.142278,
+        "lng": 141.574667
+      },
+      "description": {
+        "en": "Pokémon-themed manhole cover listed as Poké Lids entry 22.",
+        "ja": "ポケふたの掲載番号 22 のポケモンデザインマンホール蓋。"
+      },
+      "retired": false,
+      "anecdote": {
+        "en": "",
+        "ja": ""
+      },
+      "searchText": "pokemon pokefuta manhole Sumita 住田町 ポケふた ポケモン"
     },
-    "prefectureCode": "46",
-    "city": {
-      "en": "Ibusuki",
-      "ja": "指宿市",
-      "jaKana": "いぶすきし"
-    },
-    "postalCode": "891-0406",
-    "location": {
-      "lat": 31.237194,
-      "lng": 130.642861
-    },
-    "description": {
-      "en": "Pokémon-themed manhole cover listed as Poké Lids entry 1.",
-      "ja": "ポケふたの掲載番号 1 のポケモンデザインマンホール蓋。"
-    },
-    "searchText": "pokemon pokefuta manhole Ibusuki 指宿市 ポケふた ポケモン",
-    "retired": false,
-    "anecdote": {
-      "en": "",
-      "ja": ""
-    }
-  },
-  {
-    "id": "mh-pokefuta-002",
-    "kind": "manhole",
-    "names": {
-      "en": "Poké Lids #2",
-      "ja": "ポケふた #2",
-      "jaKana": "ぽけふた なんばー 2"
-    },
-    "prefectureCode": "46",
-    "city": {
-      "en": "Ibusuki",
-      "ja": "指宿市",
-      "jaKana": "いぶすきし"
-    },
-    "postalCode": "891-0406",
-    "location": {
-      "lat": 31.228,
-      "lng": 130.653028
-    },
-    "description": {
-      "en": "Pokémon-themed manhole cover listed as Poké Lids entry 2.",
-      "ja": "ポケふたの掲載番号 2 のポケモンデザインマンホール蓋。"
-    },
-    "searchText": "pokemon pokefuta manhole Ibusuki 指宿市 ポケふた ポケモン",
-    "retired": false,
-    "anecdote": {
-      "en": "",
-      "ja": ""
-    }
-  },
-  {
-    "id": "mh-pokefuta-003",
-    "kind": "manhole",
-    "names": {
-      "en": "Poké Lids #3",
-      "ja": "ポケふた #3",
-      "jaKana": "ぽけふた なんばー 3"
-    },
-    "prefectureCode": "46",
-    "city": {
-      "en": "Ibusuki",
-      "ja": "指宿市",
-      "jaKana": "いぶすきし"
-    },
-    "postalCode": "891-0404",
-    "location": {
-      "lat": 31.255278,
-      "lng": 130.647639
-    },
-    "description": {
-      "en": "Pokémon-themed manhole cover listed as Poké Lids entry 3.",
-      "ja": "ポケふたの掲載番号 3 のポケモンデザインマンホール蓋。"
-    },
-    "searchText": "pokemon pokefuta manhole Ibusuki 指宿市 ポケふた ポケモン",
-    "retired": false,
-    "anecdote": {
-      "en": "",
-      "ja": ""
-    }
-  },
-  {
-    "id": "mh-pokefuta-004",
-    "kind": "manhole",
-    "names": {
-      "en": "Poké Lids #4",
-      "ja": "ポケふた #4",
-      "jaKana": "ぽけふた なんばー 4"
-    },
-    "prefectureCode": "46",
-    "city": {
-      "en": "Ibusuki",
-      "ja": "指宿市",
-      "jaKana": "いぶすきし"
-    },
-    "postalCode": "891-0406",
-    "location": {
-      "lat": 31.229417,
-      "lng": 130.651972
-    },
-    "description": {
-      "en": "Pokémon-themed manhole cover listed as Poké Lids entry 4.",
-      "ja": "ポケふたの掲載番号 4 のポケモンデザインマンホール蓋。"
-    },
-    "searchText": "pokemon pokefuta manhole Ibusuki 指宿市 ポケふた ポケモン",
-    "retired": false,
-    "anecdote": {
-      "en": "",
-      "ja": ""
-    }
-  },
-  {
-    "id": "mh-pokefuta-005",
-    "kind": "manhole",
-    "names": {
-      "en": "Poké Lids #5",
-      "ja": "ポケふた #5",
-      "jaKana": "ぽけふた なんばー 5"
-    },
-    "prefectureCode": "46",
-    "city": {
-      "en": "Ibusuki",
-      "ja": "指宿市",
-      "jaKana": "いぶすきし"
-    },
-    "postalCode": "891-0405",
-    "location": {
-      "lat": 31.238278,
-      "lng": 130.645
-    },
-    "description": {
-      "en": "Pokémon-themed manhole cover listed as Poké Lids entry 5.",
-      "ja": "ポケふたの掲載番号 5 のポケモンデザインマンホール蓋。"
-    },
-    "searchText": "pokemon pokefuta manhole Ibusuki 指宿市 ポケふた ポケモン",
-    "retired": false,
-    "anecdote": {
-      "en": "",
-      "ja": ""
-    }
-  },
-  {
-    "id": "mh-pokefuta-006",
-    "kind": "manhole",
-    "names": {
-      "en": "Poké Lids #6",
-      "ja": "ポケふた #6",
-      "jaKana": "ぽけふた なんばー 6"
-    },
-    "prefectureCode": "46",
-    "city": {
-      "en": "Ibusuki",
-      "ja": "指宿市",
-      "jaKana": "いぶすきし"
-    },
-    "postalCode": "891-0403",
-    "location": {
-      "lat": 31.236833,
-      "lng": 130.642194
-    },
-    "description": {
-      "en": "Pokémon-themed manhole cover listed as Poké Lids entry 6.",
-      "ja": "ポケふたの掲載番号 6 のポケモンデザインマンホール蓋。"
-    },
-    "searchText": "pokemon pokefuta manhole Ibusuki 指宿市 ポケふた ポケモン",
-    "retired": false,
-    "anecdote": {
-      "en": "",
-      "ja": ""
-    }
-  },
-  {
-    "id": "mh-pokefuta-007",
-    "kind": "manhole",
-    "names": {
-      "en": "Poké Lids #7",
-      "ja": "ポケふた #7",
-      "jaKana": "ぽけふた なんばー 7"
-    },
-    "prefectureCode": "46",
-    "city": {
-      "en": "Ibusuki",
-      "ja": "指宿市",
-      "jaKana": "いぶすきし"
-    },
-    "postalCode": "891-0404",
-    "location": {
-      "lat": 31.263889,
-      "lng": 130.662917
-    },
-    "description": {
-      "en": "Pokémon-themed manhole cover listed as Poké Lids entry 7.",
-      "ja": "ポケふたの掲載番号 7 のポケモンデザインマンホール蓋。"
-    },
-    "searchText": "pokemon pokefuta manhole Ibusuki 指宿市 ポケふた ポケモン",
-    "retired": false,
-    "anecdote": {
-      "en": "",
-      "ja": ""
-    }
-  },
-  {
-    "id": "mh-pokefuta-008",
-    "kind": "manhole",
-    "names": {
-      "en": "Poké Lids #8",
-      "ja": "ポケふた #8",
-      "jaKana": "ぽけふた なんばー 8"
-    },
-    "prefectureCode": "46",
-    "city": {
-      "en": "Ibusuki",
-      "ja": "指宿市",
-      "jaKana": "いぶすきし"
-    },
-    "postalCode": "891-0403",
-    "location": {
-      "lat": 31.231056,
-      "lng": 130.644611
-    },
-    "description": {
-      "en": "Pokémon-themed manhole cover listed as Poké Lids entry 8.",
-      "ja": "ポケふたの掲載番号 8 のポケモンデザインマンホール蓋。"
-    },
-    "searchText": "pokemon pokefuta manhole Ibusuki 指宿市 ポケふた ポケモン",
-    "retired": false,
-    "anecdote": {
-      "en": "",
-      "ja": ""
-    }
-  },
-  {
-    "id": "mh-pokefuta-009",
-    "kind": "manhole",
-    "names": {
-      "en": "Poké Lids #9",
-      "ja": "ポケふた #9",
-      "jaKana": "ぽけふた なんばー 9"
-    },
-    "prefectureCode": "46",
-    "city": {
-      "en": "Ibusuki",
-      "ja": "指宿市",
-      "jaKana": "いぶすきし"
-    },
-    "postalCode": "891-0403",
-    "location": {
-      "lat": 31.235444,
-      "lng": 130.641389
-    },
-    "description": {
-      "en": "Pokémon-themed manhole cover listed as Poké Lids entry 9.",
-      "ja": "ポケふたの掲載番号 9 のポケモンデザインマンホール蓋。"
-    },
-    "searchText": "pokemon pokefuta manhole Ibusuki 指宿市 ポケふた ポケモン",
-    "retired": false,
-    "anecdote": {
-      "en": "",
-      "ja": ""
-    }
-  },
-  {
-    "id": "mh-pokefuta-010",
-    "kind": "manhole",
-    "names": {
-      "en": "Poké Lids #10",
-      "ja": "ポケふた #10",
-      "jaKana": "ぽけふた なんばー 10"
-    },
-    "prefectureCode": "03",
-    "city": {
-      "en": "Hirono",
-      "ja": "洋野町",
-      "jaKana": "ひろのちょう"
-    },
-    "postalCode": "028-7915",
-    "location": {
-      "lat": 40.406111,
-      "lng": 141.719528
-    },
-    "description": {
-      "en": "Pokémon-themed manhole cover listed as Poké Lids entry 10.",
-      "ja": "ポケふたの掲載番号 10 のポケモンデザインマンホール蓋。"
-    },
-    "searchText": "pokemon pokefuta manhole Hirono 洋野町 ポケふた ポケモン",
-    "retired": false,
-    "anecdote": {
-      "en": "",
-      "ja": ""
-    }
-  },
-  {
-    "id": "mh-pokefuta-011",
-    "kind": "manhole",
-    "names": {
-      "en": "Poké Lids #11",
-      "ja": "ポケふた #11",
-      "jaKana": "ぽけふた なんばー 11"
-    },
-    "prefectureCode": "03",
-    "city": {
-      "en": "Kuji",
-      "ja": "久慈市",
-      "jaKana": "くじし"
-    },
-    "postalCode": "028-0056",
-    "location": {
-      "lat": 40.18975,
-      "lng": 141.765833
-    },
-    "description": {
-      "en": "Pokémon-themed manhole cover listed as Poké Lids entry 11.",
-      "ja": "ポケふたの掲載番号 11 のポケモンデザインマンホール蓋。"
-    },
-    "searchText": "pokemon pokefuta manhole Kuji 久慈市 ポケふた ポケモン",
-    "retired": false,
-    "anecdote": {
-      "en": "",
-      "ja": ""
-    }
-  },
-  {
-    "id": "mh-pokefuta-012",
-    "kind": "manhole",
-    "names": {
-      "en": "Poké Lids #12",
-      "ja": "ポケふた #12",
-      "jaKana": "ぽけふた なんばー 12"
-    },
-    "prefectureCode": "03",
-    "city": {
-      "en": "Noda",
-      "ja": "野田村",
-      "jaKana": "のだむら"
-    },
-    "postalCode": "028-8202",
-    "location": {
-      "lat": 40.082722,
-      "lng": 141.828667
-    },
-    "description": {
-      "en": "Pokémon-themed manhole cover listed as Poké Lids entry 12.",
-      "ja": "ポケふたの掲載番号 12 のポケモンデザインマンホール蓋。"
-    },
-    "searchText": "pokemon pokefuta manhole Noda 野田村 ポケふた ポケモン",
-    "retired": false,
-    "anecdote": {
-      "en": "",
-      "ja": ""
-    }
-  },
-  {
-    "id": "mh-pokefuta-013",
-    "kind": "manhole",
-    "names": {
-      "en": "Poké Lids #13",
-      "ja": "ポケふた #13",
-      "jaKana": "ぽけふた なんばー 13"
-    },
-    "prefectureCode": "03",
-    "city": {
-      "en": "Fudai",
-      "ja": "普代村",
-      "jaKana": "ふだいむら"
-    },
-    "postalCode": "028-8332",
-    "location": {
-      "lat": 40.002833,
-      "lng": 141.88575
-    },
-    "description": {
-      "en": "Pokémon-themed manhole cover listed as Poké Lids entry 13.",
-      "ja": "ポケふたの掲載番号 13 のポケモンデザインマンホール蓋。"
-    },
-    "searchText": "pokemon pokefuta manhole Fudai 普代村 ポケふた ポケモン",
-    "retired": false,
-    "anecdote": {
-      "en": "",
-      "ja": ""
-    }
-  },
-  {
-    "id": "mh-pokefuta-014",
-    "kind": "manhole",
-    "names": {
-      "en": "Poké Lids #14",
-      "ja": "ポケふた #14",
-      "jaKana": "ぽけふた なんばー 14"
-    },
-    "prefectureCode": "03",
-    "city": {
-      "en": "Iwaizumi",
-      "ja": "岩泉町",
-      "jaKana": "いわいずみちょう"
-    },
-    "postalCode": "027-0501",
-    "location": {
-      "lat": 39.860444,
-      "lng": 141.796528
-    },
-    "description": {
-      "en": "Pokémon-themed manhole cover listed as Poké Lids entry 14.",
-      "ja": "ポケふたの掲載番号 14 のポケモンデザインマンホール蓋。"
-    },
-    "searchText": "pokemon pokefuta manhole Iwaizumi 岩泉町 ポケふた ポケモン",
-    "retired": false,
-    "anecdote": {
-      "en": "",
-      "ja": ""
-    }
-  },
-  {
-    "id": "mh-pokefuta-015",
-    "kind": "manhole",
-    "names": {
-      "en": "Poké Lids #15",
-      "ja": "ポケふた #15",
-      "jaKana": "ぽけふた なんばー 15"
-    },
-    "prefectureCode": "03",
-    "city": {
-      "en": "Tanohata",
-      "ja": "田野畑村",
-      "jaKana": "たのはたむら"
-    },
-    "postalCode": "028-8404",
-    "location": {
-      "lat": 39.916694,
-      "lng": 141.938694
-    },
-    "description": {
-      "en": "Pokémon-themed manhole cover listed as Poké Lids entry 15.",
-      "ja": "ポケふたの掲載番号 15 のポケモンデザインマンホール蓋。"
-    },
-    "searchText": "pokemon pokefuta manhole Tanohata 田野畑村 ポケふた ポケモン",
-    "retired": false,
-    "anecdote": {
-      "en": "",
-      "ja": ""
-    }
-  },
-  {
-    "id": "mh-pokefuta-016",
-    "kind": "manhole",
-    "names": {
-      "en": "Poké Lids #16",
-      "ja": "ポケふた #16",
-      "jaKana": "ぽけふた なんばー 16"
-    },
-    "prefectureCode": "03",
-    "city": {
-      "en": "Miyako",
-      "ja": "宮古市",
-      "jaKana": "みやこし"
-    },
-    "postalCode": "027-0004",
-    "location": {
-      "lat": 39.639472,
-      "lng": 141.969694
-    },
-    "description": {
-      "en": "Pokémon-themed manhole cover listed as Poké Lids entry 16.",
-      "ja": "ポケふたの掲載番号 16 のポケモンデザインマンホール蓋。"
-    },
-    "searchText": "pokemon pokefuta manhole Miyako 宮古市 ポケふた ポケモン",
-    "retired": false,
-    "anecdote": {
-      "en": "",
-      "ja": ""
-    }
-  },
-  {
-    "id": "mh-pokefuta-017",
-    "kind": "manhole",
-    "names": {
-      "en": "Poké Lids #17",
-      "ja": "ポケふた #17",
-      "jaKana": "ぽけふた なんばー 17"
-    },
-    "prefectureCode": "03",
-    "city": {
-      "en": "Yamada",
-      "ja": "山田町",
-      "jaKana": "やまだまち"
-    },
-    "postalCode": "028-1342",
-    "location": {
-      "lat": 39.464194,
-      "lng": 141.951056
-    },
-    "description": {
-      "en": "Pokémon-themed manhole cover listed as Poké Lids entry 17.",
-      "ja": "ポケふたの掲載番号 17 のポケモンデザインマンホール蓋。"
-    },
-    "searchText": "pokemon pokefuta manhole Yamada 山田町 ポケふた ポケモン",
-    "retired": false,
-    "anecdote": {
-      "en": "",
-      "ja": ""
-    }
-  },
-  {
-    "id": "mh-pokefuta-018",
-    "kind": "manhole",
-    "names": {
-      "en": "Poké Lids #18",
-      "ja": "ポケふた #18",
-      "jaKana": "ぽけふた なんばー 18"
-    },
-    "prefectureCode": "03",
-    "city": {
-      "en": "Otsuchi",
-      "ja": "大槌町",
-      "jaKana": "おおつちちょう"
-    },
-    "postalCode": "028-1116",
-    "location": {
-      "lat": 39.35725,
-      "lng": 141.903167
-    },
-    "description": {
-      "en": "Pokémon-themed manhole cover listed as Poké Lids entry 18.",
-      "ja": "ポケふたの掲載番号 18 のポケモンデザインマンホール蓋。"
-    },
-    "searchText": "pokemon pokefuta manhole Otsuchi 大槌町 ポケふた ポケモン",
-    "retired": false,
-    "anecdote": {
-      "en": "",
-      "ja": ""
-    }
-  },
-  {
-    "id": "mh-pokefuta-019",
-    "kind": "manhole",
-    "names": {
-      "en": "Poké Lids #19",
-      "ja": "ポケふた #19",
-      "jaKana": "ぽけふた なんばー 19"
-    },
-    "prefectureCode": "03",
-    "city": {
-      "en": "Kamaishi",
-      "ja": "釜石市",
-      "jaKana": "かまいしし"
-    },
-    "postalCode": "026-0301",
-    "location": {
-      "lat": 39.326861,
-      "lng": 141.887861
-    },
-    "description": {
-      "en": "Pokémon-themed manhole cover listed as Poké Lids entry 19.",
-      "ja": "ポケふたの掲載番号 19 のポケモンデザインマンホール蓋。"
-    },
-    "searchText": "pokemon pokefuta manhole Kamaishi 釜石市 ポケふた ポケモン",
-    "retired": false,
-    "anecdote": {
-      "en": "",
-      "ja": ""
-    }
-  },
-  {
-    "id": "mh-pokefuta-020",
-    "kind": "manhole",
-    "names": {
-      "en": "Poké Lids #20",
-      "ja": "ポケふた #20",
-      "jaKana": "ぽけふた なんばー 20"
-    },
-    "prefectureCode": "03",
-    "city": {
-      "en": "Ofunato",
-      "ja": "大船渡市",
-      "jaKana": "おおふなとし"
-    },
-    "postalCode": "022-0003",
-    "location": {
-      "lat": 39.085917,
-      "lng": 141.71025
-    },
-    "description": {
-      "en": "Pokémon-themed manhole cover listed as Poké Lids entry 20.",
-      "ja": "ポケふたの掲載番号 20 のポケモンデザインマンホール蓋。"
-    },
-    "searchText": "pokemon pokefuta manhole Ofunato 大船渡市 ポケふた ポケモン",
-    "retired": false,
-    "anecdote": {
-      "en": "",
-      "ja": ""
-    }
-  },
-  {
-    "id": "mh-pokefuta-021",
-    "kind": "manhole",
-    "names": {
-      "en": "Poké Lids #21",
-      "ja": "ポケふた #21",
-      "jaKana": "ぽけふた なんばー 21"
-    },
-    "prefectureCode": "03",
-    "city": {
-      "en": "Rikuzentakata",
-      "ja": "陸前高田市",
-      "jaKana": "りくぜんたかたし"
-    },
-    "postalCode": "029-2205",
-    "location": {
-      "lat": 39.01675,
-      "lng": 141.628694
-    },
-    "description": {
-      "en": "Pokémon-themed manhole cover listed as Poké Lids entry 21.",
-      "ja": "ポケふたの掲載番号 21 のポケモンデザインマンホール蓋。"
-    },
-    "searchText": "pokemon pokefuta manhole Rikuzentakata 陸前高田市 ポケふた ポケモン",
-    "retired": false,
-    "anecdote": {
-      "en": "",
-      "ja": ""
-    }
-  },
-  {
-    "id": "mh-pokefuta-022",
-    "kind": "manhole",
-    "names": {
-      "en": "Poké Lids #22",
-      "ja": "ポケふた #22",
-      "jaKana": "ぽけふた なんばー 22"
-    },
-    "prefectureCode": "03",
-    "city": {
-      "en": "Sumita",
-      "ja": "住田町",
-      "jaKana": "すみたちょう"
-    },
-    "postalCode": "029-2311",
-    "location": {
-      "lat": 39.142278,
-      "lng": 141.574667
-    },
-    "description": {
-      "en": "Pokémon-themed manhole cover listed as Poké Lids entry 22.",
-      "ja": "ポケふたの掲載番号 22 のポケモンデザインマンホール蓋。"
-    },
-    "searchText": "pokemon pokefuta manhole Sumita 住田町 ポケふた ポケモン",
-    "retired": false,
-    "anecdote": {
-      "en": "",
-      "ja": ""
-    }
-  },
     {
       "id": "st-002",
       "kind": "stamp-multi",
-      "names": { "en": "Kyoto Temple Stamp", "ja": "京都寺院スタンプ", "jaKana": "きょうとじいんすたんぷ" },
+      "names": {
+        "en": "Kyoto Temple Stamp",
+        "ja": "京都寺院スタンプ",
+        "jaKana": "きょうとじいんすたんぷ"
+      },
       "prefectureCode": "26",
-      "city": { "en": "Kyoto", "ja": "京都市", "jaKana": "きょうとし" },
+      "city": {
+        "en": "Kyoto",
+        "ja": "京都市",
+        "jaKana": "きょうとし"
+      },
       "postalCode": "605-0862",
-      "location": { "lat": 35.0116, "lng": 135.7681 },
-      "description": { "en": "Multi-color stamp of Kyoto temples", "ja": "京都の寺院をモチーフにした多色スタンプ" },
-      "searchText": "kyoto temple stamp multi 京都寺院",
-      "colors": ["red", "green"],
-      "funFact": { "en": "Features Kinkaku-ji and Ginkaku-ji", "ja": "金閣寺と銀閣寺をモチーフにしています" },
-      "retired": false
+      "location": {
+        "lat": 35.0116,
+        "lng": 135.7681
+      },
+      "description": {
+        "en": "Multi-color stamp of Kyoto temples",
+        "ja": "京都の寺院をモチーフにした多色スタンプ"
+      },
+      "retired": false,
+      "funFact": {
+        "en": "Features Kinkaku-ji and Ginkaku-ji",
+        "ja": "金閣寺と銀閣寺をモチーフにしています"
+      },
+      "colors": [
+        "red",
+        "green"
+      ],
+      "searchText": "kyoto temple stamp multi 京都寺院"
     },
     {
       "id": "st-003",
       "kind": "stamp-single",
-      "names": { "en": "Osaka Castle Stamp", "ja": "大阪城スタンプ", "jaKana": "おおさかじょうすたんぷ" },
+      "names": {
+        "en": "Osaka Castle Stamp",
+        "ja": "大阪城スタンプ",
+        "jaKana": "おおさかじょうすたんぷ"
+      },
       "prefectureCode": "27",
-      "city": { "en": "Osaka", "ja": "大阪市", "jaKana": "おおさかし" },
+      "city": {
+        "en": "Osaka",
+        "ja": "大阪市",
+        "jaKana": "おおさかし"
+      },
       "postalCode": "540-0002",
-      "location": { "lat": 34.6873, "lng": 135.5262 },
-      "description": { "en": "Blue ink stamp of Osaka Castle", "ja": "青インクの大阪城スタンプ" },
-      "searchText": "osaka castle stamp blue 大阪城",
+      "location": {
+        "lat": 34.6873,
+        "lng": 135.5262
+      },
+      "description": {
+        "en": "Blue ink stamp of Osaka Castle",
+        "ja": "青インクの大阪城スタンプ"
+      },
+      "retired": false,
+      "funFact": {
+        "en": "Built by Toyotomi Hideyoshi in 1583",
+        "ja": "1583年に豊臣秀吉によって築城"
+      },
       "ink": "blue",
-      "funFact": { "en": "Built by Toyotomi Hideyoshi in 1583", "ja": "1583年に豊臣秀吉によって築城" },
-      "retired": false
+      "searchText": "osaka castle stamp blue 大阪城"
     }
-  ],
-  "captures": [],
-  "meta": [
-    { "key": "lang", "value": "en" },
-    { "key": "schemaVersion", "value": "1" },
-    { "key": "catalogueVersion", "value": "dummy-1.0.0" },
-    { "key": "catalogueCheckedAt", "value": "2026-12-21T00:00:00Z" }
   ]
 }
