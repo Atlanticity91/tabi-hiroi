@@ -1,7 +1,7 @@
 import { useState, useCallback, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router-dom';
-import { X, Zap, Image, Sun, Activity, Lock, Globe, RefreshCw } from '@/components';
+import { X, Zap, Image, Sun, Activity, Lock, Globe } from '@/components';
 import { useCamera } from './useCamera';
 import { setPending, clearPending } from './captureStore';
 import { composeOverlay } from '@/services/overlay/composeOverlay';
@@ -188,6 +188,20 @@ export function ScanScreen() {
             }}
           >
             {t('scan.validate')}
+          </button>
+          <button
+            className="btn-secondary"
+            onClick={handleRetry}
+            style={{
+              position: 'fixed',
+              bottom: '30px',
+              left: '20px',
+              right: '20px',
+              maxWidth: 440,
+              margin: '0 auto',
+            }}
+          >
+            {t('scan.retry')}
           </button>
           <button
             className="btn-secondary"

@@ -144,6 +144,7 @@
     "comingSoon": "Coming soon",
     "retake": "Retake",
     "validate": "Validate",
+    "retry": "Retry",
     "colorChooser": "Which color are you stamping?",
     "colorChooserSub": "Remaining colors come first.",
     "openCamera": "Open camera"
