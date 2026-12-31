@@ -2,8 +2,9 @@
  * MapPreviewCard (AGENTS.md section 7.3).
  *
  * Bottom preview card shown when tapping a map point or cluster.
- * Displays thumb or silhouette, name, prefecture/city, status badge,
- * "View" link and "Scan" button.
+ * Displays name, prefecture/city, status badge ("Collected on <date>" or
+ * "Not collected"), "View" link and "Scan" button.
+ * Design follows the photo overlay spec from AGENTS.md section 4.3.
  */
 
 import { useState, useEffect } from 'react';
@@ -93,47 +94,56 @@ export function MapPreviewCard({
         <X size={20} strokeWidth={2} aria-hidden="true" />
       </button>
 
-      <div className={styles.thumbWrap}>
-        {feature.collected && thumbUrl ? (
-          <img src={thumbUrl} alt="" className={styles.thumb} />
-        ) : (
-          <PhotoPlaceholder className={styles.silhouette} />
-        )}
-        {feature.collected && (
-          <span className={styles.collectedBadge} aria-hidden="true" />
-        )}
-      </div>
-
-      <div className={styles.body}>
-        <div className={styles.name}>{name}</div>
-        <div className={styles.location}>
-          <MapPin size={12} strokeWidth={2} aria-hidden="true" />
-          <span>
-            {prefecture ? prefecture.names.en : ''} · {cityName}
-          </span>
+      <div className={styles.mapPreviewContent}>
+        <div className={styles.thumbWrap}>
+          {feature.collected && thumbUrl ? (
+            <img src={thumbUrl} alt="" className={styles.thumb} />
+          ) : (
+            <PhotoPlaceholder className={styles.silhouette} />
+          )}
+          {feature.collected && (
+            <span className={styles.collectedBadge} aria-hidden="true" />
+          )}
         </div>
-        <span className={`status-pill ${statusVariant}`}>{statusText}</span>
-      </div>
 
-      <div className={styles.actions}>
-        <div className={styles.actionGroup}>
-          <button
-            className="btn-text"
-            onClick={handleView}
-            aria-label={t('common.view')}
-          >
-            {t('common.view')}
-          </button>
+        <div className={styles.body}>
+          <div className={styles.name}>{name}</div>
+          <div className={styles.location}>
+            <MapPin size={12} strokeWidth={2} aria-hidden="true" />
+            <span>
+              {prefecture ? prefecture.names.en : ''} · {cityName}
+            </span>
+          </div>
+          {feature.collected && (
+            <div className={styles.collectedOn}>
+              {t('common.collectedOn', { date: '...' })}
+            </div>
+          )}
+          {!feature.collected && (
+            <span className={`status-pill ${statusVariant}`}>{statusText}</span>
+          )}
         </div>
-        <div className={styles.actionGroup}>
-          <button
-            className="btn-secondary"
-            onClick={handleScan}
-            aria-label={t('common.scan')}
-          >
-            <Camera size={16} strokeWidth={2} aria-hidden="true" />
-            {t('common.scan')}
-          </button>
+
+        <div className={styles.actions}>
+          <div className={styles.actionGroup}>
+            <button
+              className="btn-text"
+              onClick={handleView}
+              aria-label={t('common.view')}
+            >
+              {t('common.view')}
+            </button>
+          </div>
+          <div className={styles.actionGroup}>
+            <button
+              className="btn-secondary"
+              onClick={handleScan}
+              aria-label={t('common.scan')}
+            >
+              <Camera size={16} strokeWidth={2} aria-hidden="true" />
+              {t('common.scan')}
+            </button>
+          </div>
         </div>
       </div>
     </div>

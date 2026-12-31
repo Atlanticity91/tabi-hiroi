@@ -54,7 +54,7 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 4px;
 }
 
 .name {
@@ -67,6 +67,14 @@
 }
 
 .location {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-xs);
+  color: var(--muted);
+}
+
+.collectedOn {
   display: flex;
   align-items: center;
   gap: 6px;

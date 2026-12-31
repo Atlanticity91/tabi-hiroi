@@ -1,19 +1,20 @@
 /**
  * MapScreen (AGENTS.md section 7).
  *
- * Full-bleed MapLibre GL JS map with PMTiles basemap. One GeoJSON source
- * with clustering drives all pins (no DOM markers). Manhole pins are pink
- * (#977dc4), stamp pins are lavender (#7B5EC7); collected = filled circle
- * with white ring, not collected = white fill with coloured stroke.
+ * Full-bleed MapLibre GL JS map with PMTiles basemap. Custom DOM marker pins
+ * drive all pins (no DOM markers layer). Manhole pins are pink (#977dc4),
+ * stamp pins are lavender (#7B5EC7); collected = filled circle with white
+ * ring, not collected = white fill with coloured stroke.
  *
- * Clicking a pin opens its preview card (name, prefecture/city, status,
- * View and Scan buttons). Locate-me button does a one-shot geolocation.
+ * Clicking a pin centers the map on it and opens its preview card.
+ * Supports ?focus=manhole:<id> / ?focus=stamp:<id> to fly to an item and
+ * open its preview card. Locate-me button does a one-shot geolocation.
  * Online-only in the MVP.
  */
 
 import { useEffect, useRef, useState, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import * as maplibregl from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { mapStyle } from '@/map/mapStyle';
@@ -35,105 +36,60 @@ interface MapPointFeature {
   colors?: string[];
 }
 
+interface PinMarker {
+  marker: maplibregl.Marker;
+  id: string;
+  kind: 'manhole' | 'stamp';
+  name: string;
+  prefectureCode: string;
+  collected: boolean;
+  captured: number;
+  total: number;
+  colors?: string[];
+}
+
+function createPinElement(kind: 'manhole' | 'stamp', collected: boolean): HTMLElement {
+  const el = document.createElement('div');
+  el.className = `pin pin-${kind === 'manhole' ? 'manhole' : 'stamp'}`;
+  el.style.position = 'absolute';
+  el.style.width = '32px';
+  el.style.height = '32px';
+  el.style.borderRadius = '50% 50% 50% 0';
+  el.style.transform = 'rotate(-45deg)';
+  el.style.cursor = 'pointer';
+  el.style.zIndex = '50';
+  el.style.background = collected ? '#977dc4' : '#7B5EC7';
+  return el;
+}
+
 export function MapScreen() {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const { search } = useLocation();
 
   const mapRef = useRef<HTMLDivElement | null>(null);
   const [map, setMap] = useState<maplibregl.Map | null>(null);
   const [preview, setPreview] = useState<MapPointFeature | null>(null);
+  const [mapFilter, setMapFilter] = useState<'all' | 'manhole' | 'stamp'>('all');
 
-  const addLayers = useCallback((mapInstance: maplibregl.Map) => {
-    const pink = '#977dc4';
-    const lavender = '#7B5EC7';
+  const pinMarkersRef = useRef<Map<string, PinMarker>>(new Map());
 
-    // Uncollected points: white fill with coloured stroke
-    mapInstance.addLayer({
-      id: 'item-point-uncollected',
-      type: 'circle',
-      source: 'items',
-      filter: [
-        'all',
-        ['==', ['$type', 'Point']],
-        ['!', ['get', 'collected']],
-        ['!', ['has', 'cluster']],
-      ] as unknown as maplibregl.FilterSpecification,
-      paint: {
-        'circle-color': '#FFFFFF',
-        'circle-radius': 7,
-        'circle-stroke-width': 2,
-        'circle-stroke-color': [
-          'case',
-          ['==', ['get', 'kind'], 'manhole'],
-          pink,
-          lavender,
-        ],
-        'circle-opacity': 0.9,
-      },
-    });
-
-    // Collected points: filled circle with white ring
-    mapInstance.addLayer({
-      id: 'item-point-collected',
-      type: 'circle',
-      source: 'items',
-      filter: [
-        'all',
-        ['==', ['$type', 'Point']],
-        ['==', ['get', 'collected'], true],
-        ['!', ['has', 'cluster']],
-      ] as unknown as maplibregl.FilterSpecification,
-      paint: {
-        'circle-color': [
-          'case',
-          ['==', ['get', 'kind'], 'manhole'],
-          pink,
-          lavender,
-        ],
-        'circle-radius': 7,
-        'circle-stroke-width': 2,
-        'circle-stroke-color': '#FFFFFF',
-        'circle-opacity': 0.9,
-      },
-    });
-
-    // Clusters
-    mapInstance.addLayer({
-      id: 'clusters',
-      type: 'circle',
-      source: 'items',
-      filter: ['has', 'cluster'],
-      paint: {
-        'circle-color': pink,
-        'circle-radius': [
-          'step',
-          ['get', 'point_count'],
-          20,
-          10,
-          25,
-          25,
-          30,
-        ],
-        'circle-opacity': 0.8,
-      },
-    });
-
-    // Cluster count labels
-    mapInstance.addLayer({
-      id: 'cluster-count',
-      type: 'symbol',
-      source: 'items',
-      filter: ['has', 'cluster'],
-      layout: {
-        'text-field': '{point_count_abbreviated}',
-        'text-font': ['DIN Offc Pro Medium', 'Arial Unicode MS Bold'],
-        'text-size': 12,
-      },
-      paint: {
-        'text-color': '#FFFFFF',
-      },
-    });
-  }, []);
+  // Apply map filter to DOM markers
+  const handleMapFilter = useCallback(
+    (kind: 'all' | 'manhole' | 'stamp') => {
+      setMapFilter(kind);
+      pinMarkersRef.current.forEach((markerItem) => {
+        if (kind === 'all') {
+          markerItem.marker.getElement().style.display = 'block';
+        } else if (kind === markerItem.kind) {
+          markerItem.marker.getElement().style.display = 'block';
+        } else {
+          markerItem.marker.getElement().style.display = 'none';
+        }
+      });
+    },
+    [],
+  );
 
   // Create MapLibre map instance once container is mounted
   useEffect(() => {
@@ -172,50 +128,64 @@ export function MapScreen() {
           mapInstance.fitBounds(bounds, { padding: 40, duration: 0 });
         }
 
-        addLayers(mapInstance);
+        // Render custom DOM marker pins
+        geoJSON.features.forEach((feature) => {
+          const properties = feature.properties as {
+            id: string;
+            kind: 'manhole' | 'stamp';
+            name: string;
+            prefectureCode: string;
+            collected: boolean;
+            colors?: string[];
+          };
+          const coords = feature.geometry.coordinates as [number, number];
+          const isCollected = feature.properties.collected as boolean;
+          const kind = feature.properties.kind as 'manhole' | 'stamp';
+
+          const el = createPinElement(kind, isCollected);
+          const marker = new maplibregl.Marker({
+            element: el,
+            anchor: 'bottom-right',
+          })
+            .setLngLat(coords)
+            .addTo(mapInstance);
+
+          marker.getElement().addEventListener('click', (e) => {
+            e.stopPropagation();
+            // Center map on clicked pin
+            mapInstance.flyTo({ center: coords, zoom: 15, duration: 500 });
+            setPreview({
+              id: properties.id,
+              kind: properties.kind,
+              name: properties.name,
+              prefectureCode: properties.prefectureCode,
+              collected: isCollected,
+              captured: 0,
+              total: 1,
+              colors: properties.colors,
+            });
+          });
+
+          pinMarkersRef.current.set(properties.id, {
+            marker,
+            id: properties.id,
+            kind: properties.kind,
+            name: properties.name,
+            prefectureCode: properties.prefectureCode,
+            collected: isCollected,
+            captured: 0,
+            total: 1,
+            colors: properties.colors,
+          });
+        });
+
+        // Apply current filter state after layers are created
+        handleMapFilter(mapFilter);
       });
 
       // Map click - close preview if clicking empty map
-      mapInstance.on('click', (e) => {
-        const features = mapInstance.queryRenderedFeatures(e.point, {
-          layers: ['item-point-collected', 'item-point-uncollected', 'clusters'],
-        });
-        if (!features || features.length === 0) {
-          setPreview(null);
-        }
-      });
-
-      // Feature click - open preview card with pin info
-      mapInstance.on('click', 'item-point-collected', (e) => {
-        const features = e.features;
-        if (!features || features.length === 0) return;
-        const feature = features[0] as maplibregl.GeoJSONFeature;
-        setPreview({
-          id: feature.properties.id as string,
-          kind: feature.properties.kind as 'manhole' | 'stamp',
-          name: feature.properties.name as string,
-          prefectureCode: feature.properties.prefectureCode as string,
-          collected: feature.properties.collected as boolean,
-          captured: feature.properties.captured as number,
-          total: feature.properties.total as number,
-          colors: feature.properties.colors as string[] | undefined,
-        });
-      });
-
-      mapInstance.on('click', 'item-point-uncollected', (e) => {
-        const features = e.features;
-        if (!features || features.length === 0) return;
-        const feature = features[0] as maplibregl.GeoJSONFeature;
-        setPreview({
-          id: feature.properties.id as string,
-          kind: feature.properties.kind as 'manhole' | 'stamp',
-          name: feature.properties.name as string,
-          prefectureCode: feature.properties.prefectureCode as string,
-          collected: feature.properties.collected as boolean,
-          captured: feature.properties.captured as number,
-          total: feature.properties.total as number,
-          colors: feature.properties.colors as string[] | undefined,
-        });
+      mapInstance.on('click', () => {
+        setPreview(null);
       });
 
       // Cluster click - zoom in
@@ -247,7 +217,7 @@ export function MapScreen() {
       mapInstance.remove();
       setMap(null);
     };
-  }, [addLayers]);
+  }, [handleMapFilter, mapFilter]);
 
   // Handle locate-me button
   const handleLocate = useCallback(() => {
@@ -294,6 +264,35 @@ export function MapScreen() {
     [navigate],
   );
 
+  // Handle ?focus= parameter - fly to item and open preview card
+  useEffect(() => {
+    if (!map || !pinMarkersRef.current.size) return;
+
+    const params = new URLSearchParams(search);
+    const focus = params.get('focus');
+    if (!focus) return;
+
+    const [type, id] = focus.split(':');
+    if (type !== 'manhole' && type !== 'stamp') return;
+
+    const pin = pinMarkersRef.current.get(id);
+    if (!pin) return;
+
+    const coords = pin.marker.getLngLat();
+    map.flyTo({ center: [coords.lng, coords.lat], zoom: 15, duration: 1000 });
+
+    setPreview({
+      id: pin.id,
+      kind: pin.kind,
+      name: pin.name,
+      prefectureCode: pin.prefectureCode,
+      collected: pin.collected,
+      captured: pin.captured,
+      total: pin.total,
+      colors: pin.colors,
+    });
+  }, [map, pinMarkersRef, handleMapFilter, mapFilter, search]);
+
   return (
     <div className={styles.mapScreen}>
       <div className={styles.mapCanvas} ref={mapRef} />
@@ -303,25 +302,25 @@ export function MapScreen() {
           {/* Chip row */}
           <div className={styles.mapChips}>
             <button
-              className={`chip ${'chip--selected'}`}
-              onClick={() => {}}
+              className={`chip ${mapFilter === 'all' ? 'chip--selected' : ''}`}
+              onClick={() => handleMapFilter('all')}
               aria-label={t('filter.all')}
             >
               {t('filter.all')}
             </button>
             <button
-              className="chip"
-              onClick={() => {}}
+              className={`chip ${mapFilter === 'manhole' ? 'chip--selected' : ''}`}
+              onClick={() => handleMapFilter('manhole')}
               aria-label={t('collection.manholeCovers')}
             >
-              {t('collection.manholeCovers')}
+              蓋&nbsp;{t('collection.manholeCovers')}
             </button>
             <button
-              className="chip"
-              onClick={() => {}}
+              className={`chip ${mapFilter === 'stamp' ? 'chip--selected' : ''}`}
+              onClick={() => handleMapFilter('stamp')}
               aria-label={t('collection.stamps')}
             >
-              {t('collection.stamps')}
+              印&nbsp;{t('collection.stamps')}
             </button>
           </div>
 

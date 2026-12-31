@@ -82,136 +82,138 @@ export function HomeScreen() {
   }, [recentCollected]);
 
   return (
-    <div className="screen">
-      <header className={styles.homeHeader}>
-        <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" className={styles.homeIcon} />
-        <div>
-          <h1 className={styles.title}>{t('home.title')}</h1>
-          <p className={styles.tagline}>{t('tagline')}</p>
-        </div>
-      </header>
-
-      <section className={styles.progressSection}>
-        <h2 className={styles.sectionTitle}>{t('home.overallProgress')}</h2>
-        <div
-          className="card"
-          style={{ display: 'flex', gap: 16, alignItems: 'center', padding: 20 }}
-        >
-          <div className={styles.ringCard}>
-            <svg width="110" height="110" className={styles.ringSvg}>
-              <circle cx="55" cy="55" r="50" className={styles.ringTrack} />
-              <circle
-                cx="55"
-                cy="55"
-                r="50"
-                className={styles.ringFill}
-                style={{
-                  strokeDasharray: 314,
-                  strokeDashoffset: 314 * (1 - progress.progress),
-                }}
-              />
-            </svg>
-            <span className={styles.ringPercent}>
-              {Math.round(progress.progress * 100)}%
-            </span>
+    <div className="screen" style={{ display: 'flex', flexDirection: 'column' }}>
+      <div style={{ flex: 1 }}>
+        <header className={styles.homeHeader}>
+          <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" className={styles.homeIcon} />
+          <div>
+            <h1 className={styles.title}>{t('home.title')}</h1>
+            <p className={styles.tagline}>{t('tagline')}</p>
           </div>
-          <div className={styles.counts}>
-            <div className={styles.count}>
-              <span className={styles.countLabel}>{t('home.manholeCovers')}</span>
-              <span className={styles.countValue}>
-                {progress.collectedManholes} / {progress.totalManholes}
+        </header>
+
+        <section className={styles.progressSection}>
+          <h2 className={styles.sectionTitle}>{t('home.overallProgress')}</h2>
+          <div
+            className="card"
+            style={{ display: 'flex', gap: 16, alignItems: 'center', padding: 20 }}
+          >
+            <div className={styles.ringCard}>
+              <svg width="110" height="110" className={styles.ringSvg}>
+                <circle cx="55" cy="55" r="50" className={styles.ringTrack} />
+                <circle
+                  cx="55"
+                  cy="55"
+                  r="50"
+                  className={styles.ringFill}
+                  style={{
+                    strokeDasharray: 314,
+                    strokeDashoffset: 314 * (1 - progress.progress),
+                  }}
+                />
+              </svg>
+              <span className={styles.ringPercent}>
+                {Math.round(progress.progress * 100)}%
               </span>
             </div>
-            <div className={styles.count}>
-              <span className={styles.countLabel}>{t('home.stamps')}</span>
-              <span className={styles.countValue}>
-                {progress.completedStamps} / {progress.totalStamps}
-              </span>
+            <div className={styles.counts}>
+              <div className={styles.count}>
+                <span className={styles.countLabel}>{t('home.manholeCovers')}</span>
+                <span className={styles.countValue}>
+                  {progress.collectedManholes} / {progress.totalManholes}
+                </span>
+              </div>
+              <div className={styles.count}>
+                <span className={styles.countLabel}>{t('home.stamps')}</span>
+                <span className={styles.countValue}>
+                  {progress.completedStamps} / {progress.totalStamps}
+                </span>
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section className={styles.categoriesSection}>
-        <div className={styles.categoryCards}>
-          <NavLink
-            to="/manholes"
-            className={({ isActive }) =>
-              isActive ? `${styles.categoryCard} ${styles.categoryCardActive}` : styles.categoryCard
-            }
-          >
-            <div className={styles.artPanel}>
-              <ManholeArt size={78} />
-            </div>
-            <div className={styles.categoryBody}>
-              <h2 className={styles.categoryName}>{t('home.manholeCovers')}</h2>
-              <span className={styles.explore}>{t('home.explore')}&nbsp;&rarr;</span>
-            </div>
-          </NavLink>
-          <NavLink
-            to="/stamps"
-            className={({ isActive }) =>
-              isActive ? `${styles.categoryCard} ${styles.categoryCardActive}` : styles.categoryCard
-            }
-          >
-            <div className={styles.artPanel}>
-              <StampArt kind="multi" size={78} />
-            </div>
-            <div className={styles.categoryBody}>
-              <h2 className={styles.categoryName}>{t('home.stamps')}</h2>
-              <span className={styles.explore}>{t('home.explore')}&nbsp;&rarr;</span>
-            </div>
-          </NavLink>
-        </div>
-      </section>
+        <section className={styles.categoriesSection}>
+          <div className={styles.categoryCards}>
+            <NavLink
+              to="/manholes"
+              className={({ isActive }) =>
+                isActive ? `${styles.categoryCard} ${styles.categoryCardActive}` : styles.categoryCard
+              }
+            >
+              <div className={styles.artPanel}>
+                <ManholeArt size={104} />
+              </div>
+              <div className={styles.categoryBody}>
+                <h2 className={styles.categoryName}>{t('home.manholeCovers')}</h2>
+                <span className={styles.explore}>{t('home.explore')}&nbsp;&rarr;</span>
+              </div>
+            </NavLink>
+            <NavLink
+              to="/stamps"
+              className={({ isActive }) =>
+                isActive ? `${styles.categoryCard} ${styles.categoryCardActive}` : styles.categoryCard
+              }
+            >
+              <div className={styles.artPanel}>
+                <StampArt kind="multi" size={78} />
+              </div>
+              <div className={styles.categoryBody}>
+                <h2 className={styles.categoryName}>{t('home.stamps')}</h2>
+                <span className={styles.explore}>{t('home.explore')}&nbsp;&rarr;</span>
+              </div>
+            </NavLink>
+          </div>
+        </section>
 
-      <section className={styles.recentSection}>
-        <div className={styles.recentHeader}>
-          <h2 className={styles.recentTitle}>{t('home.recentlyCollected')}</h2>
-          <NavLink to="/manholes" className={styles.viewAll}>
-            {t('home.viewAll')}
-          </NavLink>
-        </div>
-        <div className={styles.recentGrid}>
-          {recentCollected.map(({ item }) => {
-            const thumbUrl = recentThumbUrls.get(item.id);
-            return (
+        <section className={styles.recentSection}>
+          <div className={styles.recentHeader}>
+            <h2 className={styles.recentTitle}>{t('home.recentlyCollected')}</h2>
+            <NavLink to="/manholes" className={styles.viewAll}>
+              {t('home.viewAll')}
+            </NavLink>
+          </div>
+          <div className={styles.recentGrid}>
+            {recentCollected.map(({ item }) => {
+              const thumbUrl = recentThumbUrls.get(item.id);
+              return (
+                <div
+                  key={item.id}
+                  className={styles.recentCell}
+                  onClick={() => {
+                    if (item.kind === 'manhole') {
+                      window.location.hash = `#/manholes/${item.id}`;
+                    } else if (item.kind === 'stamp-multi') {
+                      window.location.hash = `#/stamps/multi/${item.id}`;
+                    } else {
+                      window.location.hash = `#/stamps/single/${item.id}`;
+                    }
+                  }}
+                  role="button"
+                  tabIndex={0}
+                  data-testid="recent-cell"
+                >
+                  {thumbUrl ? (
+                    <img src={thumbUrl} alt="" className={styles.recentThumb} />
+                  ) : (
+                    <div className={styles.recentPlaceholder}>—</div>
+                  )}
+                </div>
+              );
+            })}
+            {/* Fill remaining cells with empty placeholders */}
+            {Array.from({ length: 3 - recentCollected.length }).map((_, i) => (
               <div
-                key={item.id}
+                key={`empty-${i}`}
                 className={styles.recentCell}
-                onClick={() => {
-                  if (item.kind === 'manhole') {
-                    window.location.hash = `#/manholes/${item.id}`;
-                  } else if (item.kind === 'stamp-multi') {
-                    window.location.hash = `#/stamps/multi/${item.id}`;
-                  } else {
-                    window.location.hash = `#/stamps/single/${item.id}`;
-                  }
-                }}
-                role="button"
-                tabIndex={0}
                 data-testid="recent-cell"
               >
-                {thumbUrl ? (
-                  <img src={thumbUrl} alt="" className={styles.recentThumb} />
-                ) : (
-                  <div className={styles.recentPlaceholder}>—</div>
-                )}
+                <div className={styles.recentPlaceholder}>—</div>
               </div>
-            );
-          })}
-          {/* Fill remaining cells with empty placeholders */}
-          {Array.from({ length: 3 - recentCollected.length }).map((_, i) => (
-            <div
-              key={`empty-${i}`}
-              className={styles.recentCell}
-              data-testid="recent-cell"
-            >
-              <div className={styles.recentPlaceholder}>—</div>
-            </div>
-          ))}
-        </div>
-      </section>
+            ))}
+          </div>
+        </section>
+      </div>
     </div>
   );
 }
