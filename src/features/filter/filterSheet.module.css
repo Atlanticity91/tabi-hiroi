@@ -27,7 +27,7 @@
 .prefectureSelect {
   width: 100%;
   height: 48px;
-  padding: 0 14px;
+  padding: 0 34px 0 14px;
   border-radius: 16px;
   border: 0;
   background: #F3EDEF;
@@ -39,6 +39,14 @@
 
 .prefectureCard ::-ms-expand {
   display: none;
+}
+
+.prefectureChevron {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
 }
 
 .applyBar {

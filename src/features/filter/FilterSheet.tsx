@@ -88,7 +88,7 @@ export function FilterSheet({
               </option>
             ))}
           </select>
-          <ChevronDown size={18} strokeWidth={2} aria-hidden="true" />
+          <ChevronDown size={18} strokeWidth={2} aria-hidden="true" className={styles.prefectureChevron} />
         </div>
 
         <div className={styles.applyBar}>

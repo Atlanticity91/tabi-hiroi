@@ -247,9 +247,20 @@ export async function syncCatalogue(): Promise<{
 }
 
 /**
- * Check if the catalogue is due for an auto-check (more than 24 h since last check).
+ * Check if the items table is empty (first launch, no catalogue yet).
+ */
+export async function isCatalogueEmpty(): Promise<boolean> {
+  const count = await db.items.count();
+  return count === 0;
+}
+
+/**
+ * Check if the catalogue is due for an auto-check (more than 24 h since last check
+ * OR no items in the DB yet — first launch).
  */
 export async function isCatalogueUpdateDue(): Promise<boolean> {
+  // First launch: no items in DB yet
+  if (await isCatalogueEmpty()) return true;
   const checked = await getMeta(CATALOGUE_CHECKED_KEY);
   if (!checked) return true;
   const lastChecked = new Date(checked).getTime();
