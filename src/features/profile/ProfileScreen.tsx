@@ -52,7 +52,10 @@ export function ProfileScreen() {
   useEffect(() => {
     const loadMeta = async () => {
       const langVal = await getMeta('lang');
-      if (langVal) setLang(langVal);
+      if (langVal) {
+        setLang(langVal);
+        i18n.changeLanguage(langVal);
+      }
       const catVersion = await getCatalogueVersion();
       if (catVersion) setCatalogueVersion(catVersion);
       const catChecked = await getCatalogueCheckedAt();
@@ -99,7 +102,7 @@ export function ProfileScreen() {
     };
     window.addEventListener('online', handleOnline);
     return () => window.removeEventListener('online', handleOnline);
-  }, []);
+  }, [i18n]);
 
   const handleLangChange = async (newLang: string) => {
     await setMeta('lang', newLang);
