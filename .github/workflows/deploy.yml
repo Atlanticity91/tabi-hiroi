@@ -17,6 +17,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          lfs: true
       - name: Set up Node.js 
         uses: actions/setup-node@v4
         with:
@@ -30,6 +32,12 @@ jobs:
       - run: npm run build
         env:
           VITE_BASE: /${{ github.event.repository.name }}/
+          # Optional: host japan.pmtiles externally (R2/S3/CDN). GitHub Pages cannot
+          # serve Git LFS pointers and the full Japan extract is too large for Pages.
+          VITE_MAP_PMTILES_URL: ${{ vars.VITE_MAP_PMTILES_URL || '' }}
+      - name: Remove bundled PMTiles when using external URL
+        if: ${{ vars.VITE_MAP_PMTILES_URL != '' }}
+        run: rm -f dist/map/*.pmtiles
       - name: Deploy build output to main branch
         uses: peaceiris/actions-gh-pages@v4
         with:

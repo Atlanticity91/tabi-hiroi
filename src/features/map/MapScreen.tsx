@@ -95,6 +95,7 @@ export function MapScreen() {
   const [preview, setPreview] = useState<MapPointFeature | null>(null);
   const [mapFilter, setMapFilter] = useState<'all' | 'manhole' | 'stamp'>('all');
   const [markersVersion, setMarkersVersion] = useState(0);
+  const [tilesUnavailable, setTilesUnavailable] = useState(false);
 
   const pinMarkersRef = useRef<Map<string, PinMarker>>(new Map());
   const selectedPinIdRef = useRef<string | null>(null);
@@ -149,6 +150,7 @@ export function MapScreen() {
     mapInstance.on('error', (e) => {
       // Helps diagnose mobile/PWA basemap issues (range requests, PMTiles URL, etc.)
       console.error('[map] error', e?.error ?? e);
+      setTilesUnavailable(true);
     });
 
     mapInstance.on('load', () => {
@@ -389,6 +391,12 @@ export function MapScreen() {
               印&nbsp;{t('collection.stamps')}
             </button>
           </div>
+
+          {tilesUnavailable && (
+            <div className={styles.mapNote} role="status" aria-live="polite">
+              {t('map.tiles_unavailable')}
+            </div>
+          )}
 
           {/* Locate-me button */}
           <button
