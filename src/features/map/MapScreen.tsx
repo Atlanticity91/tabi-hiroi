@@ -217,7 +217,7 @@ export function MapScreen() {
       mapInstance.remove();
       setMap(null);
     };
-  }, [handleMapFilter, mapFilter]);
+  }, [handleMapFilter]); // eslint-disable-line react-hooks/exhaustive-deps -- addLayers is stable; handleMapFilter handles mapFilter changes
 
   // Handle locate-me button
   const handleLocate = useCallback(() => {
