@@ -51,10 +51,18 @@ function registerSource(source: FileSource | FetchSource): void {
   sourceRegistered = true;
 }
 
-async function isValidPmtiles(file: File): Promise<boolean> {
-  if (file.size < 7) return false;
-  const header = new Uint8Array(await file.slice(0, 7).arrayBuffer());
-  return new TextDecoder().decode(header) === 'PMTiles';
+async function isValidPmtiles(file: File, expectedSize?: number): Promise<boolean> {
+  // A full PMTiles v3 header is 127 bytes; a cached byte-range response can
+  // otherwise pass a magic-only check while being too short to read tiles.
+  if (file.size < 127) return false;
+  if (expectedSize && file.size !== expectedSize) return false;
+  const header = new Uint8Array(await file.slice(0, 127).arrayBuffer());
+  if (new TextDecoder().decode(header.slice(0, 7)) !== 'PMTiles') return false;
+  if (header[7] > 3) return false;
+  const view = new DataView(header.buffer);
+  const rootOffset = Number(view.getBigUint64(8, true));
+  const rootLength = Number(view.getBigUint64(16, true));
+  return rootOffset >= 127 && rootLength > 0 && rootOffset + rootLength <= file.size;
 }
 
 async function loadOrDownloadPmtiles(): Promise<void> {
@@ -82,8 +90,10 @@ async function loadOrDownloadPmtiles(): Promise<void> {
         // Ask the browser to keep the downloaded archive across storage pressure.
         void storage.persist?.().catch(() => undefined);
 
-        const response = await fetch(url);
-        if (!response.ok || !response.body) {
+        // Bypass HTTP cache so a cached byte-range response cannot be stored as
+        // the full archive.
+        const response = await fetch(url, { cache: 'no-store' });
+        if (response.status !== 200 || !response.body) {
           throw new Error(`PMTiles download failed: ${response.status}`);
         }
 
@@ -117,7 +127,7 @@ async function loadOrDownloadPmtiles(): Promise<void> {
         }
 
         const downloaded = await handle.getFile();
-        if (!(await isValidPmtiles(downloaded))) {
+        if (!(await isValidPmtiles(downloaded, total || undefined))) {
           await root.removeEntry(PMTILES_KEY).catch(() => undefined);
           throw new Error('Downloaded PMTiles archive has an invalid header');
         }
