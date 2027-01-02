@@ -48,17 +48,40 @@ interface PinMarker {
   colors?: string[];
 }
 
+function pinColors(kind: 'manhole' | 'stamp', collected: boolean): { bg: string; border: string } {
+  if (kind === 'manhole') {
+    return collected
+      ? { bg: '#C9306A', border: '#F4C8D8' }
+      : { bg: '#F2D7E2', border: '#C9306A' };
+  }
+  return collected
+    ? { bg: '#7B5EC7', border: '#DDD3F3' }
+    : { bg: '#E7DFF7', border: '#7B5EC7' };
+}
+
+function applyPinStyle(el: HTMLElement, kind: 'manhole' | 'stamp', collected: boolean, selected: boolean): void {
+  const { bg, border } = pinColors(kind, collected);
+  el.className = `pin pin-${kind}${collected ? ' pin-collected' : ' pin-uncollected'}${selected ? ' pin-selected' : ''}`;
+  el.style.position = 'absolute';
+  el.style.width = selected ? '38px' : '32px';
+  el.style.height = selected ? '38px' : '32px';
+  el.style.borderRadius = '50% 50% 50% 0';
+  el.style.transform = selected ? 'rotate(-45deg) scale(1.05)' : 'rotate(-45deg)';
+  el.style.transformOrigin = 'center';
+  el.style.cursor = 'pointer';
+  el.style.zIndex = selected ? '80' : '50';
+  el.style.background = bg;
+  el.style.border = `3px solid ${border}`;
+  el.style.boxSizing = 'border-box';
+  el.style.boxShadow = selected
+    ? `0 0 0 4px rgba(151, 125, 196, 0.35), 0 6px 14px rgba(0,0,0,0.35)`
+    : '0 2px 6px rgba(0,0,0,0.25)';
+  el.style.transition = 'width 120ms ease, height 120ms ease, box-shadow 120ms ease, transform 120ms ease';
+}
+
 function createPinElement(kind: 'manhole' | 'stamp', collected: boolean): HTMLElement {
   const el = document.createElement('div');
-  el.className = `pin pin-${kind === 'manhole' ? 'manhole' : 'stamp'}`;
-  el.style.position = 'absolute';
-  el.style.width = '32px';
-  el.style.height = '32px';
-  el.style.borderRadius = '50% 50% 50% 0';
-  el.style.transform = 'rotate(-45deg)';
-  el.style.cursor = 'pointer';
-  el.style.zIndex = '50';
-  el.style.background = collected ? '#977dc4' : '#7B5EC7';
+  applyPinStyle(el, kind, collected, false);
   return el;
 }
 
@@ -74,6 +97,20 @@ export function MapScreen() {
   const [markersVersion, setMarkersVersion] = useState(0);
 
   const pinMarkersRef = useRef<Map<string, PinMarker>>(new Map());
+  const selectedPinIdRef = useRef<string | null>(null);
+
+  const updateSelectedPin = useCallback((id: string | null) => {
+    const prevId = selectedPinIdRef.current;
+    if (prevId && prevId !== id) {
+      const prev = pinMarkersRef.current.get(prevId);
+      if (prev) applyPinStyle(prev.marker.getElement(), prev.kind, prev.collected, false);
+    }
+    selectedPinIdRef.current = id;
+    if (id) {
+      const next = pinMarkersRef.current.get(id);
+      if (next) applyPinStyle(next.marker.getElement(), next.kind, next.collected, true);
+    }
+  }, []);
 
   // Apply map filter to DOM markers
   const handleMapFilter = useCallback(
@@ -155,6 +192,7 @@ export function MapScreen() {
             e.stopPropagation();
             // Center map on clicked pin
             mapInstance.flyTo({ center: coords, zoom: 15, duration: 500 });
+            updateSelectedPin(properties.id);
             setPreview({
               id: properties.id,
               kind: properties.kind,
@@ -187,6 +225,7 @@ export function MapScreen() {
 
       // Map click - close preview if clicking empty map
       mapInstance.on('click', () => {
+        updateSelectedPin(null);
         setPreview(null);
       });
 
@@ -246,9 +285,10 @@ export function MapScreen() {
       } else {
         navigate(`/stamps/single/${id}`);
       }
+      updateSelectedPin(null);
       setPreview(null);
     },
-    [navigate],
+    [navigate, updateSelectedPin],
   );
 
   // Handle scan from preview card
@@ -261,9 +301,10 @@ export function MapScreen() {
       } else {
         navigate(`/scan/stamp/${id}`);
       }
+      updateSelectedPin(null);
       setPreview(null);
     },
-    [navigate],
+    [navigate, updateSelectedPin],
   );
 
   // Handle ?focus= parameter - fly to item and open preview card
@@ -287,6 +328,7 @@ export function MapScreen() {
 
     const coords = pin.marker.getLngLat();
     map.flyTo({ center: [coords.lng, coords.lat], zoom: 15, duration: 1000 });
+    updateSelectedPin(pin.id);
 
     setPreview({
       id: pin.id,
@@ -298,7 +340,7 @@ export function MapScreen() {
       total: pin.total,
       colors: pin.colors,
     });
-  }, [map, search, markersVersion, handleMapFilter, mapFilter]);
+  }, [map, search, markersVersion, handleMapFilter, mapFilter, updateSelectedPin]);
 
   return (
     <div className={styles.mapScreen}>
@@ -344,7 +386,10 @@ export function MapScreen() {
           {preview && (
             <MapPreviewCard
               feature={preview}
-              onClose={() => setPreview(null)}
+              onClose={() => {
+                updateSelectedPin(null);
+                setPreview(null);
+              }}
               onView={handleView}
               onScan={handleScan}
             />
