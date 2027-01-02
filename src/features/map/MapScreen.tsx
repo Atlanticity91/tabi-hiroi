@@ -146,7 +146,18 @@ export function MapScreen() {
 
     setMap(mapInstance);
 
+    mapInstance.on('error', (e) => {
+      // Helps diagnose mobile/PWA basemap issues (range requests, PMTiles URL, etc.)
+      console.error('[map] error', e?.error ?? e);
+    });
+
     mapInstance.on('load', () => {
+      // Mobile PWAs can report stale container measurements during first paint.
+      mapInstance.resize();
+      // Extra resize for mobile WebView/PWA layout settling.
+      setTimeout(() => mapInstance.resize(), 0);
+      setTimeout(() => mapInstance.resize(), 250);
+
       // Build and add GeoJSON source (the pins)
       buildItemsGeoJSON().then((geoJSON) => {
         mapInstance.addSource('items', {
@@ -254,7 +265,13 @@ export function MapScreen() {
       });
     });
 
+    const handleResize = () => mapInstance.resize();
+    window.addEventListener('resize', handleResize);
+    window.visualViewport?.addEventListener('resize', handleResize);
+
     return () => {
+      window.removeEventListener('resize', handleResize);
+      window.visualViewport?.removeEventListener('resize', handleResize);
       mapInstance.remove();
       setMap(null);
     };

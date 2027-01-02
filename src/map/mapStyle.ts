@@ -22,8 +22,13 @@ maplibregl.setWorkerUrl(maplibreWorker);
 // (never hardcode /tabi-hiroi/). (AGENTS.md 7.1, 10)
 const PMTILES_PATH = `${import.meta.env.BASE_URL}map/japan.pmtiles`;
 
-// Construct the pmtiles:// protocol URL (path-only, not full HTTP URL).
-const PM_TILES_URL = `pmtiles://${PMTILES_PATH}`;
+// Use an absolute URL after the pmtiles:// prefix. Mobile/PWA WebViews can fail
+// to resolve a bare path (pmtiles:///...) for range requests, leaving the basemap grey.
+const pmtilesUrl =
+  typeof window !== 'undefined'
+    ? new URL(PMTILES_PATH, window.location.href).href
+    : PMTILES_PATH;
+const PM_TILES_URL = `pmtiles://${pmtilesUrl}`;
 
 /**
  * Custom basemap flavor constants mirrored from --map-* design tokens
