@@ -1,113 +1,192 @@
-/* MapPreviewCard styles (AGENTS.md 7.3) */
+/* MapPreviewCard styles (AGENTS.md section 7.3). */
+/* Design follows agent/overlay/map-pin-card-design.md. */
 
 .mapPreview {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 12px;
+  position: fixed;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: calc(var(--safe-bottom) + var(--tab-h) + 0.75rem);
+  z-index: 1000;
+  box-sizing: border-box;
+  max-width: 30rem;
+  margin: 0 auto;
+  max-height: 70dvh;
+  overflow-y: auto;
+  padding: 0.5rem 1rem 1rem;
+  border: 3px solid #977dc4;
+  border-radius: 1.5rem;
+  background: var(--plate);
   color: var(--text);
+  box-shadow: 0 6px 24px rgb(0 0 0 / 0.25);
 }
 
-.mapPreview .icon-btn--ghost {
+.manhole {
+  --plate: #2f2640;
+  --text: #ffffff;
+  --sub: #cbb8ea;
+}
+
+.stamp {
+  --plate: #f4effa;
+  --text: #3d2f5c;
+  --sub: #6b5594;
+}
+
+.grip {
+  width: 2.5rem;
+  height: 0.3rem;
+  margin: 0.25rem auto 0;
+  border-radius: 999px;
+  background: #977dc4;
+}
+
+.close {
   position: absolute;
-  top: 8px;
-  right: 8px;
+  top: 0.5rem;
+  right: 0.5rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.head {
+  display: flex;
+  gap: 0.875rem;
+  align-items: center;
+  margin-top: 1.25rem;
 }
 
 .thumbWrap {
   position: relative;
-  width: 52px;
-  height: 52px;
   flex: none;
-  border-radius: 12px;
-  background: var(--art-bg);
-  overflow: hidden;
+  width: 5.5rem;
+  height: 5.5rem;
+  border-radius: 1rem;
+  background: rgb(151 125 196 / 0.3);
 }
 
-.thumb {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
+.thumb,
 .silhouette {
   width: 100%;
   height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 12px;
-  background: var(--art-bg);
-  color: #D9CFD4;
-  font-size: 24px;
+  display: block;
+  object-fit: cover;
+  border-radius: inherit;
 }
 
-.collectedBadge {
+.badge {
   position: absolute;
-  top: 4px;
-  right: 4px;
+  right: -0.4rem;
+  bottom: -0.4rem;
+  width: 2.25rem;
+  height: 2.25rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #977dc4;
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1;
 }
 
 .body {
-  flex: 1;
   min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+  flex: 1;
+  font-size: 0.875rem;
 }
 
 .name {
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--text);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.nameJa {
+  margin-top: 0.15rem;
+  color: var(--sub);
+  line-height: 1.35;
 }
 
 .location {
   display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: var(--fs-xs);
-  color: var(--muted);
+  align-items: flex-start;
+  gap: 0.35rem;
+  margin-top: 0.35rem;
+  color: var(--sub);
+  line-height: 1.35;
 }
 
-.collectedOn {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: var(--fs-xs);
-  color: var(--muted);
+.location svg {
+  flex: none;
+  margin-top: 0.1rem;
 }
 
-.status-pill {
-  display: inline-block;
-  padding: 4px 10px;
-  border-radius: var(--radius-pill);
-  font-size: var(--fs-xs);
-  font-weight: 600;
-}
-
-.status-pill.collected {
-  background: var(--pink-soft);
-  color: var(--pink);
-}
-
-.status-pill.not_collected {
-  background: var(--lavender-soft);
-  color: var(--lavender);
+.status,
+.progress {
+  margin-top: 0.2rem;
+  color: var(--sub);
 }
 
 .actions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
 }
 
-.actionGroup {
-  display: flex;
+.action {
+  min-height: 3.25rem;
+  display: inline-flex;
   align-items: center;
-  gap: 4px;
+  justify-content: center;
+  gap: 0.35rem;
+  box-sizing: border-box;
+  padding: 0.65rem 0.75rem;
+  border: 2px solid #977dc4;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.1;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+}
+
+.action:hover {
+  filter: brightness(1.04);
+}
+
+.primary {
+  background: #977dc4;
+  color: #fff;
+}
+
+.disabled {
+  opacity: 0.55;
+  cursor: default;
+  pointer-events: none;
+}
+
+.mapPreview :focus-visible {
+  outline: 3px solid #977dc4;
+  outline-offset: 3px;
+}
+
+@media (max-width: 360px) {
+  .actions {
+    grid-auto-flow: row;
+  }
 }

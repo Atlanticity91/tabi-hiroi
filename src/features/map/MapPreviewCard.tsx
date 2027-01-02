@@ -2,33 +2,21 @@
  * MapPreviewCard (AGENTS.md section 7.3).
  *
  * Bottom preview card shown when tapping a map point or cluster.
- * Displays name, prefecture/city, status badge ("Collected on <date>" or
- * "Not collected"), "View" link and "Scan" button.
- * Design follows AGENTS.md section 4.3 photo overlay spec.
+ * Design follows agent/overlay/map-pin-card.md and map-pin-card-design.md.
  */
 
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Camera, MapPin, X } from '@/components';
+import { Camera, MapPin, X, PhotoPlaceholder, useObjectUrl } from '@/components';
 import { db } from '@/db/db';
 import { prefectureByCode } from '@/data/prefectures';
-import type { Item } from '@/domain/types';
+import type { Capture, Item } from '@/domain/types';
 import styles from './mapPreviewCard.module.css';
 
-const THEMES: Record<'manhole' | 'stamp', { bg: string; text: string; sub: string; glyph: string }> = {
-  manhole: {
-    bg: '#2f2640',
-    text: '#ffffff',
-    sub: '#cbb8ea',
-    glyph: '蓋',
-  },
-  stamp: {
-    bg: '#f4effa',
-    text: '#3d2f5c',
-    sub: '#6b5594',
-    glyph: '印',
-  },
-};
+const THEMES = {
+  manhole: { glyph: '蓋' },
+  stamp: { glyph: '印' },
+} as const;
 
 interface MapPreviewCardProps {
   feature: {
@@ -46,77 +34,165 @@ interface MapPreviewCardProps {
   onScan: (id: string, kind: 'manhole' | 'stamp', color?: string) => void;
 }
 
+function formatDate(value: string, locale: string): string {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return '';
+  try {
+    return new Intl.DateTimeFormat(locale, {
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric',
+    }).format(date);
+  } catch {
+    return date.toLocaleDateString();
+  }
+}
+
 export function MapPreviewCard({
   feature,
   onClose,
   onView,
   onScan,
 }: MapPreviewCardProps) {
-  const { t } = useTranslation();
-
+  const { t, i18n } = useTranslation();
   const [item, setItem] = useState<Item | null>(null);
+  const [latestCapture, setLatestCapture] = useState<Capture | null>(null);
 
-  // Load item data for city name and full name (AGENTS.md 7.3)
   useEffect(() => {
+    let cancelled = false;
     const loadItem = async () => {
       const dbItem = await db.items.get(feature.id);
-      if (dbItem) setItem(dbItem as Item);
+      if (!cancelled) setItem((dbItem as Item) ?? null);
     };
-    loadItem();
+    void loadItem();
+    return () => {
+      cancelled = true;
+    };
   }, [feature.id]);
 
+  useEffect(() => {
+    let cancelled = false;
+    const loadCapture = async () => {
+      const captures = await db.captures.where('itemId').equals(feature.id).toArray();
+      if (cancelled) return;
+      if (captures.length === 0) {
+        setLatestCapture(null);
+        return;
+      }
+      captures.sort((a, b) => a.takenAt.localeCompare(b.takenAt));
+      setLatestCapture(captures[captures.length - 1] ?? null);
+    };
+    void loadCapture();
+    return () => {
+      cancelled = true;
+    };
+  }, [feature.id, feature.collected, feature.captured]);
+
+  const thumbUrl = useObjectUrl(latestCapture?.thumbBlob);
+
   const prefecture = prefectureByCode(feature.prefectureCode);
+  const prefectureName = prefecture?.names.en ?? prefecture?.names.ja ?? feature.prefectureCode;
   const cityName = item?.city.en ?? item?.city.ja ?? '';
-  const name = item?.names.en ?? item?.names.ja ?? feature.name;
+  const place = [prefectureName, cityName].filter(Boolean).join(' · ');
+
+  const title = item?.names.en ?? item?.names.ja ?? feature.name;
+  const japaneseName = item?.names.ja && item.names.ja !== title ? item.names.ja : null;
+
+  const collectedDate = latestCapture?.takenAt ? formatDate(latestCapture.takenAt, i18n.language) : '';
+  const statusText = feature.collected
+    ? collectedDate
+      ? t('common.collectedOn', { date: collectedDate })
+      : t('common.collected')
+    : t('common.not_collected');
+
+  const coords = item?.location;
+  const directionsHref = coords
+    ? `https://www.google.com/maps/dir/?api=1&destination=${coords.lat},${coords.lng}`
+    : null;
 
   const theme = THEMES[feature.kind];
-
-  const handleView = () => {
-    onView(feature.id, feature.kind);
-  };
-
-  const handleScan = () => {
-    onScan(feature.id, feature.kind, feature.colors?.[0]);
-  };
+  const scanLabel = feature.collected ? t('common.retake') : t('common.scan');
+  const showProgress = feature.total > 1;
 
   return (
-    <div className={`${styles.mapPreview} ${styles[feature.kind]}`} onClick={(e) => e.stopPropagation()}>
-      <button className="icon-btn icon-btn--ghost" onClick={onClose} aria-label={t('common.close')}>
+    <div
+      className={`${styles.mapPreview} ${styles[feature.kind]}`}
+      onClick={(e) => e.stopPropagation()}
+      role="dialog"
+      aria-label={title}
+    >
+      <div className={styles.grip} aria-hidden="true" />
+      <button
+        type="button"
+        className={styles.close}
+        onClick={onClose}
+        aria-label={t('common.close')}
+      >
         <X size={20} strokeWidth={2} aria-hidden="true" />
       </button>
 
-      <div className={styles.mapPreview}>
-        <div className={styles.pinBadge}>{theme.glyph}</div>
+      <div className={styles.head}>
+        <div className={styles.thumbWrap}>
+          {thumbUrl ? (
+            <img src={thumbUrl} alt="" className={styles.thumb} />
+          ) : (
+            <PhotoPlaceholder className={styles.silhouette} />
+          )}
+          <span className={styles.badge} aria-hidden="true">
+            {theme.glyph}
+          </span>
+        </div>
 
         <div className={styles.body}>
-          <div className={styles.name}>{name}</div>
-          {item?.names.ja && item.names.ja !== feature.name && (
-            <div className={styles.nameJa}>{item.names.ja}</div>
+          <div className={styles.name}>{title}</div>
+          {japaneseName && (
+            <div className={styles.nameJa} lang="ja">
+              {japaneseName}
+            </div>
           )}
           <div className={styles.location}>
-            <MapPin size={12} strokeWidth={2} aria-hidden="true" />
-            <span>
-              {prefecture ? prefecture.names.en : ''} · {cityName}
-            </span>
+            <MapPin size={14} strokeWidth={2} aria-hidden="true" />
+            <span>{place}</span>
           </div>
-          <div className={styles.status}>
-            {feature.collected ? t('common.collectedOn', { date: '' }) : t('common.not_collected')}
-          </div>
+          <div className={styles.status}>{statusText}</div>
+          {showProgress && (
+            <div className={styles.progress}>
+              {feature.captured} / {feature.total}
+            </div>
+          )}
         </div>
+      </div>
 
-        <div className={styles.actions}>
-          <div className={styles.actionGroup}>
-            <button className="btn-text" onClick={handleView} aria-label={t('common.view')}>
-              {t('common.view')}
-            </button>
-          </div>
-          <div className={styles.actionGroup}>
-            <button className="btn-secondary" onClick={handleScan} aria-label={t('common.scan')}>
-              <Camera size={16} strokeWidth={2} aria-hidden="true" />
-              {t('common.scan')}
-            </button>
-          </div>
-        </div>
+      <div className={styles.actions}>
+        {directionsHref ? (
+          <a
+            href={directionsHref}
+            target="_blank"
+            rel="noreferrer noopener"
+            className={styles.action}
+          >
+            {t('common.directions')}
+          </a>
+        ) : (
+          <span className={`${styles.action} ${styles.disabled}`} aria-disabled="true">
+            {t('common.directions')}
+          </span>
+        )}
+        <button
+          type="button"
+          className={styles.action}
+          onClick={() => onView(feature.id, feature.kind)}
+        >
+          {t('common.view')}
+        </button>
+        <button
+          type="button"
+          className={`${styles.action} ${styles.primary}`}
+          onClick={() => onScan(feature.id, feature.kind, feature.colors?.[0])}
+        >
+          <Camera size={16} strokeWidth={2} aria-hidden="true" />
+          {scanLabel}
+        </button>
       </div>
     </div>
   );
