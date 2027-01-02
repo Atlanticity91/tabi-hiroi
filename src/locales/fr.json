@@ -32,6 +32,8 @@
     "locate_me": "Localiser",
     "view": "Voir",
     "directions": "Itinéraire",
+    "collected": "Collecté",
+    "collectedOn": "Collecté le {{date}}",
     "not_collected": "Non collecté",
     "inProgress": "En cours"
   },
