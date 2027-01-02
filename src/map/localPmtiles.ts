@@ -51,11 +51,12 @@ function registerSource(source: FileSource | FetchSource): void {
   sourceRegistered = true;
 }
 
-async function isValidPmtiles(file: File, expectedSize?: number): Promise<boolean> {
+async function isValidPmtiles(file: File): Promise<boolean> {
   // A full PMTiles v3 header is 127 bytes; a cached byte-range response can
   // otherwise pass a magic-only check while being too short to read tiles.
+  // Do not compare with content-length: Pages may gzip the response, so the
+  // header length is the compressed size while OPFS stores decompressed bytes.
   if (file.size < 127) return false;
-  if (expectedSize && file.size !== expectedSize) return false;
   const header = new Uint8Array(await file.slice(0, 127).arrayBuffer());
   if (new TextDecoder().decode(header.slice(0, 7)) !== 'PMTiles') return false;
   if (header[7] > 3) return false;
@@ -127,7 +128,7 @@ async function loadOrDownloadPmtiles(): Promise<void> {
         }
 
         const downloaded = await handle.getFile();
-        if (!(await isValidPmtiles(downloaded, total || undefined))) {
+        if (!(await isValidPmtiles(downloaded))) {
           await root.removeEntry(PMTILES_KEY).catch(() => undefined);
           throw new Error('Downloaded PMTiles archive has an invalid header');
         }
