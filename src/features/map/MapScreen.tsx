@@ -71,6 +71,7 @@ export function MapScreen() {
   const [map, setMap] = useState<maplibregl.Map | null>(null);
   const [preview, setPreview] = useState<MapPointFeature | null>(null);
   const [mapFilter, setMapFilter] = useState<'all' | 'manhole' | 'stamp'>('all');
+  const [markersVersion, setMarkersVersion] = useState(0);
 
   const pinMarkersRef = useRef<Map<string, PinMarker>>(new Map());
 
@@ -181,6 +182,7 @@ export function MapScreen() {
 
         // Apply current filter state after layers are created
         handleMapFilter(mapFilter);
+        setMarkersVersion((v) => v + 1);
       });
 
       // Map click - close preview if clicking empty map
@@ -266,17 +268,22 @@ export function MapScreen() {
 
   // Handle ?focus= parameter - fly to item and open preview card
   useEffect(() => {
-    if (!map || !pinMarkersRef.current.size) return;
+    if (!map) return;
 
     const params = new URLSearchParams(search);
     const focus = params.get('focus');
     if (!focus) return;
 
     const [type, id] = focus.split(':');
-    if (type !== 'manhole' && type !== 'stamp') return;
+    if ((type !== 'manhole' && type !== 'stamp') || !id) return;
 
     const pin = pinMarkersRef.current.get(id);
     if (!pin) return;
+
+    // Ensure the focused pin is visible even if a filter is active.
+    if (mapFilter !== 'all' && mapFilter !== pin.kind) {
+      handleMapFilter('all');
+    }
 
     const coords = pin.marker.getLngLat();
     map.flyTo({ center: [coords.lng, coords.lat], zoom: 15, duration: 1000 });
@@ -291,7 +298,7 @@ export function MapScreen() {
       total: pin.total,
       colors: pin.colors,
     });
-  }, [map, pinMarkersRef, handleMapFilter, mapFilter, search]);
+  }, [map, search, markersVersion, handleMapFilter, mapFilter]);
 
   return (
     <div className={styles.mapScreen}>
