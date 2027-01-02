@@ -81,6 +81,18 @@
   border-radius: inherit;
 }
 
+.silhouette {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: #977dc4;
+}
+
+.art {
+  width: 78%;
+  height: 78%;
+}
+
 .badge {
   position: absolute;
   right: -0.4rem;

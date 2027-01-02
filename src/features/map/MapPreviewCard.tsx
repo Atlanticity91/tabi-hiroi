@@ -7,7 +7,7 @@
 
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Camera, MapPin, X, PhotoPlaceholder, useObjectUrl } from '@/components';
+import { Camera, MapPin, ManholeArt, StampArt, X, useObjectUrl } from '@/components';
 import { db } from '@/db/db';
 import { prefectureByCode } from '@/data/prefectures';
 import type { Capture, Item } from '@/domain/types';
@@ -135,8 +135,14 @@ export function MapPreviewCard({
         <div className={styles.thumbWrap}>
           {thumbUrl ? (
             <img src={thumbUrl} alt="" className={styles.thumb} />
+          ) : feature.kind === 'manhole' ? (
+            <div className={styles.silhouette} aria-hidden="true">
+              <ManholeArt size={88} className={styles.art} />
+            </div>
           ) : (
-            <PhotoPlaceholder className={styles.silhouette} />
+            <div className={styles.silhouette} aria-hidden="true">
+              <StampArt kind="single" size={88} className={styles.art} />
+            </div>
           )}
           <span className={styles.badge} aria-hidden="true">
             {theme.glyph}
