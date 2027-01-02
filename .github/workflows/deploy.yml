@@ -30,11 +30,11 @@ jobs:
       - run: npm run build
         env:
           VITE_BASE: /${{ github.event.repository.name }}/
-          # PMTiles is downloaded on-device into OPFS from the Git LFS media URL
-          # (GitHub Pages serves only the LFS pointer text, not the archive).
-          VITE_MAP_PMTILES_URL: ${{ vars.VITE_MAP_PMTILES_URL || format('https://media.githubusercontent.com/media/{0}/{1}/main/map/japan.pmtiles', github.repository_owner, github.event.repository.name) }}
-      - name: Remove bundled PMTiles from deploy
-        run: rm -f dist/map/*.pmtiles
+          # Optional override; by default the compact same-origin archive
+          # (map/japan-lite.pmtiles) is downloaded into OPFS on map open.
+          VITE_MAP_PMTILES_URL: ${{ vars.VITE_MAP_PMTILES_URL || '' }}
+      - name: Remove full LFS archive from deploy
+        run: rm -f dist/map/japan.pmtiles
       - name: Deploy build output to main branch
         uses: peaceiris/actions-gh-pages@v4
         with:

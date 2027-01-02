@@ -1,18 +1,20 @@
 /**
- * Downloads the PMTiles basemap into Origin Private File System (OPFS) storage
- * once, then serves map tiles from that local File via pmtiles' FileSource.
+ * Downloads the compact PMTiles basemap into Origin Private File System (OPFS)
+ * on first map open, then serves all tiles from that local File via pmtiles'
+ * FileSource + Protocol.add. This makes the basemap available offline.
  *
- * Reference: PMTiles OPFS pattern (FileSource + Protocol.add).
+ * Reference: PMTiles OPFS pattern
+ * (navigator.storage.getDirectory / persist / res.body.pipeTo(createWritable()) /
+ *  protocol.add(new PMTiles(new FileSource(file)))).
  */
 
-import { FileSource, PMTiles, Protocol } from 'pmtiles';
+import { FetchSource, FileSource, PMTiles, Protocol } from 'pmtiles';
 
-export const PMTILES_FILENAME = 'japan.pmtiles';
+/** Key used by the MapLibre style (`pmtiles://japan.pmtiles`) and FileSource. */
+export const PMTILES_KEY = 'japan.pmtiles';
 
-// LFS media URL serves the actual PMTiles binary with Range + CORS headers.
-// GitHub Pages serves the LFS pointer text instead, so never fetch from Pages.
-const DEFAULT_PMTILES_URL =
-  'https://media.githubusercontent.com/media/Atlanticity91/tabi-hiroi/main/map/japan.pmtiles';
+/** Compact same-origin archive (z0–z9, ~35 MB) shipped in public/map/. */
+export const PMTILES_ASSET = 'map/japan-lite.pmtiles';
 
 /** Singleton PMTiles protocol shared by the MapLibre style and local file source. */
 export const pmtilesProtocol = new Protocol();
@@ -26,7 +28,8 @@ export interface PmtilesDownloadProgress {
 type ProgressListener = (progress: PmtilesDownloadProgress) => void;
 
 const progressListeners = new Set<ProgressListener>();
-let inFlight: Promise<File> | null = null;
+let inFlight: Promise<void> | null = null;
+let sourceRegistered = false;
 
 export function subscribePmtilesProgress(listener: ProgressListener): () => void {
   progressListeners.add(listener);
@@ -37,20 +40,15 @@ function emitProgress(progress: PmtilesDownloadProgress): void {
   progressListeners.forEach((listener) => listener(progress));
 }
 
-function mediaUrlFromGithubPages(): string | null {
-  if (typeof window === 'undefined') return null;
-  const hostMatch = /^([^.]+)\.github\.io$/i.exec(window.location.hostname);
-  if (!hostMatch) return null;
-  const owner = hostMatch[1];
-  const base = import.meta.env.BASE_URL.replace(/^\/+|\/+$/g, '');
-  const repo = base.split('/')[0];
-  if (!repo) return null;
-  return `https://media.githubusercontent.com/media/${owner}/${repo}/main/map/${PMTILES_FILENAME}`;
-}
-
 export function getPmtilesDownloadUrl(): string {
   const configured = (import.meta.env.VITE_MAP_PMTILES_URL as string | undefined)?.trim();
-  return configured || mediaUrlFromGithubPages() || DEFAULT_PMTILES_URL;
+  const path = configured || `${import.meta.env.BASE_URL}${PMTILES_ASSET}`;
+  return new URL(path, window.location.href).href;
+}
+
+function registerSource(source: FileSource | FetchSource): void {
+  pmtilesProtocol.add(new PMTiles(source));
+  sourceRegistered = true;
 }
 
 async function isValidPmtiles(file: File): Promise<boolean> {
@@ -59,81 +57,90 @@ async function isValidPmtiles(file: File): Promise<boolean> {
   return new TextDecoder().decode(header) === 'PMTiles';
 }
 
-async function loadOrDownloadPmtiles(): Promise<File> {
-  const storage = navigator.storage;
-  if (!storage?.getDirectory) {
-    throw new Error('OPFS is not supported in this browser');
-  }
-
-  const root = await storage.getDirectory();
-
-  try {
-    const handle = await root.getFileHandle(PMTILES_FILENAME);
-    const file = await handle.getFile();
-    if (file.size > 0 && (await isValidPmtiles(file))) {
-      pmtilesProtocol.add(new PMTiles(new FileSource(file)));
-      emitProgress({ loaded: file.size, total: file.size, done: true });
-      return file;
-    }
-    await root.removeEntry(PMTILES_FILENAME).catch(() => undefined);
-  } catch {
-    // No valid cached file yet.
-  }
-
-  // Ask the browser to keep the downloaded archive across storage pressure.
-  void storage.persist?.().catch(() => undefined);
-
+async function loadOrDownloadPmtiles(): Promise<void> {
   const url = getPmtilesDownloadUrl();
-  const response = await fetch(url);
-  if (!response.ok || !response.body) {
-    throw new Error(`PMTiles download failed: ${response.status}`);
-  }
+  const storage = navigator.storage;
 
-  const total = Number(response.headers.get('content-length')) || 0;
-  const handle = await root.getFileHandle(PMTILES_FILENAME, { create: true });
-  const writable = await handle.createWritable();
-  const reader = response.body.getReader();
+  if (storage?.getDirectory) {
+    try {
+      const root = await storage.getDirectory();
+      let file: File | undefined;
 
-  let loaded = 0;
-  let lastEmit = 0;
-  let lastPercent = -1;
-
-  try {
-    while (true) {
-      const { done, value } = await reader.read();
-      if (done) break;
-
-      await writable.write(value);
-      loaded += value.byteLength;
-
-      const percent = total > 0 ? Math.floor((loaded / total) * 100) : -1;
-      const now = Date.now();
-      if (now - lastEmit >= 250 || percent >= lastPercent + 5) {
-        emitProgress({ loaded, total, done: false });
-        lastEmit = now;
-        lastPercent = percent;
+      try {
+        const handle = await root.getFileHandle(PMTILES_KEY);
+        const cached = await handle.getFile();
+        if (cached.size > 0 && (await isValidPmtiles(cached))) {
+          file = cached;
+        } else {
+          await root.removeEntry(PMTILES_KEY).catch(() => undefined);
+        }
+      } catch {
+        // No cached file yet.
       }
+
+      if (!file) {
+        // Ask the browser to keep the downloaded archive across storage pressure.
+        void storage.persist?.().catch(() => undefined);
+
+        const response = await fetch(url);
+        if (!response.ok || !response.body) {
+          throw new Error(`PMTiles download failed: ${response.status}`);
+        }
+
+        const total = Number(response.headers.get('content-length')) || 0;
+        const handle = await root.getFileHandle(PMTILES_KEY, { create: true });
+        const writable = await handle.createWritable();
+
+        let loaded = 0;
+        let lastEmit = 0;
+        let lastPercent = -1;
+        const progress = new TransformStream<Uint8Array, Uint8Array>({
+          transform(chunk, controller) {
+            loaded += chunk.byteLength;
+            const percent = total > 0 ? Math.floor((loaded / total) * 100) : -1;
+            const now = Date.now();
+            if (now - lastEmit >= 250 || percent >= lastPercent + 5) {
+              emitProgress({ loaded, total, done: false });
+              lastEmit = now;
+              lastPercent = percent;
+            }
+            controller.enqueue(chunk);
+          },
+        });
+
+        try {
+          await response.body.pipeThrough(progress).pipeTo(writable);
+        } catch (error) {
+          await writable.abort().catch(() => undefined);
+          await root.removeEntry(PMTILES_KEY).catch(() => undefined);
+          throw error;
+        }
+
+        const downloaded = await handle.getFile();
+        if (!(await isValidPmtiles(downloaded))) {
+          await root.removeEntry(PMTILES_KEY).catch(() => undefined);
+          throw new Error('Downloaded PMTiles archive has an invalid header');
+        }
+        file = downloaded;
+      }
+
+      registerSource(new FileSource(file));
+      emitProgress({ loaded: file.size, total: file.size, done: true });
+      return;
+    } catch (error) {
+      // OPFS unavailable or download failed: stream from same-origin URL online.
+      console.warn('[map] local PMTiles unavailable, using HTTP source', error);
     }
-    await writable.close();
-  } catch (error) {
-    await reader.cancel().catch(() => undefined);
-    await writable.abort().catch(() => undefined);
-    await root.removeEntry(PMTILES_FILENAME).catch(() => undefined);
-    throw error;
   }
 
-  const file = await handle.getFile();
-  if (!(await isValidPmtiles(file))) {
-    await root.removeEntry(PMTILES_FILENAME).catch(() => undefined);
-    throw new Error('Downloaded PMTiles archive has an invalid header');
+  if (!sourceRegistered) {
+    registerSource(new FetchSource(url));
   }
-
-  pmtilesProtocol.add(new PMTiles(new FileSource(file)));
-  emitProgress({ loaded: file.size, total: file.size, done: true });
-  return file;
+  emitProgress({ loaded: 0, total: 0, done: true });
 }
 
-export function ensureLocalPmtiles(): Promise<File> {
+/** Ensures the pmtiles protocol has a source registered before MapLibre loads. */
+export function ensureMapPmtiles(): Promise<void> {
   if (!inFlight) {
     inFlight = loadOrDownloadPmtiles().finally(() => {
       inFlight = null;

@@ -17,10 +17,9 @@ import { useTranslation } from 'react-i18next';
 import { useNavigate, useLocation } from 'react-router-dom';
 import * as maplibregl from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
-import { createMapStyle, mapStyle } from '@/map/mapStyle';
+import { mapStyle } from '@/map/mapStyle';
 import {
-  ensureLocalPmtiles,
-  getPmtilesDownloadUrl,
+  ensureMapPmtiles,
   subscribePmtilesProgress,
   type PmtilesDownloadProgress,
 } from '@/map/localPmtiles';
@@ -154,20 +153,13 @@ export function MapScreen() {
     const resizeTimers: number[] = [];
 
     const init = async () => {
-      let style = mapStyle;
-      try {
-        await ensureLocalPmtiles();
-      } catch (error) {
-        // OPFS unavailable or download failed: fall back to remote PMTiles.
-        console.warn('[map] local PMTiles unavailable, using remote URL', error);
-        style = createMapStyle(`pmtiles://${getPmtilesDownloadUrl()}`);
-      }
+      await ensureMapPmtiles();
 
       if (cancelled || !mapRef.current) return;
 
       const instance = new maplibregl.Map({
         container: mapRef.current,
-        style,
+        style: mapStyle,
         center: TOKYO_CENTER,
         zoom: INITIAL_ZOOM,
         hash: false,

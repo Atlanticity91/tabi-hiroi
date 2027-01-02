@@ -10,7 +10,7 @@
 import * as maplibregl from 'maplibre-gl';
 import maplibreWorker from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 import { layers, namedFlavor } from '@protomaps/basemaps';
-import { PMTILES_FILENAME, pmtilesProtocol } from './localPmtiles';
+import { PMTILES_KEY, pmtilesProtocol } from './localPmtiles';
 
 // Register the shared PMTiles protocol once at module scope (AGENTS.md 7.1).
 maplibregl.addProtocol('pmtiles', pmtilesProtocol.tile);
@@ -46,10 +46,14 @@ export function createMapStyle(pmtilesUrl: string): maplibregl.StyleSpecificatio
     glyphs:
       import.meta.env.VITE_MAP_GLYPHS_URL ??
       'https://protomaps.github.io/basemaps-assets/fonts/{fontstack}/{range}.pbf',
+    sprite:
+      import.meta.env.VITE_MAP_SPRITES_URL ??
+      'https://protomaps.github.io/basemaps-assets/sprites/v4/light',
     sources: {
       basemap: {
         type: 'vector',
         url: pmtilesUrl,
+        maxzoom: 9,
         attribution: '© OpenStreetMap contributors © Protomaps',
       },
     },
@@ -57,6 +61,6 @@ export function createMapStyle(pmtilesUrl: string): maplibregl.StyleSpecificatio
   };
 }
 
-export const mapStyle = createMapStyle(`pmtiles://${PMTILES_FILENAME}`);
+export const mapStyle = createMapStyle(`pmtiles://${PMTILES_KEY}`);
 
 export default mapStyle;

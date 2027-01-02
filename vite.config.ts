@@ -56,6 +56,18 @@ export default defineConfig({
       workbox: {
         globPatterns: ['**/*.{js,css,html,woff2,png,svg,ico}'],
         globIgnores: ['**/map/**'],
+        runtimeCaching: [
+          {
+            // Glyphs and sprites are needed to render labels/shields offline.
+            urlPattern: /^https:\/\/protomaps\.github\.io\/basemaps-assets\//,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'map-assets',
+              expiration: { maxEntries: 100, maxAgeSeconds: 60 * 60 * 24 * 30 },
+              cacheableResponse: { statuses: [0, 200] },
+            },
+          },
+        ],
         navigateFallback: `${base}index.html`,
         navigateFallbackDenylist: [/\/map\//, /\.pmtiles$/],
       },
