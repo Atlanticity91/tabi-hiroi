@@ -17,7 +17,13 @@ import { useTranslation } from 'react-i18next';
 import { useNavigate, useLocation } from 'react-router-dom';
 import * as maplibregl from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
-import { mapStyle } from '@/map/mapStyle';
+import { createMapStyle, mapStyle } from '@/map/mapStyle';
+import {
+  ensureLocalPmtiles,
+  getPmtilesDownloadUrl,
+  subscribePmtilesProgress,
+  type PmtilesDownloadProgress,
+} from '@/map/localPmtiles';
 import { buildItemsGeoJSON } from '@/map/itemsGeoJson';
 import { MapPreviewCard } from './MapPreviewCard';
 import styles from './mapScreen.module.css';
@@ -96,9 +102,11 @@ export function MapScreen() {
   const [mapFilter, setMapFilter] = useState<'all' | 'manhole' | 'stamp'>('all');
   const [markersVersion, setMarkersVersion] = useState(0);
   const [tilesUnavailable, setTilesUnavailable] = useState(false);
+  const [downloadProgress, setDownloadProgress] = useState<PmtilesDownloadProgress | null>(null);
 
   const pinMarkersRef = useRef<Map<string, PinMarker>>(new Map());
   const selectedPinIdRef = useRef<string | null>(null);
+  const mapFilterRef = useRef<'all' | 'manhole' | 'stamp'>('all');
 
   const updateSelectedPin = useCallback((id: string | null) => {
     const prevId = selectedPinIdRef.current;
@@ -116,6 +124,7 @@ export function MapScreen() {
   // Apply map filter to DOM markers
   const handleMapFilter = useCallback(
     (kind: 'all' | 'manhole' | 'stamp') => {
+      mapFilterRef.current = kind;
       setMapFilter(kind);
       pinMarkersRef.current.forEach((markerItem) => {
         if (kind === 'all') {
@@ -130,83 +139,120 @@ export function MapScreen() {
     [],
   );
 
-  // Create MapLibre map instance once container is mounted
+  // Download (or reuse) the PMTiles archive in OPFS, then create MapLibre
+  // once the local file source is registered.
   useEffect(() => {
-    if (!mapRef.current) return;
-
-    const mapInstance = new maplibregl.Map({
-      container: mapRef.current,
-      style: mapStyle,
-      center: TOKYO_CENTER,
-      zoom: INITIAL_ZOOM,
-      hash: false,
-      interactive: true,
-      pitch: 0,
-      touchZoomRotate: false,
+    const unsubscribeProgress = subscribePmtilesProgress((progress) => {
+      setDownloadProgress(progress.done ? null : progress);
     });
 
-    setMap(mapInstance);
+    if (!mapRef.current) return unsubscribeProgress;
 
-    mapInstance.on('error', (e) => {
-      // Helps diagnose mobile/PWA basemap issues (range requests, PMTiles URL, etc.)
-      console.error('[map] error', e?.error ?? e);
-      setTilesUnavailable(true);
-    });
+    let cancelled = false;
+    let mapInstance: maplibregl.Map | null = null;
+    let handleResize: (() => void) | null = null;
+    const resizeTimers: number[] = [];
 
-    mapInstance.on('load', () => {
-      // Mobile PWAs can report stale container measurements during first paint.
-      mapInstance.resize();
-      // Extra resize for mobile WebView/PWA layout settling.
-      setTimeout(() => mapInstance.resize(), 0);
-      setTimeout(() => mapInstance.resize(), 250);
+    const init = async () => {
+      let style = mapStyle;
+      try {
+        await ensureLocalPmtiles();
+      } catch (error) {
+        // OPFS unavailable or download failed: fall back to remote PMTiles.
+        console.warn('[map] local PMTiles unavailable, using remote URL', error);
+        style = createMapStyle(`pmtiles://${getPmtilesDownloadUrl()}`);
+      }
 
-      // Build and add GeoJSON source (the pins)
-      buildItemsGeoJSON().then((geoJSON) => {
-        mapInstance.addSource('items', {
-          type: 'geojson',
-          data: geoJSON,
-          cluster: true,
-          clusterMaxZoom: 14,
-          clusterRadius: 50,
-        } as maplibregl.GeoJSONSourceSpecification);
+      if (cancelled || !mapRef.current) return;
 
-        // Fit bounds to all items (AGENTS.md 7.3)
-        const bounds = new maplibregl.LngLatBounds();
-        geoJSON.features.forEach((f) => {
-          bounds.extend(f.geometry.coordinates as [number, number]);
-        });
-        if (!bounds.isEmpty()) {
-          mapInstance.fitBounds(bounds, { padding: 40, duration: 0 });
-        }
+      const instance = new maplibregl.Map({
+        container: mapRef.current,
+        style,
+        center: TOKYO_CENTER,
+        zoom: INITIAL_ZOOM,
+        hash: false,
+        interactive: true,
+        pitch: 0,
+        touchZoomRotate: false,
+      });
+      mapInstance = instance;
 
-        // Render custom DOM marker pins
-        geoJSON.features.forEach((feature) => {
-          const properties = feature.properties as {
-            id: string;
-            kind: 'manhole' | 'stamp';
-            name: string;
-            prefectureCode: string;
-            collected: boolean;
-            colors?: string[];
-          };
-          const coords = feature.geometry.coordinates as [number, number];
-          const isCollected = feature.properties.collected as boolean;
-          const kind = feature.properties.kind as 'manhole' | 'stamp';
+      setMap(instance);
 
-          const el = createPinElement(kind, isCollected);
-          const marker = new maplibregl.Marker({
-            element: el,
-            anchor: 'bottom-right',
-          })
-            .setLngLat(coords)
-            .addTo(mapInstance);
+      instance.on('error', (e) => {
+        // Helps diagnose mobile/PWA basemap issues (range requests, PMTiles URL, etc.)
+        console.error('[map] error', e?.error ?? e);
+        setTilesUnavailable(true);
+      });
 
-          marker.getElement().addEventListener('click', (e) => {
-            e.stopPropagation();
-            // Center map on clicked pin
-            mapInstance.flyTo({ center: coords, zoom: 15, duration: 500 });
-            updateSelectedPin(properties.id);
-            setPreview({
+      instance.on('load', () => {
+        setTilesUnavailable(false);
+        // Mobile PWAs can report stale container measurements during first paint.
+        instance.resize();
+        resizeTimers.push(window.setTimeout(() => instance.resize(), 0));
+        resizeTimers.push(window.setTimeout(() => instance.resize(), 250));
+
+        // Build and add GeoJSON source (the pins)
+        buildItemsGeoJSON().then((geoJSON) => {
+          if (cancelled) return;
+          instance.addSource('items', {
+            type: 'geojson',
+            data: geoJSON,
+            cluster: true,
+            clusterMaxZoom: 14,
+            clusterRadius: 50,
+          } as maplibregl.GeoJSONSourceSpecification);
+
+          // Fit bounds to all items (AGENTS.md 7.3)
+          const bounds = new maplibregl.LngLatBounds();
+          geoJSON.features.forEach((f) => {
+            bounds.extend(f.geometry.coordinates as [number, number]);
+          });
+          if (!bounds.isEmpty()) {
+            instance.fitBounds(bounds, { padding: 40, duration: 0 });
+          }
+
+          // Render custom DOM marker pins
+          geoJSON.features.forEach((feature) => {
+            const properties = feature.properties as {
+              id: string;
+              kind: 'manhole' | 'stamp';
+              name: string;
+              prefectureCode: string;
+              collected: boolean;
+              colors?: string[];
+            };
+            const coords = feature.geometry.coordinates as [number, number];
+            const isCollected = feature.properties.collected as boolean;
+            const kind = feature.properties.kind as 'manhole' | 'stamp';
+
+            const el = createPinElement(kind, isCollected);
+            const marker = new maplibregl.Marker({
+              element: el,
+              anchor: 'bottom-right',
+            })
+              .setLngLat(coords)
+              .addTo(instance);
+
+            marker.getElement().addEventListener('click', (e) => {
+              e.stopPropagation();
+              // Center map on clicked pin
+              instance.flyTo({ center: coords, zoom: 15, duration: 500 });
+              updateSelectedPin(properties.id);
+              setPreview({
+                id: properties.id,
+                kind: properties.kind,
+                name: properties.name,
+                prefectureCode: properties.prefectureCode,
+                collected: isCollected,
+                captured: 0,
+                total: 1,
+                colors: properties.colors,
+              });
+            });
+
+            pinMarkersRef.current.set(properties.id, {
+              marker,
               id: properties.id,
               kind: properties.kind,
               name: properties.name,
@@ -218,66 +264,61 @@ export function MapScreen() {
             });
           });
 
-          pinMarkersRef.current.set(properties.id, {
-            marker,
-            id: properties.id,
-            kind: properties.kind,
-            name: properties.name,
-            prefectureCode: properties.prefectureCode,
-            collected: isCollected,
-            captured: 0,
-            total: 1,
-            colors: properties.colors,
-          });
+          // Apply current filter state after layers are created
+          handleMapFilter(mapFilterRef.current);
+          setMarkersVersion((v) => v + 1);
         });
 
-        // Apply current filter state after layers are created
-        handleMapFilter(mapFilter);
-        setMarkersVersion((v) => v + 1);
-      });
-
-      // Map click - close preview if clicking empty map
-      mapInstance.on('click', () => {
-        updateSelectedPin(null);
-        setPreview(null);
-      });
-
-      // Cluster click - zoom in
-      mapInstance.on('click', 'clusters', (e) => {
-        const features = mapInstance.queryRenderedFeatures(e.point, {
-          layers: ['clusters'],
+        // Map click - close preview if clicking empty map
+        instance.on('click', () => {
+          updateSelectedPin(null);
+          setPreview(null);
         });
-        if (features && features.length > 0) {
-          const zoom = (features[0].properties as { cluster_zoom?: number }).cluster_zoom as number;
-          const coords = (features[0].geometry as unknown as { coordinates: [number, number] }).coordinates;
-          mapInstance.flyTo({
-            center: coords,
-            zoom: zoom + 2,
-            duration: 1000,
+
+        // Cluster click - zoom in
+        instance.on('click', 'clusters', (e) => {
+          const features = instance.queryRenderedFeatures(e.point, {
+            layers: ['clusters'],
           });
-        }
+          if (features && features.length > 0) {
+            const zoom = (features[0].properties as { cluster_zoom?: number }).cluster_zoom as number;
+            const coords = (features[0].geometry as unknown as { coordinates: [number, number] }).coordinates;
+            instance.flyTo({
+              center: coords,
+              zoom: zoom + 2,
+              duration: 1000,
+            });
+          }
+        });
+
+        // Cluster mouseover - cursor pointer
+        instance.on('mouseenter', 'clusters', () => {
+          instance.getCanvas().style.cursor = 'pointer';
+        });
+        instance.on('mouseleave', 'clusters', () => {
+          instance.getCanvas().style.cursor = '';
+        });
       });
 
-      // Cluster mouseover - cursor pointer
-      mapInstance.on('mouseenter', 'clusters', () => {
-        mapInstance.getCanvas().style.cursor = 'pointer';
-      });
-      mapInstance.on('mouseleave', 'clusters', () => {
-        mapInstance.getCanvas().style.cursor = '';
-      });
-    });
+      handleResize = () => instance.resize();
+      window.addEventListener('resize', handleResize);
+      window.visualViewport?.addEventListener('resize', handleResize);
+    };
 
-    const handleResize = () => mapInstance.resize();
-    window.addEventListener('resize', handleResize);
-    window.visualViewport?.addEventListener('resize', handleResize);
+    void init();
 
     return () => {
-      window.removeEventListener('resize', handleResize);
-      window.visualViewport?.removeEventListener('resize', handleResize);
-      mapInstance.remove();
+      cancelled = true;
+      unsubscribeProgress();
+      resizeTimers.forEach((timer) => window.clearTimeout(timer));
+      if (handleResize) {
+        window.removeEventListener('resize', handleResize);
+        window.visualViewport?.removeEventListener('resize', handleResize);
+      }
+      mapInstance?.remove();
       setMap(null);
     };
-  }, [handleMapFilter]); // eslint-disable-line react-hooks/exhaustive-deps -- addLayers is stable; handleMapFilter handles mapFilter changes
+  }, [handleMapFilter, updateSelectedPin]);
 
   // Handle locate-me button
   const handleLocate = useCallback(() => {
@@ -365,6 +406,21 @@ export function MapScreen() {
     <div className={styles.mapScreen}>
       <div className={styles.mapCanvas} ref={mapRef} />
 
+      {(tilesUnavailable || downloadProgress) && (
+        <div className={styles.mapNote} role="status" aria-live="polite">
+          {tilesUnavailable
+            ? t('map.tiles_unavailable')
+            : downloadProgress?.total
+              ? t('map.downloading', {
+                  percent: Math.min(
+                    99,
+                    Math.floor((downloadProgress.loaded / downloadProgress.total) * 100),
+                  ),
+                })
+              : t('map.downloadingNoSize')}
+        </div>
+      )}
+
       {map && (
         <>
           {/* Chip row */}
@@ -391,12 +447,6 @@ export function MapScreen() {
               印&nbsp;{t('collection.stamps')}
             </button>
           </div>
-
-          {tilesUnavailable && (
-            <div className={styles.mapNote} role="status" aria-live="polite">
-              {t('map.tiles_unavailable')}
-            </div>
-          )}
 
           {/* Locate-me button */}
           <button

@@ -3,37 +3,20 @@
  *
  * Builds a MapLibre GL JS style from @protomaps/basemaps `namedFlavor('light')`
  * overridden with the `--map-*` design tokens from src/styles/tokens.css.
- * The PMTiles source is served from public/map/japan.pmtiles (gitignored locally,
- * committed to dev branch). All URLs derive from import.meta.env.BASE_URL.
+ * The PMTiles archive is downloaded to OPFS storage and served via the
+ * pmtiles FileSource protocol (`pmtiles://japan.pmtiles`).
  */
 
 import * as maplibregl from 'maplibre-gl';
 import maplibreWorker from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
-import { Protocol } from 'pmtiles';
 import { layers, namedFlavor } from '@protomaps/basemaps';
+import { PMTILES_FILENAME, pmtilesProtocol } from './localPmtiles';
 
-// Register the PMTiles protocol once at module scope (AGENTS.md 7.1).
-maplibregl.addProtocol('pmtiles', new Protocol().tile);
+// Register the shared PMTiles protocol once at module scope (AGENTS.md 7.1).
+maplibregl.addProtocol('pmtiles', pmtilesProtocol.tile);
 
 // Register the MapLibre worker URL for the pmtiles protocol.
 maplibregl.setWorkerUrl(maplibreWorker);
-
-// Build the PMTiles URL from BASE_URL so it works on dev, preview, and GitHub Pages
-// (never hardcode /tabi-hiroi/). (AGENTS.md 7.1, 10)
-const PMTILES_PATH = `${import.meta.env.BASE_URL}map/japan.pmtiles`;
-
-// Optional override for hosting the PMTiles file externally (recommended when the
-// file is too large for GitHub Pages / served as a Git LFS pointer).
-const configuredPmtilesUrl = (import.meta.env.VITE_MAP_PMTILES_URL as string | undefined)?.trim();
-
-// Use an absolute URL after the pmtiles:// prefix. Mobile/PWA WebViews can fail
-// to resolve a bare path (pmtiles:///...) for range requests, leaving the basemap grey.
-const pmtilesUrl = configuredPmtilesUrl
-  ? configuredPmtilesUrl
-  : typeof window !== 'undefined'
-    ? new URL(PMTILES_PATH, window.location.href).href
-    : PMTILES_PATH;
-const PM_TILES_URL = `pmtiles://${pmtilesUrl}`;
 
 /**
  * Custom basemap flavor constants mirrored from --map-* design tokens
@@ -57,19 +40,23 @@ export const mapFlavor = {
  * Keeps the map calm: no POI icons, no building extrusions, minimal labels
  * so the pins stand out. (AGENTS.md 7.1, 7.3b)
  */
-export const mapStyle: any = { // eslint-disable-line @typescript-eslint/no-explicit-any
-  version: 8,
-  glyphs:
-    import.meta.env.VITE_MAP_GLYPHS_URL ??
-    'https://protomaps.github.io/basemaps-assets/fonts/{fontstack}/{range}.pbf',
-  sources: {
-    basemap: {
-      type: 'vector',
-      url: PM_TILES_URL,
-      attribution: '© OpenStreetMap contributors · Protomaps',
+export function createMapStyle(pmtilesUrl: string): maplibregl.StyleSpecification {
+  return {
+    version: 8,
+    glyphs:
+      import.meta.env.VITE_MAP_GLYPHS_URL ??
+      'https://protomaps.github.io/basemaps-assets/fonts/{fontstack}/{range}.pbf',
+    sources: {
+      basemap: {
+        type: 'vector',
+        url: pmtilesUrl,
+        attribution: '© OpenStreetMap contributors © Protomaps',
+      },
     },
-  },
-  layers: layers('basemap', namedFlavor('light'), { lang: 'en' }),
-};
+    layers: layers('basemap', namedFlavor('light'), { lang: 'en' }),
+  };
+}
+
+export const mapStyle = createMapStyle(`pmtiles://${PMTILES_FILENAME}`);
 
 export default mapStyle;

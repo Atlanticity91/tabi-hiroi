@@ -170,7 +170,9 @@
     "step3Text": "Retake if needed, then validate to save it."
   },
   "map": {
-    "tiles_unavailable": "Map tiles unavailable offline"
+    "tiles_unavailable": "Map tiles unavailable offline",
+    "downloading": "Downloading map ({{percent}}%)…",
+    "downloadingNoSize": "Downloading map…"
   },
   "profile": {
     "title": "Profile",

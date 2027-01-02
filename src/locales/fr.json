@@ -170,7 +170,9 @@
     "step3Text": "Reprenez-la si nécessaire, puis validez pour l'enregistrer."
   },
   "map": {
-    "tiles_unavailable": "Cartes hors ligne indisponibles"
+    "tiles_unavailable": "Cartes hors ligne indisponibles",
+    "downloading": "Téléchargement de la carte ({{percent}} %)…",
+    "downloadingNoSize": "Téléchargement de la carte…"
   },
   "profile": {
     "title": "Profil",
