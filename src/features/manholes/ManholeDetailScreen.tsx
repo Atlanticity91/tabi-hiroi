@@ -72,7 +72,7 @@ export function ManholeDetailScreen() {
 
   if (!item) {
     return (
-      <div className="screen">
+      <div className={`screen ${styles.detailScreen}`}>
         <h1 className="page-title">{t('manholeDetail.title')}</h1>
         <p className="muted">Loading…</p>
       </div>
@@ -80,7 +80,7 @@ export function ManholeDetailScreen() {
   }
 
   return (
-    <div className="screen">
+    <div className={`screen ${styles.detailScreen}`}>
       <header className={styles.header}>
         <button
           className="icon-btn icon-btn--ghost"

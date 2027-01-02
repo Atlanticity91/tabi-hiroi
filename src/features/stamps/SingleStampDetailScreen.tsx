@@ -71,7 +71,7 @@ export function SingleStampDetailScreen() {
 
   if (!item) {
     return (
-      <div className="screen">
+      <div className={`screen ${styles.detailScreen}`}>
         <h1 className="page-title">Loading…</h1>
         <p className="muted">Loading…</p>
       </div>
@@ -79,7 +79,7 @@ export function SingleStampDetailScreen() {
   }
 
   return (
-    <div className="screen">
+    <div className={`screen ${styles.detailScreen}`}>
       <header className={styles.header}>
         <button
           className="icon-btn icon-btn--ghost"

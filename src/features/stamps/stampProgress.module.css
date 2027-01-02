@@ -1,3 +1,8 @@
+.detailScreen {
+  /* Halve the horizontal gutter on the item page (20px -> 10px). */
+  --screen-pad: 10px;
+}
+
 .header {
   display: flex;
   align-items: center;
